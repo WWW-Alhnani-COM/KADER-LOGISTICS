@@ -64,3 +64,14 @@ The project uses Node.js 20 or newer. CI runs the same lint, type-check, and pro
 ## Data integrity
 
 Public-facing content must use verified business information only. Do not invent addresses, phone numbers, email addresses, company history, customer testimonials, partner logos, or operational metrics.
+
+
+## Website routes
+
+The current corporate-pages milestone includes Arabic routes for the home page, company information, service directory and six service details, individuals, business, tracking placeholder, quote request preview, FAQ, contact, and privacy.
+
+The quote request form is client-side preview only. It does not transmit or persist entered data. Tracking remains disconnected until a verified provider is configured.
+
+## Public site URL
+
+Set `NEXT_PUBLIC_SITE_URL` to the verified production origin before deployment. The sitemap is intentionally empty until this value is configured, and robots will only advertise a sitemap URL when the origin is known.
