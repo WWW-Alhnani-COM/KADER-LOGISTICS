@@ -46,6 +46,20 @@ export function SiteHeader(): React.JSX.Element {
           اطلب عرض سعر
         </a>
       </div>
+      <nav
+        aria-label="التنقل السريع"
+        className="container-shell flex gap-6 overflow-x-auto border-t border-slate-100 py-3 md:hidden"
+      >
+        {navigationItems.map((item) => (
+          <a
+            className="shrink-0 text-xs font-medium text-slate-600"
+            href={item.href}
+            key={item.href}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
     </header>
   );
 }
