@@ -120,7 +120,7 @@ export function HeroSequenceCanvas({
       currentFrameRef.current = frameIndex;
       drawFrame(frameIndex);
 
-      const englishIsActive = safeProgress >= 0.39;
+      const englishIsActive = safeProgress >= 0.47;
       arabicContent.setAttribute("aria-hidden", String(englishIsActive));
       englishContent.setAttribute("aria-hidden", String(!englishIsActive));
     };
