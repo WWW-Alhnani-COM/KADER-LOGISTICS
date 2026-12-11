@@ -39,9 +39,6 @@ export function HeroSequenceCanvas({
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef<HTMLSpanElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
-  const frameRef = useRef<HTMLSpanElement>(null);
   const imagesRef = useRef<Array<HTMLImageElement | null>>(
     Array.from({ length: FRAME_COUNT }, () => null),
   );
@@ -112,19 +109,6 @@ export function HeroSequenceCanvas({
       currentFrameRef.current = frameIndex;
       drawFrame(frameIndex);
 
-      if (progressRef.current) {
-        progressRef.current.textContent = String(
-          Math.round(safeProgress * 100),
-        ).padStart(2, "0");
-      }
-
-      if (progressBarRef.current) {
-        progressBarRef.current.style.transform = `scaleX(${safeProgress})`;
-      }
-
-      if (frameRef.current) {
-        frameRef.current.textContent = String(frameIndex + 1).padStart(2, "0");
-      }
     };
 
     const handleResize = (): void => {
@@ -228,7 +212,6 @@ export function HeroSequenceCanvas({
   const contentAlignment = dir === "rtl" ? "text-right" : "text-left";
   const hudPosition =
     dir === "rtl" ? "right-6 sm:right-12" : "left-6 sm:left-12";
-  const progressOrigin = dir === "rtl" ? "right center" : "left center";
 
   return (
     <section
@@ -309,34 +292,6 @@ export function HeroSequenceCanvas({
               </Link>
             </div>
           </div>
-        </div>
-
-        <div
-          className={`absolute bottom-10 z-20 flex flex-col gap-4 text-white ${hudPosition}`}
-          aria-label={
-            isArabic ? "مؤشرات تقدم المشهد" : "Scene progress indicators"
-          }
-        >
-          <div className="flex items-end gap-3">
-            <span className="text-[10px] tracking-[0.18em] text-white/65">
-              {isArabic ? "التقدم" : "PROGRESS"}
-            </span>
-            <strong className="font-sans text-3xl font-medium tabular-nums">
-              <span ref={progressRef}>00</span>
-              <small className="ms-1 text-xs text-[#F5B82E]">%</small>
-            </strong>
-          </div>
-          <div className="h-px w-40 bg-white/30">
-            <div
-              ref={progressBarRef}
-              aria-hidden="true"
-              className="h-px w-full origin-left bg-[#F5B82E]"
-              style={{ transform: "scaleX(0)", transformOrigin: progressOrigin }}
-            />
-          </div>
-          <span className="text-[10px] tracking-[0.16em] text-white/65">
-            FRAME <span ref={frameRef} className="text-white">01</span> / 59
-          </span>
         </div>
 
         <div
