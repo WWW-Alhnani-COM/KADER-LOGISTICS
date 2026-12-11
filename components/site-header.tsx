@@ -64,7 +64,6 @@ export function SiteHeader(): React.JSX.Element {
             <span className="grid size-10 place-items-center border border-kader-yellow/80 bg-kader-yellow text-xl font-bold text-kader-navy">ك</span>
             <span className="leading-tight">
               <span className="block text-lg font-bold tracking-[0.08em]">KADER</span>
-              <span className={`block text-[0.62rem] font-medium tracking-[0.2em] ${isTransparent ? "text-white/70" : "text-slate-500"}`}>LOGISTICS</span>
             </span>
           </Link>
         </div>
