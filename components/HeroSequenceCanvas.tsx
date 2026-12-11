@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -16,57 +15,6 @@ interface HeroSequenceCanvasProps {
   dir?: Direction;
   locale?: Locale;
 }
-
-const contentVariants: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.14,
-      delayChildren: 0.08,
-    },
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.72,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-};
-
-const ctaVariants: Variants = {
-  rest: { scale: 1 },
-  hover: {
-    scale: 1.02,
-    boxShadow: "0 14px 34px rgba(245, 184, 46, 0.24)",
-    transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
-  },
-  tap: {
-    scale: 0.98,
-    transition: { duration: 0.12, ease: "easeOut" },
-  },
-};
-
-const arrowVariants: Variants = {
-  rest: { x: 0 },
-  hover: {
-    x: -5,
-    transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const arrowVariantsLtr: Variants = {
-  rest: { x: 0 },
-  hover: {
-    x: 5,
-    transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
-  },
-};
 
 function getFramePath(index: number): string {
   const paddedIndex = String(index).padStart(2, "0");
@@ -90,11 +38,11 @@ export function HeroSequenceCanvas({
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const imagesRef = useRef<Array<HTMLImageElement | null>>(
     Array.from({ length: FRAME_COUNT }, () => null),
   );
   const currentFrameRef = useRef(0);
-  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -160,6 +108,7 @@ export function HeroSequenceCanvas({
 
       currentFrameRef.current = frameIndex;
       drawFrame(frameIndex);
+
     };
 
     const handleResize = (): void => {
@@ -200,6 +149,10 @@ export function HeroSequenceCanvas({
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
+    if (contentRef.current) {
+      gsap.set(contentRef.current, { autoAlpha: reducedMotion ? 1 : 0 });
+    }
+
     const animationContext = gsap.context(() => {
       if (reducedMotion) {
         updateSequence(0);
@@ -228,6 +181,21 @@ export function HeroSequenceCanvas({
         },
         0,
       );
+
+      if (contentRef.current) {
+        timeline.fromTo(
+          contentRef.current,
+          { autoAlpha: 0, y: 28 },
+          { autoAlpha: 1, y: 0, duration: 0.12, ease: "power2.out" },
+          0.015,
+        );
+
+        timeline.to(
+          contentRef.current,
+          { autoAlpha: 0, y: -20, duration: 0.16, ease: "power2.in" },
+          0.38,
+        );
+      }
     }, section);
 
     return () => {
@@ -241,7 +209,9 @@ export function HeroSequenceCanvas({
   const isArabic = locale === "ar";
   const gradientDirection =
     dir === "rtl" ? "bg-gradient-to-l" : "bg-gradient-to-r";
-  const contentAlignment = dir === "rtl" ? "text-right" : "text-left";
+  const contentAlignment = "text-center";
+  const hudPosition =
+    dir === "rtl" ? "right-6 sm:right-12" : "left-6 sm:left-12";
 
   return (
     <section
@@ -276,27 +246,16 @@ export function HeroSequenceCanvas({
         />
 
         <div
-          className={`container-shell absolute inset-0 z-10 flex items-center pb-12 pt-24 sm:pb-16 sm:pt-28 ${contentAlignment}`}
+          ref={contentRef}
+          className={`container-shell absolute inset-0 z-10 flex items-center justify-center ${contentAlignment}`}
         >
-          <motion.div
-            className={`w-full max-w-2xl ${isArabic ? "font-arabic" : "font-english"}`}
-            variants={contentVariants}
-            initial={shouldReduceMotion ? "visible" : "hidden"}
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.3 }}
-          >
-            <motion.p
-              variants={itemVariants}
-              className="mb-5 flex items-center gap-3 text-xs font-semibold text-[#F5B82E] sm:mb-6 sm:text-sm"
-            >
-              <span aria-hidden="true" className="h-px w-9 shrink-0 bg-[#F5B82E] sm:w-12" />
+          <div className="mx-auto max-w-2xl">
+            <p className="mb-6 flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.16em] text-[#F5B82E] sm:text-sm">
+              <span className="h-px w-10 bg-[#F5B82E]" />
               {isArabic ? "كادر للخدمات اللوجستية" : "KADER LOGISTICS"}
-            </motion.p>
+            </p>
 
-            <motion.h1
-              variants={itemVariants}
-              className="max-w-[13ch] text-[clamp(2.5rem,7vw,5.5rem)] font-bold leading-[1.16] tracking-[-0.035em] text-white"
-            >
+            <h1 className="mx-auto max-w-[13ch] text-4xl font-bold leading-[1.3] tracking-tight text-white sm:text-6xl lg:text-7xl">
               {isArabic ? (
                 <>
                   نربط مسارات
@@ -310,87 +269,34 @@ export function HeroSequenceCanvas({
                   <span className="text-[#F5B82E]">your world.</span>
                 </>
               )}
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              variants={itemVariants}
-              className="mt-5 max-w-2xl text-sm leading-8 text-slate-100/95 sm:mt-7 sm:text-lg sm:leading-relaxed"
-            >
+            <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-slate-200 sm:text-lg">
               {isArabic
                 ? "حلول شحن بحرية وجوية وبرية، نبدأ فيها بفهم احتياج شحنتك والوجهة المقصودة."
                 : "Sea, air and land freight solutions shaped around your shipment and destination."}
-            </motion.p>
+            </p>
 
-            <motion.div
-              variants={itemVariants}
-              className="mt-8 flex flex-col gap-3 min-[420px]:flex-row sm:mt-10"
-            >
-              <motion.div
-                className="w-full min-[420px]:w-auto"
-                variants={ctaVariants}
-                initial="rest"
-                whileHover={shouldReduceMotion ? undefined : "hover"}
-                whileTap={shouldReduceMotion ? undefined : "tap"}
+            <div className="mt-9 flex flex-wrap justify-center gap-3">
+              <Link
+                href="/quote"
+                className="inline-flex min-h-14 items-center justify-center bg-[#F5B82E] px-7 text-sm font-bold text-[#10243A] transition-colors hover:bg-[#ffd36a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
-                <Link
-                  href="/quote"
-                  className="inline-flex min-h-14 w-full items-center justify-center gap-3 bg-[#F5B82E] px-7 text-sm font-bold text-[#10243A] shadow-[0_8px_24px_rgba(245,184,46,0.16)] transition-colors hover:bg-[#ffd36a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white min-[420px]:w-auto"
-                >
-                  {isArabic ? "اطلب عرض سعر" : "Request a quote"}
-                  <motion.span
-                    aria-hidden="true"
-                    variants={isArabic ? arrowVariants : arrowVariantsLtr}
-                    className="inline-flex"
-                  >
-                    <svg viewBox="0 0 20 20" className={`size-4 ${isArabic ? "" : "rotate-180"}`} fill="none">
-                      <path
-                        d="M17 10H3m0 0 6-6m-6 6 6 6"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </motion.span>
-                </Link>
-              </motion.div>
-
-              <motion.div
-                className="w-full min-[420px]:w-auto"
-                variants={ctaVariants}
-                initial="rest"
-                whileHover={shouldReduceMotion ? undefined : "hover"}
-                whileTap={shouldReduceMotion ? undefined : "tap"}
+                {isArabic ? "اطلب عرض سعر" : "Request a quote"}
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex min-h-14 items-center justify-center border border-white/65 px-7 text-sm font-semibold text-white transition-colors hover:border-[#F5B82E] hover:text-[#F5B82E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
-                <Link
-                  href="/services"
-                  className="inline-flex min-h-14 w-full items-center justify-center gap-3 border border-white/65 bg-white/[0.04] px-7 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-[#F5B82E] hover:bg-white/[0.09] hover:text-[#F5B82E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white min-[420px]:w-auto"
-                >
-                  {isArabic ? "استكشف خدماتنا" : "Explore services"}
-                  <motion.span
-                    aria-hidden="true"
-                    variants={arrowVariants}
-                    className="inline-flex"
-                  >
-                    <svg viewBox="0 0 20 20" className="size-4" fill="none">
-                      <path
-                        d="M17 10H3m0 0 6-6m-6 6 6 6"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </motion.span>
-                </Link>
-              </motion.div>
-            </motion.div>
-          </motion.div>
+                {isArabic ? "استكشف خدماتنا" : "Explore services"}
+              </Link>
+            </div>
+          </div>
         </div>
 
         <div
           aria-hidden="true"
-          className={`absolute top-10 z-20 flex items-center gap-3 text-[10px] tracking-[0.2em] text-white/70 ${dir === "rtl" ? "right-6 sm:right-12" : "left-6 sm:left-12"}`}
+          className={`absolute top-10 z-20 flex items-center gap-3 text-[10px] tracking-[0.2em] text-white/70 ${hudPosition}`}
         >
           <span className="h-2 w-2 bg-[#F5B82E]" />
           K / LOGISTICS

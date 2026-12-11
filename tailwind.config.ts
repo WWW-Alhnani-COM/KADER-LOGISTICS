@@ -17,8 +17,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        arabic: ["var(--font-arabic)", "Tahoma", "sans-serif"],
-        english: ["var(--font-english)", "Arial", "sans-serif"],
+        arabic: ["IBM Plex Sans Arabic", "Tahoma", "sans-serif"],
+        english: ["Inter", "Arial", "sans-serif"],
       },
       boxShadow: {
         "navy-soft": "0 18px 50px rgba(16, 36, 58, 0.10)",
