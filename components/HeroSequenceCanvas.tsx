@@ -119,6 +119,10 @@ export function HeroSequenceCanvas({
 
       currentFrameRef.current = frameIndex;
       drawFrame(frameIndex);
+
+      const englishIsActive = safeProgress >= 0.39;
+      arabicContent.setAttribute("aria-hidden", String(englishIsActive));
+      englishContent.setAttribute("aria-hidden", String(!englishIsActive));
     };
 
     const handleResize = (): void => {
@@ -186,11 +190,6 @@ export function HeroSequenceCanvas({
           pin: stage,
           scrub: 0.8,
           invalidateOnRefresh: true,
-        },
-        onUpdate: () => {
-          const englishIsActive = timeline.progress() >= 0.39;
-          arabicContent.setAttribute("aria-hidden", String(englishIsActive));
-          englishContent.setAttribute("aria-hidden", String(!englishIsActive));
         },
       });
 
