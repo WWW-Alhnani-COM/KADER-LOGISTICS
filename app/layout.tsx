@@ -1,8 +1,23 @@
 import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+
+const arabicFont = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-arabic",
+  display: "swap",
+});
+
+const englishFont = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-english",
+  display: "swap",
+});
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
@@ -43,7 +58,11 @@ export default function RootLayout({
   children,
 }: Readonly<RootLayoutProps>): React.JSX.Element {
   return (
-    <html dir="rtl" lang="ar">
+    <html
+      dir="rtl"
+      lang="ar"
+      className={`${arabicFont.variable} ${englishFont.variable}`}
+    >
       <body>
         <SiteHeader />
         <main>{children}</main>
