@@ -1,0 +1,51 @@
+# KADER LOGISTICS
+
+Corporate website for KADER LOGISTICS, a logistics and shipping business serving individuals and companies.
+
+## Project status
+
+The repository is being initialized. The first implementation milestone establishes the Next.js application foundation and shared design system.
+
+## Approved scope
+
+- Corporate pages: Home, About, Services, service details, Individuals, Business, Tracking, Quote, FAQ, Contact, and Privacy.
+- Arabic-first experience with RTL layout and English LTR support.
+- Responsive, accessible interfaces with deliberate motion and reduced-motion support.
+- SEO metadata and technical SEO foundations.
+- Quote request flow prepared for a future verified email provider.
+- Tracking interface only until a real tracking provider is configured.
+
+## Explicitly out of scope
+
+- Admin dashboard or customer accounts.
+- Online payments or direct bookings.
+- Shipment management or ERP functionality.
+- Fabricated tracking results, company statistics, founding dates, partners, contact details, or service guarantees.
+
+## Technology
+
+- Next.js App Router
+- React and TypeScript (strict mode)
+- Tailwind CSS
+- Framer Motion
+
+## Brand foundation
+
+| Token | Value |
+| --- | --- |
+| Primary Navy | `#10243A` |
+| Secondary Navy | `#183B5B` |
+| Corporate Yellow | `#F5B82E` |
+| White | `#FFFFFF` |
+| Light Background | `#F5F7FA` |
+| Text Dark | `#172333` |
+
+Typography: IBM Plex Sans Arabic for Arabic content and Inter for English content.
+
+## Local development
+
+The application setup and exact commands will be documented after the framework foundation is committed.
+
+## Data integrity
+
+Public-facing content must use verified business information only. Do not invent addresses, phone numbers, email addresses, company history, customer testimonials, partner logos, or operational metrics.
