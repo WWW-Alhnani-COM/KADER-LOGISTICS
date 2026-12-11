@@ -40,6 +40,7 @@ export function HeroSequenceCanvas({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLSpanElement>(null);
   const imagesRef = useRef<Array<HTMLImageElement | null>>(
     Array.from({ length: FRAME_COUNT }, () => null),
@@ -74,7 +75,6 @@ export function HeroSequenceCanvas({
       const width = Math.max(1, bounds.width);
       const height = Math.max(1, bounds.height);
       const pixelRatio = Math.max(1, window.devicePixelRatio || 1);
-
       const pixelWidth = Math.round(width * pixelRatio);
       const pixelHeight = Math.round(height * pixelRatio);
 
@@ -99,13 +99,7 @@ export function HeroSequenceCanvas({
       const offsetX = (width - renderedWidth) / 2;
       const offsetY = (height - renderedHeight) / 2;
 
-      context.drawImage(
-        image,
-        offsetX,
-        offsetY,
-        renderedWidth,
-        renderedHeight,
-      );
+      context.drawImage(image, offsetX, offsetY, renderedWidth, renderedHeight);
     };
 
     const updateSequence = (progress: number): void => {
@@ -124,16 +118,22 @@ export function HeroSequenceCanvas({
         ).padStart(2, "0");
       }
 
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${safeProgress})`;
+      }
+
       if (frameRef.current) {
         frameRef.current.textContent = String(frameIndex + 1).padStart(2, "0");
       }
     };
 
-    const resizeObserver = new ResizeObserver(() => {
+    const handleResize = (): void => {
       drawFrame(currentFrameRef.current);
-    });
+    };
+
+    const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(stage);
-    window.addEventListener("resize", () => drawFrame(currentFrameRef.current));
+    window.addEventListener("resize", handleResize);
 
     const firstFramePromise = loadFrame(0).then((image) => {
       if (disposed || !image) return;
@@ -142,19 +142,20 @@ export function HeroSequenceCanvas({
     });
 
     void firstFramePromise.then(async () => {
-      const remainingFrames = await Promise.all(
-        Array.from({ length: LAST_FRAME_INDEX }, (_, index) =>
-          loadFrame(index + 1),
-        ),
+      const remainingFramePromises = Array.from(
+        { length: LAST_FRAME_INDEX },
+        async (_, index) => {
+          const image = await loadFrame(index + 1);
+          if (disposed || !image) return;
+
+          imagesRef.current[index + 1] = image;
+          if (index + 1 <= currentFrameRef.current) {
+            drawFrame(currentFrameRef.current);
+          }
+        },
       );
 
-      if (disposed) return;
-
-      remainingFrames.forEach((image, index) => {
-        if (image) imagesRef.current[index + 1] = image;
-      });
-
-      drawFrame(currentFrameRef.current);
+      await Promise.all(remainingFramePromises);
     });
 
     gsap.registerPlugin(ScrollTrigger);
@@ -163,9 +164,17 @@ export function HeroSequenceCanvas({
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    if (!reducedMotion) {
-      const playhead = { progress: 0 };
+    if (contentRef.current) {
+      gsap.set(contentRef.current, { autoAlpha: reducedMotion ? 1 : 0 });
+    }
 
+    const animationContext = gsap.context(() => {
+      if (reducedMotion) {
+        updateSequence(0);
+        return;
+      }
+
+      const playhead = { progress: 0 };
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: section,
@@ -202,34 +211,34 @@ export function HeroSequenceCanvas({
           0.38,
         );
       }
-    } else {
-      updateSequence(0);
-    }
+    }, section);
 
     return () => {
       disposed = true;
       resizeObserver.disconnect();
-      window.removeEventListener("resize", () =>
-        drawFrame(currentFrameRef.current),
-      );
-      ScrollTrigger.getAll().forEach((trigger) => {
-        if (trigger.trigger === section) trigger.kill();
-      });
-      gsap.killTweensOf(canvas);
+      window.removeEventListener("resize", handleResize);
+      animationContext.revert();
     };
   }, []);
 
   const isArabic = locale === "ar";
-  const gradientDirection = dir === "rtl" ? "bg-gradient-to-l" : "bg-gradient-to-r";
+  const gradientDirection =
+    dir === "rtl" ? "bg-gradient-to-l" : "bg-gradient-to-r";
   const contentAlignment = dir === "rtl" ? "text-right" : "text-left";
-  const hudPosition = dir === "rtl" ? "right-6 sm:right-12" : "left-6 sm:left-12";
+  const hudPosition =
+    dir === "rtl" ? "right-6 sm:right-12" : "left-6 sm:left-12";
+  const progressOrigin = dir === "rtl" ? "right center" : "left center";
 
   return (
     <section
       ref={sectionRef}
       dir={dir}
       lang={locale}
-      aria-label={isArabic ? "المشهد الرئيسي لكادر للخدمات اللوجستية" : "KADER Logistics hero"}
+      aria-label={
+        isArabic
+          ? "المشهد الرئيسي لكادر للخدمات اللوجستية"
+          : "KADER Logistics hero"
+      }
       className="relative h-[300vh] bg-[#10243A] motion-reduce:h-screen"
     >
       <div
@@ -283,9 +292,7 @@ export function HeroSequenceCanvas({
                 : "Sea, air and land freight solutions shaped around your shipment and destination."}
             </p>
 
-            <div
-              className={`mt-9 flex flex-wrap gap-3 ${dir === "rtl" ? "justify-start" : "justify-start"}`}
-            >
+            <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 href="/quote"
                 className="inline-flex min-h-14 items-center justify-center bg-[#F5B82E] px-7 text-sm font-bold text-[#10243A] transition-colors hover:bg-[#ffd36a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
@@ -304,7 +311,9 @@ export function HeroSequenceCanvas({
 
         <div
           className={`absolute bottom-10 z-20 flex flex-col gap-4 text-white ${hudPosition}`}
-          aria-label={isArabic ? "مؤشرات تقدم المشهد" : "Scene progress indicators"}
+          aria-label={
+            isArabic ? "مؤشرات تقدم المشهد" : "Scene progress indicators"
+          }
         >
           <div className="flex items-end gap-3">
             <span className="text-[10px] tracking-[0.18em] text-white/65">
@@ -317,9 +326,10 @@ export function HeroSequenceCanvas({
           </div>
           <div className="h-px w-40 bg-white/30">
             <div
+              ref={progressBarRef}
               aria-hidden="true"
               className="h-px w-full origin-left bg-[#F5B82E]"
-              style={{ transform: "scaleX(var(--sequence-progress, 0))" }}
+              style={{ transform: "scaleX(0)", transformOrigin: progressOrigin }}
             />
           </div>
           <span className="text-[10px] tracking-[0.16em] text-white/65">
