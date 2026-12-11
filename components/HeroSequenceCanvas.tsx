@@ -38,7 +38,8 @@ export function HeroSequenceCanvas({
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
+  const arabicContentRef = useRef<HTMLDivElement>(null);
+  const englishContentRef = useRef<HTMLDivElement>(null);
   const imagesRef = useRef<Array<HTMLImageElement | null>>(
     Array.from({ length: FRAME_COUNT }, () => null),
   );
@@ -48,8 +49,18 @@ export function HeroSequenceCanvas({
     const section = sectionRef.current;
     const stage = stageRef.current;
     const canvas = canvasRef.current;
+    const arabicContent = arabicContentRef.current;
+    const englishContent = englishContentRef.current;
 
-    if (!section || !stage || !canvas) return;
+    if (
+      !section ||
+      !stage ||
+      !canvas ||
+      !arabicContent ||
+      !englishContent
+    ) {
+      return;
+    }
 
     let disposed = false;
 
@@ -109,6 +120,9 @@ export function HeroSequenceCanvas({
       currentFrameRef.current = frameIndex;
       drawFrame(frameIndex);
 
+      const englishIsActive = safeProgress >= 0.47;
+      arabicContent.setAttribute("aria-hidden", String(englishIsActive));
+      englishContent.setAttribute("aria-hidden", String(!englishIsActive));
     };
 
     const handleResize = (): void => {
@@ -148,10 +162,18 @@ export function HeroSequenceCanvas({
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
+    const startsInArabic = locale === "ar";
 
-    if (contentRef.current) {
-      gsap.set(contentRef.current, { autoAlpha: reducedMotion ? 1 : 0 });
-    }
+    gsap.set(arabicContent, {
+      autoAlpha: startsInArabic ? 1 : 0,
+      y: startsInArabic ? 0 : 22,
+    });
+    gsap.set(englishContent, {
+      autoAlpha: startsInArabic ? 0 : 1,
+      y: startsInArabic ? 22 : 0,
+    });
+    arabicContent.setAttribute("aria-hidden", String(!startsInArabic));
+    englishContent.setAttribute("aria-hidden", String(startsInArabic));
 
     const animationContext = gsap.context(() => {
       if (reducedMotion) {
@@ -182,18 +204,27 @@ export function HeroSequenceCanvas({
         0,
       );
 
-      if (contentRef.current) {
-        timeline.fromTo(
-          contentRef.current,
-          { autoAlpha: 0, y: 28 },
-          { autoAlpha: 1, y: 0, duration: 0.12, ease: "power2.out" },
-          0.015,
-        );
-
+      if (startsInArabic) {
         timeline.to(
-          contentRef.current,
-          { autoAlpha: 0, y: -20, duration: 0.16, ease: "power2.in" },
-          0.38,
+          arabicContent,
+          { autoAlpha: 0, y: -18, duration: 0.13, ease: "power2.in" },
+          0.27,
+        );
+        timeline.to(
+          englishContent,
+          { autoAlpha: 1, y: 0, duration: 0.15, ease: "power2.out" },
+          0.32,
+        );
+      } else {
+        timeline.to(
+          englishContent,
+          { autoAlpha: 0, y: -18, duration: 0.13, ease: "power2.in" },
+          0.27,
+        );
+        timeline.to(
+          arabicContent,
+          { autoAlpha: 1, y: 0, duration: 0.15, ease: "power2.out" },
+          0.32,
         );
       }
     }, section);
@@ -204,12 +235,11 @@ export function HeroSequenceCanvas({
       window.removeEventListener("resize", handleResize);
       animationContext.revert();
     };
-  }, []);
+  }, [locale]);
 
   const isArabic = locale === "ar";
   const gradientDirection =
     dir === "rtl" ? "bg-gradient-to-l" : "bg-gradient-to-r";
-  const contentAlignment = "text-center";
   const hudPosition =
     dir === "rtl" ? "right-6 sm:right-12" : "left-6 sm:left-12";
 
@@ -245,51 +275,82 @@ export function HeroSequenceCanvas({
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#10243A]/45 via-transparent to-[#10243A]/15"
         />
 
-        <div
-          ref={contentRef}
-          className={`container-shell absolute inset-0 z-10 flex items-center justify-center ${contentAlignment}`}
-        >
-          <div className="mx-auto max-w-2xl">
-            <p className="mb-6 flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.16em] text-[#F5B82E] sm:text-sm">
-              <span className="h-px w-10 bg-[#F5B82E]" />
-              {isArabic ? "كادر للخدمات اللوجستية" : "KADER LOGISTICS"}
-            </p>
+        <div className="container-shell absolute inset-0 z-10 flex items-center justify-center text-center">
+          <div className="grid w-full grid-cols-1 items-center">
+            <div
+              ref={arabicContentRef}
+              dir="rtl"
+              lang="ar"
+              className="col-start-1 row-start-1 mx-auto flex w-full max-w-2xl flex-col items-center px-1"
+              style={{ opacity: 1, visibility: "visible" }}
+            >
+              <p className="mb-7 flex items-center justify-center gap-3 text-xs font-semibold tracking-normal text-[#F5B82E] sm:mb-8 sm:text-sm">
+                <span className="h-px w-10 bg-[#F5B82E]" />
+                كادر للخدمات اللوجستية
+              </p>
 
-            <h1 className="mx-auto max-w-[13ch] text-4xl font-bold leading-[1.3] tracking-tight text-white sm:text-6xl lg:text-7xl">
-              {isArabic ? (
-                <>
-                  نربط مسارات
-                  <br />
-                  <span className="text-[#F5B82E]">العالم بأعمالك.</span>
-                </>
-              ) : (
-                <>
-                  Connecting
-                  <br />
-                  <span className="text-[#F5B82E]">your world.</span>
-                </>
-              )}
-            </h1>
+              <h1 className="mx-auto max-w-[13ch] text-4xl font-bold leading-[1.5] tracking-normal text-white sm:text-6xl sm:leading-[1.42] lg:text-7xl">
+                نربط مسارات
+                <br />
+                <span className="text-[#F5B82E]">العالم بأعمالك</span>
+              </h1>
 
-            <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-slate-200 sm:text-lg">
-              {isArabic
-                ? "حلول شحن بحرية وجوية وبرية، نبدأ فيها بفهم احتياج شحنتك والوجهة المقصودة."
-                : "Sea, air and land freight solutions shaped around your shipment and destination."}
-            </p>
+              <p className="mx-auto mt-7 max-w-xl px-2 text-sm leading-[2.05] text-slate-200 sm:mt-8 sm:text-lg sm:leading-[1.95]">
+                حلول شحن بحرية وجوية وبرية، نبدأ فيها بفهم احتياج شحنتك والوجهة المقصودة
+              </p>
 
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <Link
-                href="/quote"
-                className="inline-flex min-h-14 items-center justify-center bg-[#F5B82E] px-7 text-sm font-bold text-[#10243A] transition-colors hover:bg-[#ffd36a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                {isArabic ? "اطلب عرض سعر" : "Request a quote"}
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex min-h-14 items-center justify-center border border-white/65 px-7 text-sm font-semibold text-white transition-colors hover:border-[#F5B82E] hover:text-[#F5B82E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                {isArabic ? "استكشف خدماتنا" : "Explore services"}
-              </Link>
+              <div className="mt-10 flex flex-wrap justify-center gap-3 sm:mt-11">
+                <Link
+                  href="/quote"
+                  className="inline-flex min-h-14 items-center justify-center bg-[#F5B82E] px-7 text-sm font-bold text-[#10243A] transition-colors hover:bg-[#ffd36a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  اطلب عرض سعر
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex min-h-14 items-center justify-center border border-white/65 px-7 text-sm font-semibold text-white transition-colors hover:border-[#F5B82E] hover:text-[#F5B82E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  استكشف خدماتنا
+                </Link>
+              </div>
+            </div>
+
+            <div
+              ref={englishContentRef}
+              dir="ltr"
+              lang="en"
+              className="col-start-1 row-start-1 mx-auto flex w-full max-w-2xl flex-col items-center px-1 font-english"
+              style={{ opacity: 0, visibility: "hidden" }}
+            >
+              <p className="mb-7 flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.2em] text-[#F5B82E] sm:mb-8 sm:text-sm">
+                <span className="h-px w-10 bg-[#F5B82E]" />
+                KADER LOGISTICS
+              </p>
+
+              <h2 className="mx-auto max-w-[13ch] text-4xl font-bold leading-[1.2] tracking-[-0.045em] text-white sm:text-6xl sm:leading-[1.15] lg:text-7xl">
+                Connecting
+                <br />
+                <span className="text-[#F5B82E]">your world</span>
+              </h2>
+
+              <p className="mx-auto mt-7 max-w-xl px-2 text-sm leading-[1.9] text-slate-200 sm:mt-8 sm:text-lg sm:leading-[1.85]">
+                Sea, air and land freight solutions shaped around your shipment and destination
+              </p>
+
+              <div className="mt-10 flex flex-wrap justify-center gap-3 sm:mt-11">
+                <Link
+                  href="/quote"
+                  className="inline-flex min-h-14 items-center justify-center bg-[#F5B82E] px-7 text-sm font-bold text-[#10243A] transition-colors hover:bg-[#ffd36a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  Request a quote
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex min-h-14 items-center justify-center border border-white/65 px-7 text-sm font-semibold text-white transition-colors hover:border-[#F5B82E] hover:text-[#F5B82E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  Explore services
+                </Link>
+              </div>
             </div>
           </div>
         </div>
