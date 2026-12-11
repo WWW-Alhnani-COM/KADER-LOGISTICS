@@ -60,6 +60,14 @@ const arrowVariants: Variants = {
   },
 };
 
+const arrowVariantsLtr: Variants = {
+  rest: { x: 0 },
+  hover: {
+    x: 5,
+    transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
 function getFramePath(index: number): string {
   const paddedIndex = String(index).padStart(2, "0");
   return `/sequence/frame_${paddedIndex}_delay-0.067s.webp`;
@@ -271,7 +279,7 @@ export function HeroSequenceCanvas({
           className={`container-shell absolute inset-0 z-10 flex items-center pb-12 pt-24 sm:pb-16 sm:pt-28 ${contentAlignment}`}
         >
           <motion.div
-            className="w-full max-w-2xl"
+            className={`w-full max-w-2xl ${isArabic ? "font-arabic" : "font-english"}`}
             variants={contentVariants}
             initial={shouldReduceMotion ? "visible" : "hidden"}
             whileInView="visible"
@@ -331,10 +339,10 @@ export function HeroSequenceCanvas({
                   {isArabic ? "اطلب عرض سعر" : "Request a quote"}
                   <motion.span
                     aria-hidden="true"
-                    variants={arrowVariants}
+                    variants={isArabic ? arrowVariants : arrowVariantsLtr}
                     className="inline-flex"
                   >
-                    <svg viewBox="0 0 20 20" className="size-4" fill="none">
+                    <svg viewBox="0 0 20 20" className={`size-4 ${isArabic ? "" : "rotate-180"}`} fill="none">
                       <path
                         d="M17 10H3m0 0 6-6m-6 6 6 6"
                         stroke="currentColor"
