@@ -284,12 +284,12 @@ export function HeroSequenceCanvas({
               className="col-start-1 row-start-1 mx-auto flex w-full max-w-2xl flex-col items-center px-1"
               style={{ opacity: 1, visibility: "visible" }}
             >
-              <p className="mb-7 flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.12em] text-[#F5B82E] sm:mb-8 sm:text-sm">
+              <p className="mb-7 flex items-center justify-center gap-3 text-xs font-semibold tracking-normal text-[#F5B82E] sm:mb-8 sm:text-sm">
                 <span className="h-px w-10 bg-[#F5B82E]" />
                 كادر للخدمات اللوجستية
               </p>
 
-              <h1 className="mx-auto max-w-[13ch] text-4xl font-bold leading-[1.38] tracking-tight text-white sm:text-6xl sm:leading-[1.3] lg:text-7xl">
+              <h1 className="mx-auto max-w-[13ch] text-4xl font-bold leading-[1.5] tracking-normal text-white sm:text-6xl sm:leading-[1.42] lg:text-7xl">
                 نربط مسارات
                 <br />
                 <span className="text-[#F5B82E]">العالم بأعمالك</span>
