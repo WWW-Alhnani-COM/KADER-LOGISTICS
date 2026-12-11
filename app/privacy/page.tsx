@@ -1,0 +1,8 @@
+import type { Metadata } from "next";
+import { PageIntro } from "@/components/page-intro";
+
+export const metadata: Metadata = { title: "سياسة الخصوصية", description: "توضيح أولي لطبيعة البيانات المدخلة في نموذج طلب عرض السعر أثناء مرحلة التجهيز." };
+
+export default function PrivacyPage(): React.JSX.Element {
+  return <><PageIntro eyebrow="الخصوصية" title="الوضوح في التعامل مع بياناتك." description="توضح هذه الصفحة الوضع الحالي لنموذج طلب عرض السعر، وسيتم تحديث السياسة عند تفعيل قنوات استقبال البيانات ومعالجتها." /><section className="container-shell max-w-4xl space-y-10 py-16 text-sm leading-8 text-slate-600"><section><h2 className="text-xl font-bold text-kader-navy">نموذج طلب عرض السعر</h2><p className="mt-4">نموذج الطلب الموجود حاليًا يعمل في المتصفح لأغراض إدخال البيانات ومراجعتها فقط. لا يرسل النموذج المعلومات إلى خادم ولا يحفظها في قاعدة بيانات ضمن هذه المرحلة.</p></section><section><h2 className="text-xl font-bold text-kader-navy">قنوات التواصل</h2><p className="mt-4">لم يتم تفعيل قناة رسمية لاستقبال الطلبات عبر البريد أو أي خدمة إرسال أخرى. لن يتم الادعاء باستلام طلب قبل وجود تكامل فعلي يؤكد ذلك.</p></section><section><h2 className="text-xl font-bold text-kader-navy">التحديثات</h2><p className="mt-4">سيتم استكمال هذه السياسة وتحديد تفاصيل جمع البيانات واستخدامها والاحتفاظ بها وحقوق أصحابها قبل تشغيل استقبال الطلبات فعليًا.</p></section><p className="border-r-4 border-kader-yellow bg-kader-paper p-5">هذه صياغة أولية لحالة الموقع الحالية وليست بديلًا عن مراجعة قانونية للسياسة النهائية قبل الإطلاق.</p></section></>;
+}
