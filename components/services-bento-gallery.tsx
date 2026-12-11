@@ -41,13 +41,13 @@ function BentoServiceCard({ service, index, progress, compact }: BentoServiceCar
 
   return (
     <motion.article
-      className={`group relative isolate min-h-64 overflow-hidden rounded-[1.35rem] bg-kader-navy shadow-[0_18px_50px_rgba(16,36,58,0.14)] ${layoutClass}`}
+      className={`group relative isolate min-h-64 overflow-hidden lg:min-h-0 rounded-[1.35rem] bg-kader-navy shadow-[0_18px_50px_rgba(16,36,58,0.14)] ${layoutClass}`}
       style={{ y: reduceMotion ? 0 : y, scale: reduceMotion ? 1 : scale, opacity: reduceMotion ? 1 : opacity }}
     >
       <Image src={image} alt="" aria-hidden="true" draggable={false} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 70vw" unoptimized className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#081827] via-[#10243a]/55 to-[#10243a]/10" />
       <div className="absolute inset-x-0 top-0 h-1 bg-kader-yellow opacity-90" />
-      <div className="flex h-full min-h-64 flex-col justify-end p-6 text-white sm:p-8">
+      <div className="flex h-full min-h-64 flex-col lg:min-h-0 justify-end p-6 text-white sm:p-8">
         <span className="mb-3 block h-px w-10 bg-kader-yellow" />
         <h3 className="max-w-xl text-xl font-bold leading-snug sm:text-2xl">{service.title}</h3>
         <p className="mt-3 max-w-lg text-sm leading-7 text-white/80">{service.shortDescription}</p>
@@ -81,7 +81,7 @@ export function ServicesBentoGallery({ services, variant = "all" }: ServicesBent
           {compact ? <Link className="w-fit border-b border-kader-yellow pb-1 text-sm font-bold text-kader-navy" href="/services">عرض جميع الخدمات</Link> : null}
         </div>
 
-        <div className="relative h-auto min-h-0 lg:sticky lg:top-20 lg:h-[calc(100svh-6rem)] lg:min-h-[36rem]">
+        <div className="relative h-auto min-h-0 lg:sticky lg:top-20 lg:h-[calc(100svh-6rem)] lg:min-h-[42rem]">
           <div className={compact
             ? "grid h-auto auto-rows-[minmax(16rem,auto)] grid-cols-1 gap-3 sm:grid-cols-2 lg:h-full lg:auto-rows-auto lg:grid-cols-3 lg:grid-rows-2"
             : "grid h-auto auto-rows-[minmax(16rem,auto)] grid-cols-1 gap-3 sm:grid-cols-2 lg:h-full lg:auto-rows-auto lg:grid-cols-12 lg:grid-rows-3"}>
