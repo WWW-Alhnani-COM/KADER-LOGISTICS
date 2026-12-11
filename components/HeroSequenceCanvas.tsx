@@ -240,6 +240,7 @@ export function HeroSequenceCanvas({
           ? "المشهد الرئيسي لكادر للخدمات اللوجستية"
           : "KADER Logistics hero"
       }
+      id="home-hero-sequence"
       className="relative h-[300vh] bg-[#10243A] motion-reduce:h-screen"
     >
       <div
