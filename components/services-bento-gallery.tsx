@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import type { ServiceItem } from "@/lib/site-data";
 
@@ -43,7 +44,7 @@ function BentoServiceCard({ service, index, progress, compact }: BentoServiceCar
       className={`group relative isolate min-h-64 overflow-hidden rounded-[1.35rem] bg-kader-navy shadow-[0_18px_50px_rgba(16,36,58,0.14)] ${layoutClass}`}
       style={{ y: reduceMotion ? 0 : y, scale: reduceMotion ? 1 : scale, opacity: reduceMotion ? 1 : opacity }}
     >
-      <img src={image} alt="" aria-hidden="true" draggable={false} className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+      <Image src={image} alt="" aria-hidden="true" draggable={false} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 70vw" unoptimized className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#081827] via-[#10243a]/55 to-[#10243a]/10" />
       <div className="absolute inset-x-0 top-0 h-1 bg-kader-yellow opacity-90" />
       <div className="flex h-full min-h-64 flex-col justify-end p-6 text-white sm:p-8">
@@ -65,7 +66,7 @@ export function ServicesBentoGallery({ services, variant = "all" }: ServicesBent
 
   return (
     <section ref={sectionRef} aria-labelledby={compact ? "home-services-title" : "all-services-title"}
-      className={compact ? "relative min-h-[190vh] py-20 sm:py-24" : "relative min-h-[235vh] py-16 sm:py-20"}>
+      className={compact ? "relative py-20 sm:py-24 lg:min-h-[190vh]" : "relative py-16 sm:py-20 lg:min-h-[235vh]"}>
       <div className="container-shell">
         <div className="mb-9 flex flex-col justify-between gap-5 md:mb-12 md:flex-row md:items-end">
           <div className="max-w-2xl">
