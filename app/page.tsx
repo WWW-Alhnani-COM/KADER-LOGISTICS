@@ -1,31 +1,14 @@
 import Link from "next/link";
 import { HeroSequenceCanvas } from "@/components/HeroSequenceCanvas";
-import { ServiceGrid } from "@/components/service-grid";
+import { ServicesBentoGallery } from "@/components/services-bento-gallery";
+import { services } from "@/lib/site-data";
 
 export default function HomePage(): React.JSX.Element {
   return (
     <>
       <HeroSequenceCanvas dir="rtl" locale="ar" />
 
-      <section className="py-20 sm:py-24">
-        <div className="container-shell">
-          <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <div className="max-w-xl">
-              <p className="mb-3 text-sm font-bold text-kader-blue">خدماتنا</p>
-              <h2 className="text-3xl font-bold leading-snug text-kader-navy sm:text-4xl">
-                مسارات متعددة لاحتياجات مختلفة
-              </h2>
-            </div>
-            <Link
-              className="w-fit border-b border-kader-yellow pb-1 text-sm font-bold text-kader-navy"
-              href="/services"
-            >
-              عرض جميع الخدمات
-            </Link>
-          </div>
-          <ServiceGrid compact />
-        </div>
-      </section>
+      <ServicesBentoGallery services={services.slice(0, 3)} variant="home" />
 
       <section className="bg-kader-paper py-20">
         <div className="container-shell grid gap-10 md:grid-cols-2">
