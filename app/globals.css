@@ -1,0 +1,81 @@
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --kader-navy: #10243a;
+  --kader-blue: #183b5b;
+  --kader-yellow: #f5b82e;
+  --kader-paper: #f5f7fa;
+  --kader-ink: #172333;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #ffffff;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--kader-ink);
+  font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--kader-yellow);
+  color: var(--kader-navy);
+}
+
+:focus-visible {
+  outline: 3px solid var(--kader-yellow);
+  outline-offset: 4px;
+}
+
+.container-shell {
+  width: min(100% - 3rem, 76rem);
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .container-shell {
+    width: min(100% - 2rem, 76rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -40,11 +40,26 @@ The repository is being initialized. The first implementation milestone establis
 | Light Background | `#F5F7FA` |
 | Text Dark | `#172333` |
 
-Typography: IBM Plex Sans Arabic for Arabic content and Inter for English content.
+Typography: IBM Plex Sans Arabic for Arabic content and Inter for English content. Both font families are bundled locally to avoid third-party font requests at runtime.
 
 ## Local development
 
-The application setup and exact commands will be documented after the framework foundation is committed.
+Install dependencies and start the local development server:
+
+```bash
+npm install
+npm run dev
+```
+
+Quality checks:
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
+
+The project uses Node.js 20 or newer. CI runs the same lint, type-check, and production-build checks on pull requests and pushes to the main branch.
 
 ## Data integrity
 
