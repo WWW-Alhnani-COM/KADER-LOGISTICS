@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   description:
     "خدمات الشحن والحلول اللوجستية للأفراد والشركات. تعرّف على خدمات كادر واطلب عرض سعر.",
   applicationName: "KADER LOGISTICS",
-  metadataBase: new URL("https://kader-logistics.example"),
   openGraph: {
     type: "website",
     siteName: "KADER LOGISTICS",
