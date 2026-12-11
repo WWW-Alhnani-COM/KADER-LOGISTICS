@@ -156,6 +156,7 @@ export function HeroSequenceCanvas({
       );
 
       await Promise.all(remainingFramePromises);
+      if (!disposed) drawFrame(currentFrameRef.current);
     });
 
     gsap.registerPlugin(ScrollTrigger);
