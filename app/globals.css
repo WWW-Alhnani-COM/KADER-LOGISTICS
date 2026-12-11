@@ -96,7 +96,6 @@ a {
   overflow: hidden;
   color: #fff;
   background: var(--kader-navy);
-  contain: layout paint;
 }
 .kader-hero-canvas,
 .kader-hero-vignette {
