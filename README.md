@@ -40,7 +40,7 @@ The repository is being initialized. The first implementation milestone establis
 | Light Background | `#F5F7FA` |
 | Text Dark | `#172333` |
 
-Typography: IBM Plex Sans Arabic for Arabic content and Inter for English content.
+Typography: IBM Plex Sans Arabic for Arabic content and Inter for English content. Both font families are bundled locally to avoid third-party font requests at runtime.
 
 ## Local development
 
