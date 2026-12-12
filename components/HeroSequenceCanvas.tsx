@@ -297,9 +297,6 @@ export function HeroSequenceCanvas({
   const isArabic = locale === "ar";
   const gradientDirection =
     dir === "rtl" ? "bg-gradient-to-l" : "bg-gradient-to-r";
-  const hudPosition =
-    dir === "rtl" ? "right-6 sm:right-12" : "left-6 sm:left-12";
-
   return (
     <section
       ref={sectionRef}
