@@ -35,23 +35,23 @@ function BentoServiceCard({ service, index, progress, compact }: BentoServiceCar
   const image = SERVICE_IMAGES[index % SERVICE_IMAGES.length];
 
   const layoutClass = compact
-    ? index === 0 ? "lg:col-span-2 lg:row-span-2" : "lg:col-span-1"
+    ? "lg:col-span-1 lg:row-span-1"
     : index === 0 ? "lg:col-span-7 lg:row-span-2"
       : index === 1 || index === 2 ? "lg:col-span-5" : "lg:col-span-4";
 
   return (
     <motion.article
-      className={`group relative isolate ${compact ? "min-h-52 lg:min-h-0" : "min-h-64 lg:min-h-0"} overflow-hidden rounded-[1.35rem] bg-kader-navy shadow-[0_14px_38px_rgba(16,36,58,0.12)] ${layoutClass}`}
+      className={`group relative isolate ${compact ? "min-h-40 lg:min-h-0" : "min-h-64 lg:min-h-0"} overflow-hidden rounded-[1.35rem] bg-kader-navy shadow-[0_14px_38px_rgba(16,36,58,0.12)] ${layoutClass}`}
       style={{ y: reduceMotion ? 0 : y, scale: reduceMotion ? 1 : scale, opacity: reduceMotion ? 1 : opacity }}
     >
       <Image src={image} alt="" aria-hidden="true" draggable={false} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 70vw" unoptimized className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#081827] via-[#10243a]/55 to-[#10243a]/10" />
       <div className="absolute inset-x-0 top-0 h-1 bg-kader-yellow opacity-90" />
-      <div className={`flex h-full ${compact ? "min-h-52 p-5 sm:p-6" : "min-h-64 p-6 sm:p-8"} flex-col justify-end text-white lg:min-h-0`}>
+      <div className={`flex h-full ${compact ? "min-h-40 p-4 sm:p-5" : "min-h-64 p-6 sm:p-8"} flex-col justify-end text-white lg:min-h-0`}>
         <span className="mb-3 block h-px w-10 bg-kader-yellow" />
-        <h3 className={`max-w-xl font-bold leading-snug ${compact ? "text-lg sm:text-xl" : "text-xl sm:text-2xl"}`}>{service.title}</h3>
-        <p className={`mt-2 max-w-lg text-sm leading-7 text-white/80 ${compact ? "line-clamp-2" : ""}`}>{service.shortDescription}</p>
-        <Link href={`/services/${service.slug}`} className={`mt-4 inline-flex w-fit items-center gap-2 border-b border-kader-yellow pb-1 text-sm font-bold text-white transition-colors hover:text-kader-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kader-yellow ${compact ? "text-xs sm:text-sm" : ""}`}>
+        <h3 className={`max-w-xl font-bold leading-snug ${compact ? "text-base sm:text-lg" : "text-xl sm:text-2xl"}`}>{service.title}</h3>
+        <p className={`mt-1.5 max-w-lg text-sm leading-6 text-white/80 ${compact ? "line-clamp-2 text-xs sm:text-sm" : ""}`}>{service.shortDescription}</p>
+        <Link href={`/services/${service.slug}`} className={`${compact ? "mt-3" : "mt-4"} inline-flex w-fit items-center gap-2 border-b border-kader-yellow pb-1 text-sm font-bold text-white transition-colors hover:text-kader-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kader-yellow ${compact ? "text-xs sm:text-sm" : ""}`}>
           تفاصيل الخدمة <span aria-hidden="true">←</span>
         </Link>
       </div>
@@ -81,9 +81,9 @@ export function ServicesBentoGallery({ services, variant = "all" }: ServicesBent
           {compact ? <Link className="w-fit border-b border-kader-yellow pb-1 text-sm font-bold text-kader-navy" href="/services">عرض جميع الخدمات</Link> : null}
         </div>
 
-        <div className="relative h-auto min-h-0 lg:sticky lg:top-20 lg:h-[calc(100svh-6rem)] lg:min-h-[42rem]">
+        <div className={compact ? "relative h-auto min-h-0" : "relative h-auto min-h-0 lg:sticky lg:top-20 lg:h-[calc(100svh-6rem)] lg:min-h-[42rem]"}>
           <div className={compact
-            ? "grid h-auto auto-rows-[minmax(16rem,auto)] grid-cols-1 gap-3 sm:grid-cols-2 lg:h-full lg:auto-rows-auto lg:grid-cols-3 lg:grid-rows-2"
+            ? "grid h-auto auto-rows-[10rem] grid-cols-1 gap-3 sm:grid-cols-2 lg:auto-rows-[10rem] lg:grid-cols-3"
             : "grid h-auto auto-rows-[minmax(16rem,auto)] grid-cols-1 gap-3 sm:grid-cols-2 lg:h-full lg:auto-rows-auto lg:grid-cols-12 lg:grid-rows-3"}>
             {services.map((service, index) => <BentoServiceCard key={service.slug} service={service} index={index} progress={scrollYProgress} compact={compact} />)}
           </div>
