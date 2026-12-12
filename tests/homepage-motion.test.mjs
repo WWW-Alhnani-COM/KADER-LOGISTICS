@@ -43,7 +43,7 @@ test("both motion modes map the hero section scroll progress to the sequence", (
 });
 
 test("reduced-motion preference avoids tweened language transitions", () => {
-  const reducedMotionBranch = hero.match(/if \(reducedMotion\) \{([\s\S]*?)\n      \}/);
+  const reducedMotionBranch = hero.match(/if \(reducedMotion\) \{\n        \/\/ Keep scroll-driven frame updates, but do not pin or tween the stage\/text\.([\s\S]*?)\n      \}/);
   assert.ok(reducedMotionBranch);
   assert.doesNotMatch(reducedMotionBranch[1], /timeline\.to\(/);
   assert.match(hero, /if \(reducedMotion\) \{[\s\S]*?gsap\.set\(arabicContent/);
