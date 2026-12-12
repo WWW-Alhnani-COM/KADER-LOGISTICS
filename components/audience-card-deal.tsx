@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import {
@@ -105,11 +106,12 @@ function CardDealItem({
       >
         <div className="relative">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-[#10243A]">
-            <img
+            <Image
               src={card.image}
               alt={card.imageAlt}
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
             />
             <motion.div
               aria-hidden="true"
