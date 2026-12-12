@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HeroSequenceCanvas } from "@/components/HeroSequenceCanvas";
 import { ServicesBentoGallery } from "@/components/services-bento-gallery";
+import { AudienceCardDeal } from "@/components/audience-card-deal";
 import { services } from "@/lib/site-data";
 
 export default function HomePage(): React.JSX.Element {
@@ -10,41 +11,7 @@ export default function HomePage(): React.JSX.Element {
 
       <ServicesBentoGallery services={services.slice(0, 3)} variant="home" />
 
-      <section className="bg-kader-paper py-20">
-        <div className="container-shell grid gap-10 md:grid-cols-2">
-          <article className="border-r-4 border-kader-yellow bg-white p-8 sm:p-10">
-            <p className="text-sm font-bold text-kader-blue">للأفراد</p>
-            <h2 className="mt-4 text-2xl font-bold text-kader-navy">
-              شحنة شخصية أو احتياج خاص؟
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-slate-500">
-              ابدأ بتحديد نوع الشحنة والوجهة، وسنراجع المعلومات اللازمة لدراسة الخدمة.
-            </p>
-            <Link
-              className="mt-7 inline-block border-b border-kader-yellow pb-1 text-sm font-bold text-kader-navy"
-              href="/individuals"
-            >
-              خدمات الأفراد
-            </Link>
-          </article>
-
-          <article className="border-r-4 border-kader-blue bg-white p-8 sm:p-10">
-            <p className="text-sm font-bold text-kader-blue">للشركات</p>
-            <h2 className="mt-4 text-2xl font-bold text-kader-navy">
-              احتياجات نقل مرتبطة بأعمالك
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-slate-500">
-              اعرض طبيعة نشاطك واحتياجات الشحن لنتمكن من دراسة الخيارات اللوجستية المناسبة.
-            </p>
-            <Link
-              className="mt-7 inline-block border-b border-kader-yellow pb-1 text-sm font-bold text-kader-navy"
-              href="/business"
-            >
-              حلول الشركات
-            </Link>
-          </article>
-        </div>
-      </section>
+      <AudienceCardDeal />
 
       <section className="py-20">
         <div className="container-shell flex flex-col justify-between gap-8 border-y border-slate-200 py-12 md:flex-row md:items-center">
