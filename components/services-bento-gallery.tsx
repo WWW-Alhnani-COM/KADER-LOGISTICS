@@ -42,7 +42,12 @@ function BentoServiceCard({ service, index, progress, compact }: BentoServiceCar
   return (
     <motion.article
       className={`group relative isolate ${compact ? "min-h-[30rem] lg:min-h-0" : "min-h-64 lg:min-h-0"} overflow-hidden rounded-[1.35rem] bg-kader-navy shadow-[0_14px_38px_rgba(16,36,58,0.12)] ${layoutClass}`}
-      style={{ y: reduceMotion ? 0 : y, scale: reduceMotion ? 1 : scale, opacity: reduceMotion ? 1 : opacity }}
+      style={{
+        y: reduceMotion ? 0 : y,
+        scale: reduceMotion ? 1 : scale,
+        // The home gallery must keep its full color and contrast at every scroll position.
+        opacity: compact || reduceMotion ? 1 : opacity,
+      }}
     >
       <Image src={image} alt="" aria-hidden="true" draggable={false} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 70vw" unoptimized className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#081827] via-[#10243a]/55 to-[#10243a]/10" />
