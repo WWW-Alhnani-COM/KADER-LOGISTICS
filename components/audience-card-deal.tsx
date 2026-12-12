@@ -109,10 +109,11 @@ function CardDealItem({
       >
         <div>
           <p className="text-sm font-bold text-current">{card.audience}</p>
-          <h3 className="mt-5 max-w-lg text-2xl font-bold leading-[1.55] text-kader-navy sm:text-3xl">
+          <h3 className="mt-5 max-w-lg text-2xl font-bold leading-[1.55] text-current sm:text-3xl">
             {card.title}
           </h3>
-          <p className="mt-4 max-w-lg text-sm leading-8 text-slate-600 sm:text-base">
+          <p className="mt-4 max-w-lg text-sm leading-8 sm:text-base"
+            style={{ color: reduceMotion ? "#475569" : descriptionColor }}>
             {card.description}
           </p>
         </div>
