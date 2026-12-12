@@ -41,13 +41,13 @@ function BentoServiceCard({ service, index, progress, compact }: BentoServiceCar
 
   return (
     <motion.article
-      className={`group relative isolate ${compact ? "min-h-40 lg:min-h-0" : "min-h-64 lg:min-h-0"} overflow-hidden rounded-[1.35rem] bg-kader-navy shadow-[0_14px_38px_rgba(16,36,58,0.12)] ${layoutClass}`}
+      className={`group relative isolate ${compact ? "min-h-[30rem] lg:min-h-0" : "min-h-64 lg:min-h-0"} overflow-hidden rounded-[1.35rem] bg-kader-navy shadow-[0_14px_38px_rgba(16,36,58,0.12)] ${layoutClass}`}
       style={{ y: reduceMotion ? 0 : y, scale: reduceMotion ? 1 : scale, opacity: reduceMotion ? 1 : opacity }}
     >
       <Image src={image} alt="" aria-hidden="true" draggable={false} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 70vw" unoptimized className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#081827] via-[#10243a]/55 to-[#10243a]/10" />
       <div className="absolute inset-x-0 top-0 h-1 bg-kader-yellow opacity-90" />
-      <div className={`flex h-full ${compact ? "min-h-40 p-4 sm:p-5" : "min-h-64 p-6 sm:p-8"} flex-col justify-end text-white lg:min-h-0`}>
+      <div className={`flex h-full ${compact ? "min-h-[30rem] p-6 sm:p-8" : "min-h-64 p-6 sm:p-8"} flex-col justify-end text-white lg:min-h-0`}>
         <span className="mb-3 block h-px w-10 bg-kader-yellow" />
         <h3 className={`max-w-xl font-bold leading-snug ${compact ? "text-base sm:text-lg" : "text-xl sm:text-2xl"}`}>{service.title}</h3>
         <p className={`mt-1.5 max-w-lg text-sm leading-6 text-white/80 ${compact ? "line-clamp-2 text-xs sm:text-sm" : ""}`}>{service.shortDescription}</p>
@@ -66,7 +66,7 @@ export function ServicesBentoGallery({ services, variant = "all" }: ServicesBent
 
   return (
     <section ref={sectionRef} aria-labelledby={compact ? "home-services-title" : "all-services-title"}
-      className={compact ? "relative py-20 sm:py-24 lg:min-h-[190vh]" : "relative py-16 sm:py-20 lg:min-h-[235vh]"}>
+      className={compact ? "relative pb-8 pt-14 sm:pb-10 sm:pt-16 lg:min-h-0" : "relative py-16 sm:py-20 lg:min-h-[235vh]"}>
       <div className="container-shell">
         <div className="mb-9 flex flex-col justify-between gap-5 md:mb-12 md:flex-row md:items-end">
           <div className="max-w-2xl">
@@ -83,7 +83,7 @@ export function ServicesBentoGallery({ services, variant = "all" }: ServicesBent
 
         <div className={compact ? "relative h-auto min-h-0" : "relative h-auto min-h-0 lg:sticky lg:top-20 lg:h-[calc(100svh-6rem)] lg:min-h-[42rem]"}>
           <div className={compact
-            ? "grid h-auto auto-rows-[10rem] grid-cols-1 gap-3 sm:grid-cols-2 lg:auto-rows-[10rem] lg:grid-cols-3"
+            ? "grid h-auto auto-rows-[30rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[30rem] lg:grid-cols-3"
             : "grid h-auto auto-rows-[minmax(16rem,auto)] grid-cols-1 gap-3 sm:grid-cols-2 lg:h-full lg:auto-rows-auto lg:grid-cols-12 lg:grid-rows-3"}>
             {services.map((service, index) => <BentoServiceCard key={service.slug} service={service} index={index} progress={scrollYProgress} compact={compact} />)}
           </div>
