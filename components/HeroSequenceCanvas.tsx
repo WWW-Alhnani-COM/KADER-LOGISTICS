@@ -412,15 +412,6 @@ export function HeroSequenceCanvas({
           </div>
         </div>
 
-        <div
-          aria-hidden="true"
-          className={`absolute top-10 z-20 flex items-center gap-3 text-[10px] tracking-[0.2em] text-white/70 ${hudPosition}`}
-        >
-          <span className="h-2 w-2 bg-[#F5B82E]" />
-          K / LOGISTICS
-          <span className="h-px w-10 bg-[#F5B82E]/70" />
-          01—60
-        </div>
       </div>
     </section>
   );
