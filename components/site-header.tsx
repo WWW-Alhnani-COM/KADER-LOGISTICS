@@ -46,27 +46,18 @@ export function SiteHeader(): React.JSX.Element {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300 ${headerSurface}`}>
       <div className="container-shell flex min-h-[5rem] items-center justify-between gap-5">
-        <div className="flex min-w-0 items-center gap-4">
-          <button
-            type="button"
-            aria-label={isMenuOpen ? "إغلاق القائمة" : "فتح القائمة"}
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-primary-navigation"
-            onClick={() => setIsMenuOpen((open) => !open)}
-            className={`group grid size-10 shrink-0 place-items-center transition-colors xl:hidden ${foreground} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kader-yellow`}
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-              {isMenuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M3 7h18M3 12h18M3 17h18" />}
-            </svg>
-          </button>
-
-          <Link aria-label="كادر للخدمات اللوجستية - الرئيسية" className={`flex shrink-0 items-center gap-3 ${foreground}`} href="/">
-            <span className="grid size-10 place-items-center border border-kader-yellow/80 bg-kader-yellow text-xl font-bold text-kader-navy">ك</span>
-            <span className="leading-tight">
-              <span className="block text-lg font-bold tracking-[0.08em]">KADER</span>
-            </span>
-          </Link>
-        </div>
+        <button
+          type="button"
+          aria-label={isMenuOpen ? "إغلاق القائمة" : "فتح القائمة"}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-primary-navigation"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          className={`group grid size-10 shrink-0 place-items-center transition-colors xl:hidden ${foreground} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kader-yellow`}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+            {isMenuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M3 7h18M3 12h18M3 17h18" />}
+          </svg>
+        </button>
 
         <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-5 xl:flex">
           {mainNavigation.map((item) => (
@@ -81,6 +72,12 @@ export function SiteHeader(): React.JSX.Element {
           ))}
         </nav>
 
+        <Link aria-label="كادر للخدمات اللوجستية - الرئيسية" className={`flex shrink-0 items-center gap-3 ${foreground}`} href="/">
+          <span className="grid size-10 place-items-center border border-kader-yellow/80 bg-kader-yellow text-xl font-bold text-kader-navy">ك</span>
+          <span className="leading-tight">
+            <span className="block text-lg font-bold tracking-[0.08em]">KADER</span>
+          </span>
+        </Link>
       </div>
 
       {isMenuOpen && (
