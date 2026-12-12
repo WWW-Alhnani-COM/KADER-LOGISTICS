@@ -72,12 +72,6 @@ function CardDealItem({
     [start + 0.08, start + 0.28, end, end + 0.16],
     ["#10243a", "#ffffff", "#ffffff", "#10243a"],
   );
-  const descriptionColor = useTransform(
-    progress,
-    [start + 0.08, start + 0.28, end, end + 0.16],
-    ["#475569", "#ffffff", "#ffffff", "#475569"],
-  );
-
   const accentClass =
     card.accent === "yellow"
       ? "border-kader-yellow"
@@ -112,8 +106,7 @@ function CardDealItem({
           <h3 className="mt-5 max-w-lg text-2xl font-bold leading-[1.55] text-current sm:text-3xl">
             {card.title}
           </h3>
-          <p className="mt-4 max-w-lg text-sm leading-8 sm:text-base"
-            style={{ color: reduceMotion ? "#475569" : descriptionColor }}>
+          <p className="mt-4 max-w-lg text-sm leading-8 text-current/75 sm:text-base">
             {card.description}
           </p>
         </div>
