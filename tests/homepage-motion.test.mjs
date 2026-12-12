@@ -26,7 +26,7 @@ test("services cards retain full opacity instead of fading in from 72 percent", 
 });
 
 test("both motion modes map the hero section scroll progress to the sequence", () => {
-  const reducedMotionBranch = hero.match(/if \(reducedMotion\) \{([\s\S]*?)\n      \}/);
+  const reducedMotionBranch = hero.match(/if \(reducedMotion\) \{\n        \/\/ Keep scroll-driven frame updates, but do not pin or tween the stage\/text\.([\s\S]*?)\n      \}/);
   assert.ok(reducedMotionBranch, "reduced-motion branch exists");
   assert.match(reducedMotionBranch[1], /updateSequence\(self\.progress\)/);
   assert.match(reducedMotionBranch[1], /updateLanguageVisibility\(self\.progress\)/);
