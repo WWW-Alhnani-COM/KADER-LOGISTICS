@@ -75,7 +75,7 @@ function CardDealItem({
   // opacity, and the blue image wash. No perspective or 3D rotations.
   const x = useTransform(progress, [start, end], [direction * 170, 0]);
   const y = useTransform(progress, [start, end], [220, 0]);
-  const opacity = useTransform(progress, [start, start + 0.12, end], [0, 1, 1]);
+  const opacity = useTransform(progress, [start, start + 0.12, end, 1], [0, 1, 1, 1]);
   const tintOpacity = useTransform(
     progress,
     [start + 0.08, start + 0.28, end, end + 0.16],
@@ -201,7 +201,7 @@ export function AudienceCardDeal(): React.JSX.Element {
     <section
       ref={sectionRef}
       aria-labelledby="audience-deal-title"
-      className="relative isolate min-h-0 overflow-clip bg-white py-16 sm:py-20 lg:min-h-[180vh] lg:py-0"
+      className="relative isolate min-h-0 overflow-visible bg-white py-16 sm:py-20 lg:min-h-[180vh] lg:py-0"
     >
       <div
         aria-hidden="true"
