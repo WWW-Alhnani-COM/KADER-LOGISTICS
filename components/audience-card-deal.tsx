@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useReducedMotion,
@@ -27,6 +27,7 @@ interface CardDealItemProps {
   index: number;
   progress: MotionValue<number>;
   reduceMotion: boolean;
+  isMobileViewport: boolean;
 }
 
 const AUDIENCE_CARDS: AudienceCard[] = [
@@ -66,6 +67,7 @@ function CardDealItem({
   index,
   progress,
   reduceMotion,
+  isMobileViewport,
 }: CardDealItemProps): React.JSX.Element {
   const start = index === 0 ? 0.08 : 0.28;
   const end = index === 0 ? 0.58 : 0.78;
@@ -95,9 +97,9 @@ function CardDealItem({
     <motion.article
       className="relative min-w-0"
       style={{
-        x: reduceMotion ? 0 : x,
-        y: reduceMotion ? 0 : y,
-        opacity: reduceMotion ? 1 : opacity,
+        x: reduceMotion || isMobileViewport ? 0 : x,
+        y: reduceMotion || isMobileViewport ? 0 : y,
+        opacity: reduceMotion || isMobileViewport ? 1 : opacity,
       }}
     >
       <Link
@@ -116,7 +118,7 @@ function CardDealItem({
             <motion.div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-[#0A45FF]"
-              style={{ opacity: reduceMotion ? 0 : tintOpacity }}
+              style={{ opacity: reduceMotion || isMobileViewport ? 0 : tintOpacity }}
             />
             <div
               aria-hidden="true"
@@ -186,6 +188,15 @@ function CardDealItem({
 export function AudienceCardDeal(): React.JSX.Element {
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
+  const [isMobileViewport, setIsMobileViewport] = useState(true);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 1023px)");
+    const updateViewport = (): void => setIsMobileViewport(mediaQuery.matches);
+    updateViewport();
+    mediaQuery.addEventListener("change", updateViewport);
+    return () => mediaQuery.removeEventListener("change", updateViewport);
+  }, []);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
@@ -212,8 +223,8 @@ export function AudienceCardDeal(): React.JSX.Element {
         <motion.div
           className="mb-8 max-w-2xl sm:mb-10"
           style={{
-            opacity: reduceMotion ? 1 : headingOpacity,
-            y: reduceMotion ? 0 : headingY,
+            opacity: reduceMotion || isMobileViewport ? 1 : headingOpacity,
+            y: reduceMotion || isMobileViewport ? 0 : headingY,
           }}
         >
           <p className="mb-3 text-sm font-bold text-kader-blue">اختر مسارك</p>
@@ -236,6 +247,7 @@ export function AudienceCardDeal(): React.JSX.Element {
               index={index}
               progress={scrollYProgress}
               reduceMotion={Boolean(reduceMotion)}
+              isMobileViewport={isMobileViewport}
             />
           ))}
         </div>

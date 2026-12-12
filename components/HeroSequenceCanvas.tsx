@@ -6,9 +6,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { getCanvasImageFilter } from "@/lib/image-filters";
 
-const FRAME_COUNT = 59;
+const FRAME_COUNT = 60;
 const LAST_FRAME_INDEX = FRAME_COUNT - 1;
-const MOBILE_BREAKPOINT = 767;
 const FRAME_LOAD_CONCURRENCY = 4;
 
 type Direction = "rtl" | "ltr";
@@ -30,7 +29,7 @@ function loadFrame(index: number): Promise<HTMLImageElement | null> {
     image.decoding = "async";
     image.onload = () => resolve(image);
     image.onerror = () => resolve(null);
-    image.src = getFramePath(index + 1);
+    image.src = getFramePath(index);
   });
 }
 
@@ -196,9 +195,6 @@ export function HeroSequenceCanvas({
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const isMobileViewport = window.matchMedia(
-      `(max-width: ${MOBILE_BREAKPOINT}px)`,
-    ).matches;
     const startsInArabic = locale === "ar";
 
     gsap.set(arabicContent, {
@@ -234,9 +230,10 @@ export function HeroSequenceCanvas({
           trigger: section,
           start: "top top",
           end: "bottom bottom",
-          pin: isMobileViewport ? false : stage,
-          scrub: 0.8,
-          anticipatePin: isMobileViewport ? 0 : 1,
+          pin: stage,
+          pinSpacing: true,
+          scrub: 0.65,
+          anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       });
@@ -310,11 +307,11 @@ export function HeroSequenceCanvas({
           : "KADER Logistics hero"
       }
       id="home-hero-sequence"
-      className="relative h-[300svh] bg-[#10243A] md:h-[300vh]"
+      className="relative h-[300svh] bg-[#10243A]"
     >
       <div
         ref={stageRef}
-        className="sticky top-0 h-[100svh] w-screen overflow-hidden bg-[#10243A] md:relative md:h-screen"
+        className="relative h-[100svh] w-full overflow-hidden bg-[#10243A]"
       >
         <canvas
           ref={canvasRef}
@@ -418,7 +415,7 @@ export function HeroSequenceCanvas({
           <span className="h-2 w-2 bg-[#F5B82E]" />
           K / LOGISTICS
           <span className="h-px w-10 bg-[#F5B82E]/70" />
-          01—59
+          01—60
         </div>
       </div>
     </section>

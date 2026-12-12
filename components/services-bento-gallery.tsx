@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
@@ -24,14 +24,14 @@ interface BentoServiceCardProps {
   index: number;
   progress: MotionValue<number>;
   compact: boolean;
+  isMobileViewport: boolean;
 }
 
-function BentoServiceCard({ service, index, progress, compact }: BentoServiceCardProps): React.JSX.Element {
+function BentoServiceCard({ service, index, progress, compact, isMobileViewport }: BentoServiceCardProps): React.JSX.Element {
   const reduceMotion = useReducedMotion();
   const offset = index % 2 === 0 ? 64 : -64;
   const y = useTransform(progress, [0, 0.45, 1], [offset, offset * 0.35, 0]);
   const scale = useTransform(progress, [0, 0.55, 1], [0.91, 0.97, 1]);
-  const opacity = useTransform(progress, [0, 0.22, 0.72], [0.72, 1, 1]);
   const image = SERVICE_IMAGES[index % SERVICE_IMAGES.length];
 
   const layoutClass = compact
@@ -42,7 +42,11 @@ function BentoServiceCard({ service, index, progress, compact }: BentoServiceCar
   return (
     <motion.article
       className={`group relative isolate ${compact ? "min-h-[30rem] lg:min-h-0" : "min-h-64 lg:min-h-0"} overflow-hidden rounded-[1.35rem] bg-kader-navy shadow-[0_14px_38px_rgba(16,36,58,0.12)] ${layoutClass}`}
-      style={{ y: reduceMotion ? 0 : y, scale: reduceMotion ? 1 : scale, opacity: reduceMotion ? 1 : opacity }}
+      style={{
+        y: reduceMotion || isMobileViewport ? 0 : y,
+        scale: reduceMotion || isMobileViewport ? 1 : scale,
+        opacity: 1,
+      }}
     >
       <Image src={image} alt="" aria-hidden="true" draggable={false} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 70vw" unoptimized className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#081827] via-[#10243a]/55 to-[#10243a]/10" />
@@ -61,7 +65,16 @@ function BentoServiceCard({ service, index, progress, compact }: BentoServiceCar
 
 export function ServicesBentoGallery({ services, variant = "all" }: ServicesBentoGalleryProps): React.JSX.Element {
   const sectionRef = useRef<HTMLElement>(null);
+  const [isMobileViewport, setIsMobileViewport] = useState(true);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 1023px)");
+    const updateViewport = (): void => setIsMobileViewport(mediaQuery.matches);
+    updateViewport();
+    mediaQuery.addEventListener("change", updateViewport);
+    return () => mediaQuery.removeEventListener("change", updateViewport);
+  }, []);
   const compact = variant === "home";
 
   return (
@@ -85,7 +98,7 @@ export function ServicesBentoGallery({ services, variant = "all" }: ServicesBent
           <div className={compact
             ? "grid h-auto auto-rows-[30rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[30rem] lg:grid-cols-3"
             : "grid h-auto auto-rows-[minmax(16rem,auto)] grid-cols-1 gap-3 sm:grid-cols-2 lg:h-full lg:auto-rows-auto lg:grid-cols-12 lg:grid-rows-3"}>
-            {services.map((service, index) => <BentoServiceCard key={service.slug} service={service} index={index} progress={scrollYProgress} compact={compact} />)}
+            {services.map((service, index) => <BentoServiceCard key={service.slug} service={service} index={index} progress={scrollYProgress} compact={compact} isMobileViewport={isMobileViewport} />)}
           </div>
         </div>
       </div>
