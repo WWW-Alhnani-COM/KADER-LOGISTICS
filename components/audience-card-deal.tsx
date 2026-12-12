@@ -59,7 +59,7 @@ const AUDIENCE_CARDS: AudienceCard[] = [
 const NOTCH_BLOCK = 80;
 const ARROW_DISC = 64;
 const NOTCH_FILLET = 28;
-const SECTION_SURFACE = "#06182B";
+const SECTION_SURFACE = "#FFFFFF";
 
 function CardDealItem({
   card,
@@ -102,10 +102,10 @@ function CardDealItem({
     >
       <Link
         href={card.href}
-        className="group block rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-kader-yellow focus-visible:ring-offset-4 focus-visible:ring-offset-[#06182B]"
+        className="group block rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-kader-yellow focus-visible:ring-offset-4 focus-visible:ring-offset-white"
       >
         <div className="relative">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-[#10243A]">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] bg-[#10243A]">
             <Image
               src={card.image}
               alt={card.imageAlt}
@@ -167,13 +167,13 @@ function CardDealItem({
         </div>
 
         <div className="px-1 pb-2 pt-5 text-right">
-          <h3 className="text-2xl font-bold tracking-tight text-white sm:text-[1.7rem]">
+          <h3 className="text-xl font-bold tracking-tight text-kader-navy sm:text-2xl">
             {card.title}
           </h3>
-          <p className="mt-3 max-w-xl text-sm leading-8 text-white/65 sm:text-base">
+          <p className="mt-2 max-w-xl text-sm leading-7 text-slate-600 sm:text-[0.95rem]">
             {card.description}
           </p>
-          <span className="mt-4 inline-flex items-center gap-2 border-b border-kader-yellow pb-1 text-sm font-bold text-white transition-colors group-hover:text-kader-yellow">
+          <span className="mt-3 inline-flex items-center gap-2 border-b border-kader-yellow pb-1 text-sm font-bold text-kader-navy transition-colors group-hover:text-kader-blue">
             {card.linkLabel}
             <span aria-hidden="true">←</span>
           </span>
@@ -201,37 +201,34 @@ export function AudienceCardDeal(): React.JSX.Element {
     <section
       ref={sectionRef}
       aria-labelledby="audience-deal-title"
-      className="relative isolate min-h-0 overflow-clip bg-[#06182B] py-20 sm:py-24 lg:min-h-[190vh] lg:py-0"
+      className="relative isolate min-h-0 overflow-clip bg-white py-16 sm:py-20 lg:min-h-[180vh] lg:py-0"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        <div className="absolute -bottom-52 left-1/2 h-[38rem] w-[58rem] -translate-x-1/2 rounded-full bg-[#0A45FF]/25 blur-[110px]" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-kader-yellow/70 to-transparent" />
-      </div>
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-slate-200"
+      />
 
       <div className="container-shell lg:sticky lg:top-0 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:py-16">
         <motion.div
-          className="mb-10 max-w-2xl sm:mb-14"
+          className="mb-8 max-w-2xl sm:mb-10"
           style={{
             opacity: reduceMotion ? 1 : headingOpacity,
             y: reduceMotion ? 0 : headingY,
           }}
         >
-          <p className="mb-4 text-sm font-bold text-kader-yellow">اختر مسارك</p>
+          <p className="mb-3 text-sm font-bold text-kader-blue">اختر مسارك</p>
           <h2
             id="audience-deal-title"
-            className="text-3xl font-bold leading-snug text-white sm:text-4xl"
+            className="text-3xl font-bold leading-snug text-kader-navy sm:text-4xl"
           >
             خدمات مصممة لاحتياجك
           </h2>
-          <p className="mt-4 max-w-xl text-sm leading-8 text-white/65 sm:text-base">
+          <p className="mt-3 max-w-xl text-sm leading-8 text-slate-600 sm:text-base">
             سواء كانت شحنتك شخصية أو مرتبطة بأعمالك، ابدأ من المسار المناسب لك.
           </p>
         </motion.div>
 
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-7">
+        <div className="grid gap-6 sm:gap-7 lg:grid-cols-2 lg:gap-6">
           {AUDIENCE_CARDS.map((card, index) => (
             <CardDealItem
               key={card.href}

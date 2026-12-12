@@ -41,17 +41,17 @@ function BentoServiceCard({ service, index, progress, compact }: BentoServiceCar
 
   return (
     <motion.article
-      className={`group relative isolate min-h-64 overflow-hidden lg:min-h-0 rounded-[1.35rem] bg-kader-navy shadow-[0_18px_50px_rgba(16,36,58,0.14)] ${layoutClass}`}
+      className={`group relative isolate ${compact ? "min-h-52 lg:min-h-0" : "min-h-64 lg:min-h-0"} overflow-hidden rounded-[1.35rem] bg-kader-navy shadow-[0_14px_38px_rgba(16,36,58,0.12)] ${layoutClass}`}
       style={{ y: reduceMotion ? 0 : y, scale: reduceMotion ? 1 : scale, opacity: reduceMotion ? 1 : opacity }}
     >
       <Image src={image} alt="" aria-hidden="true" draggable={false} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 70vw" unoptimized className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#081827] via-[#10243a]/55 to-[#10243a]/10" />
       <div className="absolute inset-x-0 top-0 h-1 bg-kader-yellow opacity-90" />
-      <div className="flex h-full min-h-64 flex-col lg:min-h-0 justify-end p-6 text-white sm:p-8">
+      <div className={`flex h-full ${compact ? "min-h-52 p-5 sm:p-6" : "min-h-64 p-6 sm:p-8"} flex-col justify-end text-white lg:min-h-0`}>
         <span className="mb-3 block h-px w-10 bg-kader-yellow" />
-        <h3 className="max-w-xl text-xl font-bold leading-snug sm:text-2xl">{service.title}</h3>
-        <p className="mt-3 max-w-lg text-sm leading-7 text-white/80">{service.shortDescription}</p>
-        <Link href={`/services/${service.slug}`} className="mt-5 inline-flex w-fit items-center gap-2 border-b border-kader-yellow pb-1 text-sm font-bold text-white transition-colors hover:text-kader-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kader-yellow">
+        <h3 className={`max-w-xl font-bold leading-snug ${compact ? "text-lg sm:text-xl" : "text-xl sm:text-2xl"}`}>{service.title}</h3>
+        <p className={`mt-2 max-w-lg text-sm leading-7 text-white/80 ${compact ? "line-clamp-2" : ""}`}>{service.shortDescription}</p>
+        <Link href={`/services/${service.slug}`} className={`mt-4 inline-flex w-fit items-center gap-2 border-b border-kader-yellow pb-1 text-sm font-bold text-white transition-colors hover:text-kader-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kader-yellow ${compact ? "text-xs sm:text-sm" : ""}`}>
           تفاصيل الخدمة <span aria-hidden="true">←</span>
         </Link>
       </div>
