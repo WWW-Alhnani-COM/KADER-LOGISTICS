@@ -16,6 +16,8 @@ interface AudienceCard {
   description: string;
   linkLabel: string;
   href: string;
+  image: string;
+  imageAlt: string;
   accent: "yellow" | "blue";
 }
 
@@ -34,6 +36,9 @@ const AUDIENCE_CARDS: AudienceCard[] = [
       "ابدأ بتحديد نوع الشحنة والوجهة، وسنراجع المعلومات اللازمة لدراسة الخدمة.",
     linkLabel: "خدمات الأفراد",
     href: "/individuals",
+    image:
+      "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1400&q=85",
+    imageAlt: "حاويات شحن مرتبة في ميناء بحري",
     accent: "yellow",
   },
   {
@@ -43,9 +48,17 @@ const AUDIENCE_CARDS: AudienceCard[] = [
       "اعرض طبيعة نشاطك واحتياجات الشحن لنتمكن من دراسة الخيارات اللوجستية المناسبة.",
     linkLabel: "حلول الشركات",
     href: "/business",
+    image:
+      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85",
+    imageAlt: "مستودع لوجستي وتجهيز البضائع للشحن",
     accent: "blue",
   },
 ];
+
+const NOTCH_BLOCK = 80;
+const ARROW_DISC = 64;
+const NOTCH_FILLET = 28;
+const SECTION_SURFACE = "#06182B";
 
 function CardDealItem({
   card,
@@ -56,68 +69,114 @@ function CardDealItem({
   const start = index === 0 ? 0.08 : 0.28;
   const end = index === 0 ? 0.58 : 0.78;
   const direction = index === 0 ? -1 : 1;
+
+  // Keep the original scroll-driven entrance in 2D: horizontal/vertical travel,
+  // opacity, and the blue image wash. No perspective or 3D rotations.
   const x = useTransform(progress, [start, end], [direction * 170, 0]);
   const y = useTransform(progress, [start, end], [220, 0]);
-  const rotateX = useTransform(progress, [start, end], [28, 0]);
-  const rotateY = useTransform(progress, [start, end], [direction * 62, 0]);
-  const rotateZ = useTransform(progress, [start, end], [direction * 13, 0]);
   const opacity = useTransform(progress, [start, start + 0.12, end], [0, 1, 1]);
   const tintOpacity = useTransform(
     progress,
     [start + 0.08, start + 0.28, end, end + 0.16],
-    [0, 0.88, 0.88, 0],
+    [0, 0.2, 0.2, 0],
   );
-  const textColor = useTransform(
-    progress,
-    [start + 0.08, start + 0.28, end, end + 0.16],
-    ["#10243a", "#ffffff", "#ffffff", "#10243a"],
-  );
+
   const accentClass =
     card.accent === "yellow"
-      ? "border-kader-yellow"
-      : "border-kader-blue";
+      ? "group-hover:bg-kader-yellow"
+      : "group-hover:bg-kader-blue";
+  const accentTextClass =
+    card.accent === "yellow"
+      ? "group-hover:text-kader-navy"
+      : "group-hover:text-white";
 
   return (
     <motion.article
-      className="relative isolate min-h-[21rem] overflow-hidden rounded-[1.65rem] border border-white/10 bg-white p-7 text-kader-navy shadow-[0_28px_90px_rgba(0,0,0,0.28)] sm:min-h-[24rem] sm:p-10"
+      className="relative min-w-0"
       style={{
         x: reduceMotion ? 0 : x,
         y: reduceMotion ? 0 : y,
-        rotateX: reduceMotion ? 0 : rotateX,
-        rotateY: reduceMotion ? 0 : rotateY,
-        rotateZ: reduceMotion ? 0 : rotateZ,
         opacity: reduceMotion ? 1 : opacity,
-        transformPerspective: 1100,
-        transformOrigin: index === 0 ? "right bottom" : "left bottom",
       }}
     >
-      <div className={`absolute inset-y-0 right-0 w-1.5 ${accentClass} border-r-4`} />
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_100%_0%,rgba(10,69,255,0.96),rgba(10,69,255,0.72)_42%,rgba(10,69,255,0)_78%)]"
-        style={{ opacity: reduceMotion ? 0 : tintOpacity }}
-      />
-      <motion.div
-        className="relative flex h-full min-h-[18rem] flex-col justify-between sm:min-h-[17rem]"
-        style={{ color: reduceMotion ? "#10243a" : textColor }}
+      <Link
+        href={card.href}
+        className="group block rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-kader-yellow focus-visible:ring-offset-4 focus-visible:ring-offset-[#06182B]"
       >
-        <div>
-          <p className="text-sm font-bold text-current">{card.audience}</p>
-          <h3 className="mt-5 max-w-lg text-2xl font-bold leading-[1.55] text-current sm:text-3xl">
+        <div className="relative">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-[#10243A]">
+            <img
+              src={card.image}
+              alt={card.imageAlt}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+            />
+            <motion.div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[#0A45FF]"
+              style={{ opacity: reduceMotion ? 0 : tintOpacity }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06182B]/45 via-transparent to-black/10"
+            />
+            <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center pt-5">
+              <span className="rounded-full border border-white/45 bg-[#06182B]/35 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+                {card.audience}
+              </span>
+            </div>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="absolute bottom-0 right-0"
+            style={{
+              width: NOTCH_BLOCK,
+              height: NOTCH_BLOCK,
+              borderTopLeftRadius: NOTCH_BLOCK - ARROW_DISC / 2,
+              background: SECTION_SURFACE,
+            }}
+          />
+          {[
+            { bottom: NOTCH_BLOCK, right: 0 },
+            { bottom: 0, right: NOTCH_BLOCK },
+          ].map((position, cornerIndex) => (
+            <div
+              key={cornerIndex}
+              aria-hidden="true"
+              className="absolute"
+              style={{
+                ...position,
+                width: NOTCH_FILLET,
+                height: NOTCH_FILLET,
+                background: `radial-gradient(circle at top left, transparent ${NOTCH_FILLET - 0.5}px, ${SECTION_SURFACE} ${NOTCH_FILLET}px)`,
+              }}
+            />
+          ))}
+          <span
+            aria-hidden="true"
+            className={`absolute bottom-0 right-0 flex items-center justify-center rounded-full bg-white text-kader-navy transition-[background-color,color,transform] duration-300 group-hover:scale-105 ${accentClass} ${accentTextClass}`}
+            style={{ width: ARROW_DISC, height: ARROW_DISC }}
+          >
+            <span className="text-2xl leading-none transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+              ↗
+            </span>
+          </span>
+        </div>
+
+        <div className="px-1 pb-2 pt-5 text-right">
+          <h3 className="text-2xl font-bold tracking-tight text-white sm:text-[1.7rem]">
             {card.title}
           </h3>
-          <p className="mt-4 max-w-lg text-sm leading-8 text-current/75 sm:text-base">
+          <p className="mt-3 max-w-xl text-sm leading-8 text-white/65 sm:text-base">
             {card.description}
           </p>
+          <span className="mt-4 inline-flex items-center gap-2 border-b border-kader-yellow pb-1 text-sm font-bold text-white transition-colors group-hover:text-kader-yellow">
+            {card.linkLabel}
+            <span aria-hidden="true">←</span>
+          </span>
         </div>
-        <Link
-          href={card.href}
-          className="mt-8 inline-flex min-h-12 w-fit items-center border-b-2 border-kader-yellow pb-1 text-sm font-bold text-current transition-colors hover:text-kader-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kader-blue"
-        >
-          {card.linkLabel}
-          <span className="mr-3" aria-hidden="true">←</span>
-        </Link>
-      </motion.div>
+      </Link>
     </motion.article>
   );
 }
@@ -129,7 +188,11 @@ export function AudienceCardDeal(): React.JSX.Element {
     target: sectionRef,
     offset: ["start start", "end end"],
   });
-  const headingOpacity = useTransform(scrollYProgress, [0, 0.2, 0.42], [1, 1, 0.72]);
+  const headingOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.2, 0.42],
+    [1, 1, 0.72],
+  );
   const headingY = useTransform(scrollYProgress, [0, 0.42], [0, -24]);
 
   return (
@@ -166,7 +229,7 @@ export function AudienceCardDeal(): React.JSX.Element {
           </p>
         </motion.div>
 
-        <div className="grid gap-5 [perspective:1400px] lg:grid-cols-2 lg:gap-7">
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-7">
           {AUDIENCE_CARDS.map((card, index) => (
             <CardDealItem
               key={card.href}
