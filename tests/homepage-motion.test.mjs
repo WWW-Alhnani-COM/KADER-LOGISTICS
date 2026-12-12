@@ -23,3 +23,22 @@ test("services cards retain full opacity instead of fading in from 72 percent", 
   assert.match(services, /opacity: 1,/);
   assert.doesNotMatch(services, /\[0, 0\.22, 0\.72\], \[0\.72, 1, 1\]/);
 });
+
+test("reduced-motion hero remains scroll-driven and pins without extra spacer", () => {
+  const reducedMotionBranch = hero.match(/if \(reducedMotion\) \{\n        \/\/ Scroll is a direct user action: keep frame progression available,\n        \/\/ but avoid tweened text movement when reduced motion is requested\.([\s\S]*?)\n      \}/);
+  assert.ok(reducedMotionBranch, "reduced-motion branch exists");
+  assert.match(reducedMotionBranch[1], /pin: stage,/);
+  assert.match(reducedMotionBranch[1], /pinSpacing: false,/);
+  assert.match(reducedMotionBranch[1], /updateSequence\(self\.progress\)/);
+  assert.match(reducedMotionBranch[1], /updateLanguageVisibility\(self\.progress\)/);
+  assert.match(reducedMotionBranch[1], /onRefresh:/);
+  assert.match(hero, /className="relative h-\[300svh\] bg-\[#10243A\]"/);
+  assert.match(hero, /pinSpacing: false,/);
+});
+
+test("reduced-motion preference avoids tweened language transitions", () => {
+  const reducedMotionBranch = hero.match(/if \(reducedMotion\) \{\n        \/\/ Scroll is a direct user action: keep frame progression available,\n        \/\/ but avoid tweened text movement when reduced motion is requested\.([\s\S]*?)\n      \}/);
+  assert.ok(reducedMotionBranch);
+  assert.doesNotMatch(reducedMotionBranch[1], /timeline\.to\(/);
+  assert.match(hero, /if \(reducedMotion\) \{[\s\S]*?gsap\.set\(arabicContent/);
+});
