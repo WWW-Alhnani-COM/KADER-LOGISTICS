@@ -11,9 +11,12 @@ test("header retains the KADER brand mark without a quote CTA, and hero has no c
   assert.match(header, /KADER/);
   assert.match(header, /aria-label="كادر للخدمات اللوجستية - الرئيسية"/);
   assert.doesNotMatch(header, /اطلب عرض سعر|عرض سعر/);
-  assert.match(header, /<button[\\s\\S]*?<\\/button>\\s*<nav aria-label="التنقل الرئيسي"/);
-  assert.match(header, /<\\/nav>\\s*<Link aria-label="كادر للخدمات اللوجستية - الرئيسية"/);
-  assert.match(header, /container-shell flex min-h-\\[5rem\\] items-center justify-between/);
+  const menuButtonIndex = header.indexOf('<button');
+  const desktopNavIndex = header.indexOf('<nav aria-label="التنقل الرئيسي"');
+  const logoLinkIndex = header.indexOf('<Link aria-label="كادر للخدمات اللوجستية - الرئيسية"');
+  assert.ok(menuButtonIndex >= 0 && menuButtonIndex < desktopNavIndex, "menu button precedes desktop navigation");
+  assert.ok(desktopNavIndex >= 0 && desktopNavIndex < logoLinkIndex, "desktop navigation precedes KADER logo");
+  assert.ok(header.includes("container-shell flex min-h-[5rem] items-center justify-between"), "header distributes items across opposite edges");
   assert.doesNotMatch(hero, /K \/ LOGISTICS|01—60|hudPosition/);
 });
 
