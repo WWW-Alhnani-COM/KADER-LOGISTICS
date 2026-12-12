@@ -67,6 +67,16 @@ function CardDealItem({
     [start + 0.08, start + 0.28, end, end + 0.16],
     [0, 0.88, 0.88, 0],
   );
+  const textColor = useTransform(
+    progress,
+    [start + 0.08, start + 0.28, end, end + 0.16],
+    ["#10243a", "#ffffff", "#ffffff", "#10243a"],
+  );
+  const descriptionColor = useTransform(
+    progress,
+    [start + 0.08, start + 0.28, end, end + 0.16],
+    ["#475569", "#ffffff", "#ffffff", "#475569"],
+  );
 
   const accentClass =
     card.accent === "yellow"
@@ -93,9 +103,12 @@ function CardDealItem({
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_100%_0%,rgba(10,69,255,0.96),rgba(10,69,255,0.72)_42%,rgba(10,69,255,0)_78%)]"
         style={{ opacity: reduceMotion ? 0 : tintOpacity }}
       />
-      <div className="relative flex h-full min-h-[18rem] flex-col justify-between sm:min-h-[17rem]">
+      <motion.div
+        className="relative flex h-full min-h-[18rem] flex-col justify-between sm:min-h-[17rem]"
+        style={{ color: reduceMotion ? "#10243a" : textColor }}
+      >
         <div>
-          <p className="text-sm font-bold text-kader-blue">{card.audience}</p>
+          <p className="text-sm font-bold text-current">{card.audience}</p>
           <h3 className="mt-5 max-w-lg text-2xl font-bold leading-[1.55] text-kader-navy sm:text-3xl">
             {card.title}
           </h3>
@@ -105,7 +118,7 @@ function CardDealItem({
         </div>
         <Link
           href={card.href}
-          className="mt-8 inline-flex min-h-12 w-fit items-center border-b-2 border-kader-yellow pb-1 text-sm font-bold text-kader-navy transition-colors hover:text-kader-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kader-blue"
+          className="mt-8 inline-flex min-h-12 w-fit items-center border-b-2 border-kader-yellow pb-1 text-sm font-bold text-current transition-colors hover:text-kader-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kader-blue"
         >
           {card.linkLabel}
           <span className="mr-3" aria-hidden="true">←</span>
