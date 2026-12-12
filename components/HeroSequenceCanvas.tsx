@@ -7,6 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const FRAME_COUNT = 59;
 const LAST_FRAME_INDEX = FRAME_COUNT - 1;
+const MOBILE_BREAKPOINT = 767;
+const FRAME_LOAD_CONCURRENCY = 4;
 
 type Direction = "rtl" | "ltr";
 type Locale = "ar" | "en";
@@ -63,26 +65,31 @@ export function HeroSequenceCanvas({
     }
 
     let disposed = false;
+    let nextFrameToLoad = 1;
 
     const drawFrame = (requestedIndex: number): void => {
       const context = canvas.getContext("2d");
       if (!context) return;
 
       const images = imagesRef.current;
+      const boundedIndex = Math.min(
+        LAST_FRAME_INDEX,
+        Math.max(0, requestedIndex),
+      );
       const image =
-        images[requestedIndex] ??
+        images[boundedIndex] ??
         images
-          .slice(0, requestedIndex + 1)
+          .slice(0, boundedIndex + 1)
           .reverse()
           .find((candidate): candidate is HTMLImageElement => candidate !== null) ??
         images.find((candidate): candidate is HTMLImageElement => candidate !== null);
 
-      if (!image) return;
+      if (!image || image.naturalWidth === 0 || image.naturalHeight === 0) return;
 
       const bounds = canvas.getBoundingClientRect();
       const width = Math.max(1, bounds.width);
       const height = Math.max(1, bounds.height);
-      const pixelRatio = Math.max(1, window.devicePixelRatio || 1);
+      const pixelRatio = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
       const pixelWidth = Math.round(width * pixelRatio);
       const pixelHeight = Math.round(height * pixelRatio);
 
@@ -119,48 +126,70 @@ export function HeroSequenceCanvas({
 
       currentFrameRef.current = frameIndex;
       drawFrame(frameIndex);
+    };
 
-      const englishIsActive = safeProgress >= 0.47;
+    const updateLanguageVisibility = (progress: number): void => {
+      const englishIsActive = progress >= 0.47;
       arabicContent.setAttribute("aria-hidden", String(englishIsActive));
       englishContent.setAttribute("aria-hidden", String(!englishIsActive));
     };
 
     const handleResize = (): void => {
       drawFrame(currentFrameRef.current);
+      ScrollTrigger.refresh();
     };
 
-    const resizeObserver = new ResizeObserver(handleResize);
+    const resizeObserver = new ResizeObserver(() => {
+      drawFrame(currentFrameRef.current);
+    });
     resizeObserver.observe(stage);
     window.addEventListener("resize", handleResize);
+    window.addEventListener("orientationchange", handleResize);
 
-    const firstFramePromise = loadFrame(0).then((image) => {
-      if (disposed || !image) return;
-      imagesRef.current[0] = image;
-      drawFrame(0);
-    });
+    const loadRemainingFrames = async (): Promise<void> => {
+      const worker = async (): Promise<void> => {
+        while (!disposed) {
+          const frameIndex = nextFrameToLoad;
+          if (frameIndex > LAST_FRAME_INDEX) return;
+          nextFrameToLoad += 1;
 
-    void firstFramePromise.then(async () => {
-      const remainingFramePromises = Array.from(
-        { length: LAST_FRAME_INDEX },
-        async (_, index) => {
-          const image = await loadFrame(index + 1);
-          if (disposed || !image) return;
+          const image = await loadFrame(frameIndex);
+          if (disposed) return;
 
-          imagesRef.current[index + 1] = image;
-          if (index + 1 <= currentFrameRef.current) {
-            drawFrame(currentFrameRef.current);
+          if (image) {
+            imagesRef.current[frameIndex] = image;
+            if (frameIndex <= currentFrameRef.current) {
+              drawFrame(currentFrameRef.current);
+            }
           }
-        },
+        }
+      };
+
+      await Promise.all(
+        Array.from({ length: FRAME_LOAD_CONCURRENCY }, () => worker()),
       );
 
-      await Promise.all(remainingFramePromises);
-      if (!disposed) drawFrame(currentFrameRef.current);
+      if (!disposed) {
+        drawFrame(currentFrameRef.current);
+        ScrollTrigger.refresh();
+      }
+    };
+
+    void loadFrame(0).then((image) => {
+      if (disposed || !image) return;
+      imagesRef.current[0] = image;
+      drawFrame(currentFrameRef.current);
+      void loadRemainingFrames();
+      ScrollTrigger.refresh();
     });
 
     gsap.registerPlugin(ScrollTrigger);
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const isMobileViewport = window.matchMedia(
+      `(max-width: ${MOBILE_BREAKPOINT}px)`,
     ).matches;
     const startsInArabic = locale === "ar";
 
@@ -176,19 +205,30 @@ export function HeroSequenceCanvas({
     englishContent.setAttribute("aria-hidden", String(startsInArabic));
 
     const animationContext = gsap.context(() => {
+      const playhead = { progress: 0 };
+
       if (reducedMotion) {
+        // Keep the sequence still for accessibility, but continue updating
+        // the language at the same scroll threshold without animated motion.
+        ScrollTrigger.create({
+          trigger: section,
+          start: "top top",
+          end: "bottom bottom",
+          onUpdate: (self) => updateLanguageVisibility(self.progress),
+          invalidateOnRefresh: true,
+        });
         updateSequence(0);
         return;
       }
 
-      const playhead = { progress: 0 };
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: "top top",
           end: "bottom bottom",
-          pin: stage,
+          pin: isMobileViewport ? false : stage,
           scrub: 0.8,
+          anticipatePin: isMobileViewport ? 0 : 1,
           invalidateOnRefresh: true,
         },
       });
@@ -199,7 +239,10 @@ export function HeroSequenceCanvas({
           progress: 1,
           duration: 1,
           ease: "none",
-          onUpdate: () => updateSequence(playhead.progress),
+          onUpdate: () => {
+            updateSequence(playhead.progress);
+            updateLanguageVisibility(playhead.progress);
+          },
         },
         0,
       );
@@ -229,10 +272,15 @@ export function HeroSequenceCanvas({
       }
     }, section);
 
+    requestAnimationFrame(() => {
+      if (!disposed) ScrollTrigger.refresh();
+    });
+
     return () => {
       disposed = true;
       resizeObserver.disconnect();
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("orientationchange", handleResize);
       animationContext.revert();
     };
   }, [locale]);
@@ -254,11 +302,11 @@ export function HeroSequenceCanvas({
           : "KADER Logistics hero"
       }
       id="home-hero-sequence"
-      className="relative h-[300vh] bg-[#10243A] motion-reduce:h-screen"
+      className="relative h-[300svh] bg-[#10243A] md:h-[300vh] motion-reduce:h-screen"
     >
       <div
         ref={stageRef}
-        className="relative h-screen h-[100svh] w-screen overflow-hidden bg-[#10243A]"
+        className="sticky top-0 relative h-[100svh] w-screen overflow-hidden bg-[#10243A] md:relative md:h-screen"
       >
         <canvas
           ref={canvasRef}
