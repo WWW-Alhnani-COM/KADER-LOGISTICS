@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { getCanvasImageFilter } from "@/lib/image-filters";
 
 const FRAME_COUNT = 59;
 const LAST_FRAME_INDEX = FRAME_COUNT - 1;
@@ -114,7 +115,10 @@ export function HeroSequenceCanvas({
       const offsetX = (width - renderedWidth) / 2;
       const offsetY = (height - renderedHeight) / 2;
 
+      // Apply the treatment to image pixels only; text and overlays remain untouched.
+      context.filter = getCanvasImageFilter("retro-vintage", 0.82);
       context.drawImage(image, offsetX, offsetY, renderedWidth, renderedHeight);
+      context.filter = "none";
     };
 
     const updateSequence = (progress: number): void => {
