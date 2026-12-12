@@ -212,16 +212,27 @@ export function HeroSequenceCanvas({
       const playhead = { progress: 0 };
 
       if (reducedMotion) {
-        // Keep the sequence still for accessibility, but continue updating
-        // the language at the same scroll threshold without animated motion.
+        // Scroll is a direct user action: keep frame progression available,
+        // but avoid tweened text movement when reduced motion is requested.
         ScrollTrigger.create({
           trigger: section,
           start: "top top",
           end: "bottom bottom",
-          onUpdate: (self) => updateLanguageVisibility(self.progress),
+          pin: stage,
+          pinSpacing: false,
+          anticipatePin: 1,
+          onUpdate: (self) => {
+            updateSequence(self.progress);
+            updateLanguageVisibility(self.progress);
+          },
+          onRefresh: (self) => {
+            updateSequence(self.progress);
+            updateLanguageVisibility(self.progress);
+          },
           invalidateOnRefresh: true,
         });
         updateSequence(0);
+        updateLanguageVisibility(0);
         return;
       }
 
@@ -231,7 +242,9 @@ export function HeroSequenceCanvas({
           start: "top top",
           end: "bottom bottom",
           pin: stage,
-          pinSpacing: true,
+          // The section already reserves the complete scroll duration (300svh).
+          // Avoid adding a second spacer that would create blank scroll after the sequence.
+          pinSpacing: false,
           scrub: 0.65,
           anticipatePin: 1,
           invalidateOnRefresh: true,
