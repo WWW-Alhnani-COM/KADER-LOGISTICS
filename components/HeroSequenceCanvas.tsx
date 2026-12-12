@@ -129,9 +129,13 @@ export function HeroSequenceCanvas({
     };
 
     const updateLanguageVisibility = (progress: number): void => {
-      const englishIsActive = progress >= 0.47;
+      const englishIsActive = startsInArabic ? progress >= 0.47 : progress < 0.47;
       arabicContent.setAttribute("aria-hidden", String(englishIsActive));
       englishContent.setAttribute("aria-hidden", String(!englishIsActive));
+      if (reducedMotion) {
+        gsap.set(arabicContent, { autoAlpha: englishIsActive ? 0 : 1, y: 0 });
+        gsap.set(englishContent, { autoAlpha: englishIsActive ? 1 : 0, y: 0 });
+      }
     };
 
     const handleResize = (): void => {
@@ -302,11 +306,11 @@ export function HeroSequenceCanvas({
           : "KADER Logistics hero"
       }
       id="home-hero-sequence"
-      className="relative h-[300svh] bg-[#10243A] md:h-[300vh] motion-reduce:h-screen"
+      className="relative h-[300svh] bg-[#10243A] md:h-[300vh]"
     >
       <div
         ref={stageRef}
-        className="sticky top-0 relative h-[100svh] w-screen overflow-hidden bg-[#10243A] md:relative md:h-screen"
+        className="sticky top-0 h-[100svh] w-screen overflow-hidden bg-[#10243A] md:relative md:h-screen"
       >
         <canvas
           ref={canvasRef}
