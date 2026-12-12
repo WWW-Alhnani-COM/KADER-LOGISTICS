@@ -124,7 +124,7 @@ function CardDealItem({
           {card.linkLabel}
           <span className="mr-3" aria-hidden="true">←</span>
         </Link>
-      </div>
+      </motion.div>
     </motion.article>
   );
 }
