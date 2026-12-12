@@ -5,6 +5,14 @@ import { readFileSync } from "node:fs";
 const hero = readFileSync(new URL("../components/HeroSequenceCanvas.tsx", import.meta.url), "utf8");
 const audience = readFileSync(new URL("../components/audience-card-deal.tsx", import.meta.url), "utf8");
 const services = readFileSync(new URL("../components/services-bento-gallery.tsx", import.meta.url), "utf8");
+const header = readFileSync(new URL("../components/site-header.tsx", import.meta.url), "utf8");
+
+test("header retains the KADER brand mark without a quote CTA, and hero has no corner HUD", () => {
+  assert.match(header, /KADER/);
+  assert.match(header, /aria-label="كادر للخدمات اللوجستية - الرئيسية"/);
+  assert.doesNotMatch(header, /اطلب عرض سعر|عرض سعر/);
+  assert.doesNotMatch(hero, /K \/ LOGISTICS|01—60|hudPosition/);
+});
 
 test("hero sequence includes all 60 frames with zero-based asset paths", () => {
   assert.match(hero, /const FRAME_COUNT = 60;/);
