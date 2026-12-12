@@ -11,6 +11,9 @@ test("header retains the KADER brand mark without a quote CTA, and hero has no c
   assert.match(header, /KADER/);
   assert.match(header, /aria-label="كادر للخدمات اللوجستية - الرئيسية"/);
   assert.doesNotMatch(header, /اطلب عرض سعر|عرض سعر/);
+  assert.match(header, /<button[\\s\\S]*?<\\/button>\\s*<nav aria-label="التنقل الرئيسي"/);
+  assert.match(header, /<\\/nav>\\s*<Link aria-label="كادر للخدمات اللوجستية - الرئيسية"/);
+  assert.match(header, /container-shell flex min-h-\\[5rem\\] items-center justify-between/);
   assert.doesNotMatch(hero, /K \/ LOGISTICS|01—60|hudPosition/);
 });
 
