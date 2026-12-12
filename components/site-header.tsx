@@ -81,10 +81,6 @@ export function SiteHeader(): React.JSX.Element {
           ))}
         </nav>
 
-        <Link className="inline-flex min-h-11 shrink-0 items-center justify-center bg-kader-yellow px-4 text-sm font-bold text-kader-navy transition-colors hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-5" href="/quote">
-          <span className="hidden sm:inline">اطلب عرض سعر</span>
-          <span className="sm:hidden">عرض سعر</span>
-        </Link>
       </div>
 
       {isMenuOpen && (
