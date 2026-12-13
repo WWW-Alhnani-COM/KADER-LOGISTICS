@@ -61,11 +61,11 @@ export default async function RootLayout({
   const locale = await getLocale();
   return (
     <html dir={locale === "ar" ? "rtl" : "ltr"} lang={locale}>
-      <body>
-        <SiteHeader />
+      <body className={locale === "en" ? "font-english" : undefined}>
+        <SiteHeader locale={locale} />
         <main>{children}</main>
-        <SiteFooter />
-        <FloatingContactButton />
+        <SiteFooter locale={locale} />
+        <FloatingContactButton locale={locale} />
       </body>
     </html>
   );
