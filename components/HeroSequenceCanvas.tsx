@@ -313,7 +313,7 @@ export function HeroSequenceCanvas({
               dir="rtl"
               lang="ar"
               className="col-start-1 row-start-1 mx-auto flex w-full max-w-2xl flex-col items-center px-1"
-              style={{ opacity: 1, visibility: "visible" }}
+              style={{ opacity: isArabic ? 1 : 0, visibility: isArabic ? "visible" : "hidden" }}
             >
               <p className="mb-7 flex items-center justify-center gap-3 text-xs font-semibold tracking-normal text-[#F5B82E] sm:mb-8 sm:text-sm">
                 <span className="h-px w-10 bg-[#F5B82E]" />
@@ -351,7 +351,7 @@ export function HeroSequenceCanvas({
               dir="ltr"
               lang="en"
               className="col-start-1 row-start-1 mx-auto flex w-full max-w-2xl flex-col items-center px-1 font-english"
-              style={{ opacity: 0, visibility: "hidden" }}
+              style={{ opacity: isArabic ? 0 : 1, visibility: isArabic ? "hidden" : "visible" }}
             >
               <p className="mb-7 flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.2em] text-[#F5B82E] sm:mb-8 sm:text-sm">
                 <span className="h-px w-10 bg-[#F5B82E]" />
