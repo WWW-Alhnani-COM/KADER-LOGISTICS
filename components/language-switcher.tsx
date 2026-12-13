@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
-import type { Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/messages";
 
 export function LanguageSwitcher({ locale }: { locale: Locale }): React.JSX.Element {
   const router = useRouter();
