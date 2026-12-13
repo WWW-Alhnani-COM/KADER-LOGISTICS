@@ -219,7 +219,7 @@ export function HeroSequenceCanvas({
           end: "bottom bottom",
           onUpdate: (self) => {
             updateSequence(self.progress);
-            updateLanguageVisibility(self.progress);
+            updateLanguageVisibility();
           },
           onRefresh: (self) => {
             updateSequence(self.progress);
@@ -228,7 +228,7 @@ export function HeroSequenceCanvas({
           invalidateOnRefresh: true,
         });
         updateSequence(0);
-        updateLanguageVisibility(0);
+        updateLanguageVisibility();
         return;
       }
 
@@ -250,35 +250,12 @@ export function HeroSequenceCanvas({
           ease: "none",
           onUpdate: () => {
             updateSequence(playhead.progress);
-            updateLanguageVisibility(playhead.progress);
+            updateLanguageVisibility();
           },
         },
         0,
       );
 
-      if (startsInArabic) {
-        timeline.to(
-          arabicContent,
-          { autoAlpha: 0, y: -18, duration: 0.13, ease: "power2.in" },
-          0.27,
-        );
-        timeline.to(
-          englishContent,
-          { autoAlpha: 1, y: 0, duration: 0.15, ease: "power2.out" },
-          0.32,
-        );
-      } else {
-        timeline.to(
-          englishContent,
-          { autoAlpha: 0, y: -18, duration: 0.13, ease: "power2.in" },
-          0.27,
-        );
-        timeline.to(
-          arabicContent,
-          { autoAlpha: 1, y: 0, duration: 0.15, ease: "power2.out" },
-          0.32,
-        );
-      }
     }, section);
 
     requestAnimationFrame(() => {
