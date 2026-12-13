@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { t, type Locale } from "@/lib/i18n";
 import {
   motion,
   useReducedMotion,
@@ -28,6 +29,7 @@ interface CardDealItemProps {
   progress: MotionValue<number>;
   reduceMotion: boolean;
   isMobileViewport: boolean;
+  locale: Locale;
 }
 
 const AUDIENCE_CARDS: AudienceCard[] = [
@@ -68,6 +70,7 @@ function CardDealItem({
   progress,
   reduceMotion,
   isMobileViewport,
+  locale,
 }: CardDealItemProps): React.JSX.Element {
   const start = index === 0 ? 0.08 : 0.28;
   const end = index === 0 ? 0.58 : 0.78;
@@ -232,10 +235,10 @@ export function AudienceCardDeal({ locale = "ar" }: { locale?: Locale }): React.
             id="audience-deal-title"
             className="text-3xl font-bold leading-snug text-kader-navy sm:text-4xl"
           >
-            خدمات مصممة لاحتياجك
+            {t(locale, "خدمات مصممة لاحتياجك")}
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-8 text-slate-600 sm:text-base">
-            سواء كانت شحنتك شخصية أو مرتبطة بأعمالك، ابدأ من المسار المناسب لك.
+            {t(locale, "سواء كانت شحنتك شخصية أو مرتبطة بأعمالك، ابدأ من المسار المناسب لك.")}
           </p>
         </motion.div>
 
@@ -248,6 +251,7 @@ export function AudienceCardDeal({ locale = "ar" }: { locale?: Locale }): React.
               progress={scrollYProgress}
               reduceMotion={Boolean(reduceMotion)}
               isMobileViewport={isMobileViewport}
+              locale={locale}
             />
           ))}
         </div>
