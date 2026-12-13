@@ -5,14 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import type { ServiceItem } from "@/lib/site-data";
+import { SERVICE_IMAGES } from "@/lib/service-images";
 
-const SERVICE_IMAGES = [
-  "https://cdn.21st.dev/assets/mirror/3e/3ea6deb405209841367127ed1dce82f2a65106e5d46f071d3e4e5cad9e97e107.jpg",
-  "https://cdn.21st.dev/assets/mirror/7b/7bab093fa5169b8c409e68df5c59cd492d82dd295b9b275fed683365412da1f2.jpg",
-  "https://cdn.21st.dev/assets/mirror/63/63e7ed2d249b88910e9f9fac52566c9d94509aebcce2b37279d5cd4ef17b9de5.jpg",
-  "https://cdn.21st.dev/assets/mirror/c7/c7a6c78002305930a66e36564241258be1a67b255b3d3b0b98ce6a13c206b03f.jpg",
-  "https://cdn.21st.dev/assets/mirror/11/118263dadc56a8ce8dcbca46d389d0574a91aa00d43edda9692f5c38bb551c5c.jpg",
-] as const;
 
 interface ServicesBentoGalleryProps {
   services: readonly ServiceItem[];
@@ -32,7 +26,7 @@ function BentoServiceCard({ service, index, progress, compact, isMobileViewport 
   const offset = index % 2 === 0 ? 64 : -64;
   const y = useTransform(progress, [0, 0.45, 1], [offset, offset * 0.35, 0]);
   const scale = useTransform(progress, [0, 0.55, 1], [0.91, 0.97, 1]);
-  const image = SERVICE_IMAGES[index % SERVICE_IMAGES.length];
+  const image = SERVICE_IMAGES[service.slug] ?? SERVICE_IMAGES["logistics-solutions"];
 
   const layoutClass = compact
     ? "lg:col-span-1 lg:row-span-1"
