@@ -6,7 +6,7 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import type { ServiceItem } from "@/lib/site-data";
 import { SERVICE_IMAGES } from "@/lib/service-images";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/lib/messages";
 
 interface ServicesBentoGalleryProps {
   services: readonly ServiceItem[];
