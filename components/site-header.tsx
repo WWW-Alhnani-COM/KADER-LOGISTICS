@@ -89,6 +89,7 @@ export function SiteHeader({ locale }: { locale: Locale }): React.JSX.Element {
             <span dir="ltr" className={`mt-0.5 block text-[0.62rem] font-semibold tracking-[0.18em] ${isTransparent ? "text-white/75" : "text-slate-500"}`}>NAWQIL LOGISTICS</span>
           </span>
         </Link>
+        <LanguageSwitcher locale={locale} />
       </div>
 
       {isMenuOpen && (
@@ -102,7 +103,7 @@ export function SiteHeader({ locale }: { locale: Locale }): React.JSX.Element {
                 key={item.href}
                 onClick={() => setIsMenuOpen(false)}
               >
-                {item.label}
+                {t(locale, item.label)}
               </Link>
             ))}
           </nav>
