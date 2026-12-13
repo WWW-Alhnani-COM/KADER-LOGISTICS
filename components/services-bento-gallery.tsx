@@ -20,6 +20,7 @@ interface BentoServiceCardProps {
   progress: MotionValue<number>;
   compact: boolean;
   isMobileViewport: boolean;
+  locale: Locale;
 }
 
 function BentoServiceCard({ service, index, progress, compact, isMobileViewport, locale }: BentoServiceCardProps): React.JSX.Element {
@@ -121,6 +122,7 @@ export function ServicesBentoGallery({ services, variant = "all", locale = "ar" 
                 progress={scrollYProgress}
                 compact={compact}
                 isMobileViewport={isMobileViewport}
+                locale={locale}
               />
             ))}
           </div>
