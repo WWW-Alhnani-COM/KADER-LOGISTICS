@@ -16,9 +16,9 @@ export const metadata: Metadata = {
     "خدمات الشحن والحلول اللوجستية للأفراد والشركات. تعرّف على خدمات نواقل الإمداد واطلب عرض سعر.",
   applicationName: "NAWQIL LOGISTICS",
   icons: {
-    icon: "/sequence/Logo.png",
-    shortcut: "/sequence/Logo.png",
-    apple: "/sequence/Logo.png",
+    icon: "/sequence/Sh.jpg",
+    shortcut: "/sequence/Sh.jpg",
+    apple: "/sequence/Sh.jpg",
   },
   openGraph: {
     type: "website",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     locale: "ar",
     images: [
       {
-        url: "/sequence/Logo.png",
+        url: "/sequence/Sh.jpg",
         width: 906,
         height: 911,
         alt: "شعار نواقل الإمداد",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "نواقل الإمداد للخدمات اللوجستية",
     description: "خدمات الشحن والحلول اللوجستية للأفراد والشركات.",
-    images: ["/sequence/Logo.png"],
+    images: ["/sequence/Sh.jpg"],
   },
 };
 
