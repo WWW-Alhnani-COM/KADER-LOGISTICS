@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { mainNavigation } from "@/lib/site-data";
+import { BrandMark } from "@/components/brand-mark";
 
 export function SiteHeader(): React.JSX.Element {
   const pathname = usePathname();
@@ -72,10 +73,11 @@ export function SiteHeader(): React.JSX.Element {
           ))}
         </nav>
 
-        <Link aria-label="كادر للخدمات اللوجستية - الرئيسية" className={`flex shrink-0 items-center gap-3 ${foreground}`} href="/">
-          <span className="grid size-10 place-items-center border border-kader-yellow/80 bg-kader-yellow text-xl font-bold text-kader-navy">ك</span>
+        <Link aria-label="نواقل الإمداد - الرئيسية" className={`flex shrink-0 items-center gap-3 ${foreground}`} href="/">
+          <BrandMark className="size-11 shrink-0" />
           <span className="leading-tight">
-            <span className="block text-lg font-bold tracking-[0.08em]">KADER</span>
+            <span className="block text-base font-extrabold tracking-normal sm:text-lg">نواقل الإمداد</span>
+            <span className={`mt-0.5 block text-[0.62rem] font-semibold tracking-[0.18em] ${isTransparent ? "text-white/75" : "text-slate-500"}`}>NAWQIL LOGISTICS</span>
           </span>
         </Link>
       </div>
