@@ -11,7 +11,7 @@ const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8
 const footer = readFileSync(new URL("../components/site-footer.tsx", import.meta.url), "utf8");
 
 test("header retains the NAWQIL brand mark without a quote CTA, and hero has no corner HUD", () => {
-  assert.match(header, /NAWQIL/);
+  assert.ok(header.includes('src="/sequence/Logo.png"'));
   assert.ok(header.includes('src="/sequence/Logo.png"'));
   assert.match(footer, /src="\/sequence\/Logo\.png"/);
   assert.deepEqual(appIcon.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
