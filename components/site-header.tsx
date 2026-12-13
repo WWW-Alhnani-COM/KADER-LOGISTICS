@@ -70,7 +70,7 @@ export function SiteHeader({ locale }: { locale: Locale }): React.JSX.Element {
               href={item.href}
               key={item.href}
             >
-              {item.label}
+              {t(locale, item.label)}
             </Link>
           ))}
         </nav>
