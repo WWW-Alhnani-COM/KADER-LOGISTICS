@@ -66,6 +66,32 @@ en.set("مستودع لوجستي وتجهيز البضائع للشحن", "A lo
 en.set("خدمات الشحن والحلول اللوجستية للأفراد والشركات. يتم تحديد تفاصيل كل خدمة وفق بيانات الشحنة والوجهة والمتطلبات المتاحة.", "Freight and logistics solutions for individuals and businesses. Each service is assessed according to shipment details, destination and applicable requirements.");
 en.set("تُستخدم هذه البيانات ضمن نموذج التجهيز فقط، ولا يتم إرسالها إلى خادم في هذه المرحلة.", "These details are used in the preparation form only and are not sent to a server at this stage.");
 
+en.set("أخبرنا عن شحنتك واحتياجك.", "Tell us about your shipment and what you need.");
+en.set("أدخل المعلومات الأساسية على مراحل، ثم راجعها قبل اعتماد الطلب. النموذج حاليًا للمعاينة وتجهيز البيانات فقط.", "Enter the essential information step by step, then review it before confirming the request. The form is currently for preview and preparation only.");
+en.set("النموذج لا يرسل البيانات تلقائيًا حتى تفعيل قناة الإرسال الرسمية.", "The form does not submit information automatically until the official submission channel is enabled.");
+en.set("تواصل مباشرة مع فريق نواقل الإمداد عبر القنوات الرسمية التالية.", "Contact the NAWQIL Logistics team directly through the following official channels.");
+en.set("معلومات حول التواصل مع NAWQIL LOGISTICS وطلب دراسة خدمة الشحن.", "Information about contacting NAWQIL LOGISTICS and requesting a shipping assessment.");
+en.set("خدمات الشحن والحلول اللوجستية للأفراد والشركات. تعرّف على خدمات نواقل الإمداد واطلب عرض سعر.", "Freight and logistics services for individuals and businesses. Explore NAWQIL services and request a quote.");
+en.set("إجابات أولية عن طلب خدمات الشحن وتجهيز معلومات الشحنة.", "Initial answers about requesting shipping services and preparing shipment information.");
+en.set("تعرّف على نهج NAWQIL LOGISTICS في دراسة احتياجات الشحن والخدمات اللوجستية.", "Learn how NAWQIL LOGISTICS assesses shipping and logistics requirements.");
+en.set("معلومات تساعد الأفراد على تجهيز طلب الشحن وتحديد تفاصيل الشحنة والوجهة.", "Information to help individuals prepare a shipping request and identify shipment and destination details.");
+en.set("حلول شحن وتنسيق لوجستي للأعمال والمنشآت بحسب طبيعة النشاط والاحتياج.", "Shipping and logistics coordination for businesses based on their operations and needs.");
+en.set("توضيح أولي لطبيعة البيانات المدخلة في نموذج طلب عرض السعر أثناء مرحلة التجهيز.", "An initial explanation of the information entered in the quote request form during preparation.");
+en.set("صفحة تتبع الشحنات في NAWQIL LOGISTICS قيد التجهيز لحين ربط مزود تتبع معتمد.", "The NAWQIL LOGISTICS tracking page is being prepared until an approved tracking provider is connected.");
+en.set("إغلاق القائمة", "Close menu");
+en.set("فتح القائمة", "Open menu");
+en.set("التنقل الرئيسي", "Main navigation");
+en.set("التنقل على الأجهزة الصغيرة", "Mobile navigation");
+en.set("روابط التذييل", "Footer links");
+en.set("شحنة شخصية أو احتياج خاص؟", "A personal shipment or a special transport need?");
+en.set("ابدأ بتحديد نوع الشحنة والوجهة، وسنراجع المعلومات اللازمة لدراسة الخدمة.", "Start by identifying the shipment type and destination. We will review the information needed to assess the service.");
+en.set("احتياجات نقل مرتبطة بأعمالك", "Transport needs connected to your business");
+en.set("اعرض طبيعة نشاطك واحتياجات الشحن لنتمكن من دراسة الخيارات اللوجستية المناسبة.", "Tell us about your business and shipping needs so we can assess suitable logistics options.");
+en.set("حاويات شحن مرتبة في ميناء بحري", "Shipping containers arranged in a seaport");
+en.set("مستودع لوجستي وتجهيز البضائع للشحن", "A logistics warehouse preparing goods for shipment");
+en.set("تُستخدم هذه البيانات ضمن نموذج التجهيز فقط، ولا يتم إرسالها إلى خادم في هذه المرحلة.", "These details are used in the preparation form only and are not sent to a server at this stage.");
+en.set("خدمات الشحن والحلول اللوجستية للأفراد والشركات. يتم تحديد تفاصيل كل خدمة وفق بيانات الشحنة والوجهة والمتطلبات المتاحة.", "Freight and logistics solutions for individuals and businesses. Each service is assessed according to shipment details, destination and applicable requirements.");
+
 export function t(locale: Locale, value: string): string {
   return locale === "en" ? (en.get(value) ?? value) : value;
 }
