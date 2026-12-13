@@ -91,7 +91,7 @@ export function ServicesBentoGallery({ services, variant = "all" }: ServicesBent
     <section
       ref={sectionRef}
       aria-labelledby={compact ? "home-services-title" : "all-services-title"}
-      className={compact ? "relative pb-8 pt-14 sm:pb-10 sm:pt-16" : "relative py-14 sm:py-18 lg:py-20"}
+      className={compact ? "relative pb-8 pt-14 sm:pb-10 sm:pt-16" : "relative py-14 sm:py-16 lg:py-20"}
     >
       <div className="container-shell">
         <div className="mb-9 flex flex-col justify-between gap-5 md:mb-12 md:flex-row md:items-end">
