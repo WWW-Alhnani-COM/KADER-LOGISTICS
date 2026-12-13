@@ -84,7 +84,7 @@ export function SiteHeader({ locale }: { locale: Locale }): React.JSX.Element {
           />
           <span className="hidden leading-tight sm:block">
             <span className="block text-base font-extrabold tracking-normal sm:text-lg">{t(locale, "نواقل الإمداد")}</span>
-            <span dir="ltr" className={`mt-0.5 block text-[0.62rem] font-semibold tracking-[0.18em] ${isTransparent ? "text-white/75" : "text-slate-500"}`}>NAWQIL LOGISTICS</span>
+            <span dir="ltr" className={`mt-0.5 block text-[0.62rem] font-semibold tracking-[0.18em] ${isTransparent ? "text-white/75" : "text-white/65"}`}>NAWQIL LOGISTICS</span>
           </span>
         </Link>
         <LanguageSwitcher locale={locale} />
