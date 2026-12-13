@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { mainNavigation } from "@/lib/site-data";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/lib/messages";
 
 export function SiteHeader({ locale }: { locale: Locale }): React.JSX.Element {
   const pathname = usePathname();
