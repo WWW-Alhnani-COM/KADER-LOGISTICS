@@ -16,8 +16,8 @@ test("header retains the NAWQIL brand mark without a quote CTA, and hero has no 
   assert.match(footer, /src="\/sequence\/Logo\.png"/);
   assert.deepEqual(appIcon.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
   assert.match(layout, /metadataBase: new URL\(siteUrl\)/);
-  assert.match(layout, /openGraph:[\s\S]*?images:[\s\S]*?\/sequence\/Logo\.png/);
-  assert.match(layout, /twitter:[\s\S]*?images: \["\/sequence\/Logo\.png"\]/);
+  assert.match(layout, /openGraph:[\s\S]*?images:[\s\S]*?\/sequence\/Sh\.jpg/);
+  assert.match(layout, /twitter:[\s\S]*?images: \["\/sequence\/Sh\.jpg"\]/);
   assert.match(footer, /نواقل الإمداد/);
   assert.match(footer, /NAWQIL LOGISTICS/);
   assert.match(layout, /نواقل الإمداد \| NAWQIL LOGISTICS/);
