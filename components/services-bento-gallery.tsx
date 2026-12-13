@@ -7,7 +7,6 @@ import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } f
 import type { ServiceItem } from "@/lib/site-data";
 import { SERVICE_IMAGES } from "@/lib/service-images";
 
-
 interface ServicesBentoGalleryProps {
   services: readonly ServiceItem[];
   variant?: "home" | "all";
@@ -30,27 +29,44 @@ function BentoServiceCard({ service, index, progress, compact, isMobileViewport 
 
   const layoutClass = compact
     ? "lg:col-span-1 lg:row-span-1"
-    : index === 0 ? "lg:col-span-7 lg:row-span-2"
-      : index === 1 || index === 2 ? "lg:col-span-5" : "lg:col-span-4";
+    : "";
 
   return (
     <motion.article
-      className={`group relative isolate ${compact ? "min-h-[30rem] lg:min-h-0" : "min-h-64 lg:min-h-0"} overflow-hidden rounded-[1.35rem] bg-kader-navy shadow-[0_14px_38px_rgba(16,36,58,0.12)] ${layoutClass}`}
+      initial={compact || reduceMotion ? false : { opacity: 0, y: 28 }}
+      whileInView={compact || reduceMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.16 }}
+      whileHover={compact || reduceMotion ? undefined : { y: -7 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: compact ? 0 : (index % 3) * 0.07 }}
+      className={`group relative isolate ${compact ? "min-h-[30rem] lg:min-h-0" : "min-h-[23rem] sm:min-h-[25rem] lg:min-h-[27rem]"} overflow-hidden rounded-[1.5rem] bg-kader-navy shadow-[0_14px_38px_rgba(16,36,58,0.12)] transition-shadow duration-500 hover:shadow-[0_24px_55px_rgba(16,36,58,0.2)] ${layoutClass}`}
       style={{
-        y: reduceMotion || isMobileViewport ? 0 : y,
-        scale: reduceMotion || isMobileViewport ? 1 : scale,
-        opacity: 1,
+        y: compact && !reduceMotion && !isMobileViewport ? y : 0,
+        scale: compact && !reduceMotion && !isMobileViewport ? scale : 1,
       }}
     >
-      <Image src={image} alt="" aria-hidden="true" draggable={false} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 70vw" unoptimized className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#081827] via-[#10243a]/55 to-[#10243a]/10" />
+      <Image
+        src={image}
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+        fill
+        sizes={compact
+          ? "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+          : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
+        unoptimized
+        className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#081827] via-[#10243a]/65 to-[#10243a]/10 transition-opacity duration-500 group-hover:opacity-95" />
       <div className="absolute inset-x-0 top-0 h-1 bg-kader-yellow opacity-90" />
-      <div className={`flex h-full ${compact ? "min-h-[30rem] p-6 sm:p-8" : "min-h-64 p-6 sm:p-8"} flex-col justify-end text-white lg:min-h-0`}>
-        <span className="mb-3 block h-px w-10 bg-kader-yellow" />
+      <div className={`flex h-full ${compact ? "min-h-[30rem] p-6 sm:p-8" : "min-h-[23rem] sm:min-h-[25rem] lg:min-h-[27rem] p-6 sm:p-7 lg:p-8"} flex-col justify-end text-white`}>
+        <span className="mb-4 block h-1 w-12 rounded-full bg-kader-yellow transition-all duration-500 group-hover:w-20" />
         <h3 className={`max-w-xl font-bold leading-snug ${compact ? "text-base sm:text-lg" : "text-xl sm:text-2xl"}`}>{service.title}</h3>
-        <p className={`mt-1.5 max-w-lg text-sm leading-6 text-white/80 ${compact ? "line-clamp-2 text-xs sm:text-sm" : ""}`}>{service.shortDescription}</p>
-        <Link href={`/services/${service.slug}`} className={`${compact ? "mt-3" : "mt-4"} inline-flex w-fit items-center gap-2 border-b border-kader-yellow pb-1 text-sm font-bold text-white transition-colors hover:text-kader-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kader-yellow ${compact ? "text-xs sm:text-sm" : ""}`}>
-          تفاصيل الخدمة <span aria-hidden="true">←</span>
+        <p className={`mt-2 max-w-lg text-sm leading-7 text-white/85 ${compact ? "line-clamp-2 text-xs sm:text-sm" : "line-clamp-3"}`}>{service.shortDescription}</p>
+        <Link
+          href={`/services/${service.slug}`}
+          className={`${compact ? "mt-3" : "mt-5"} inline-flex w-fit items-center gap-2 border-b border-kader-yellow pb-1.5 text-sm font-bold text-white transition-colors hover:text-kader-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kader-yellow ${compact ? "text-xs sm:text-sm" : ""}`}
+        >
+          تفاصيل الخدمة <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-1">←</span>
         </Link>
       </div>
     </motion.article>
@@ -72,8 +88,11 @@ export function ServicesBentoGallery({ services, variant = "all" }: ServicesBent
   const compact = variant === "home";
 
   return (
-    <section ref={sectionRef} aria-labelledby={compact ? "home-services-title" : "all-services-title"}
-      className={compact ? "relative pb-8 pt-14 sm:pb-10 sm:pt-16 lg:min-h-0" : "relative py-16 sm:py-20 lg:min-h-[235vh]"}>
+    <section
+      ref={sectionRef}
+      aria-labelledby={compact ? "home-services-title" : "all-services-title"}
+      className={compact ? "relative pb-8 pt-14 sm:pb-10 sm:pt-16" : "relative py-14 sm:py-18 lg:py-20"}
+    >
       <div className="container-shell">
         <div className="mb-9 flex flex-col justify-between gap-5 md:mb-12 md:flex-row md:items-end">
           <div className="max-w-2xl">
@@ -88,11 +107,20 @@ export function ServicesBentoGallery({ services, variant = "all" }: ServicesBent
           {compact ? <Link className="w-fit border-b border-kader-yellow pb-1 text-sm font-bold text-kader-navy" href="/services">عرض جميع الخدمات</Link> : null}
         </div>
 
-        <div className={compact ? "relative h-auto min-h-0" : "relative h-auto min-h-0 lg:sticky lg:top-20 lg:h-[calc(100svh-6rem)] lg:min-h-[42rem]"}>
+        <div className={compact ? "relative h-auto min-h-0" : "relative"}>
           <div className={compact
-            ? "grid h-auto auto-rows-[30rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[30rem] lg:grid-cols-3"
-            : "grid h-auto auto-rows-[minmax(16rem,auto)] grid-cols-1 gap-3 sm:grid-cols-2 lg:h-full lg:auto-rows-auto lg:grid-cols-12 lg:grid-rows-3"}>
-            {services.map((service, index) => <BentoServiceCard key={service.slug} service={service} index={index} progress={scrollYProgress} compact={compact} isMobileViewport={isMobileViewport} />)}
+            ? "grid h-auto auto-rows-[30rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            : "grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7"}>
+            {services.map((service, index) => (
+              <BentoServiceCard
+                key={service.slug}
+                service={service}
+                index={index}
+                progress={scrollYProgress}
+                compact={compact}
+                isMobileViewport={isMobileViewport}
+              />
+            ))}
           </div>
         </div>
       </div>
