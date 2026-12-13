@@ -29,6 +29,38 @@ const en = new Map<string, string>([
   ["الحلول اللوجستية", "Logistics solutions"],["تنسيق الخدمات اللوجستية بحسب احتياج الأفراد والأعمال.", "Logistics coordination for individual and business needs."],["دراسة الاحتياج اللوجستي بصورة متكاملة، وتنسيق الخيارات المناسبة وفق طبيعة النشاط والشحنة والوجهة.", "Assess logistics needs holistically and coordinate suitable options based on the business, shipment and destination."],["الشركات والمتاجر", "Companies and retailers"],["احتياجات النقل المتكررة", "Recurring transport needs"],["الشحنات متعددة المتطلبات", "Shipments with multiple requirements"],["فهم طبيعة النشاط والاحتياج", "Understand the business and its needs"],["حصر الخدمات والمتطلبات", "Identify services and requirements"],["اقتراح نطاق عمل قابل للمراجعة والاعتماد", "Propose a scope for review and approval"],
 ]);
 
+en.set("نواقل الإمداد", "NAWQIL LOGISTICS");
+en.set("شعار نواقل الإمداد", "NAWQIL Logistics logo");
+en.set("نواقل الإمداد - الرئيسية", "NAWQIL Logistics home");
+en.set("مركز المساعدة", "Help center");
+en.set("الخصوصية", "Privacy");
+en.set("قبل البدء", "Before you start");
+en.set("جهّز وصف الشحنة والوجهة.", "Prepare your shipment description and destination.");
+en.set("أدخل معلومات تواصل صحيحة.", "Enter accurate contact information.");
+en.set("راجع البيانات قبل إنهاء المعاينة.", "Review your details before finishing the preview.");
+en.set("لن يتم إرسال البيانات أو تخزينها على خادم قبل تفعيل قناة الإرسال الرسمية.", "Your information will not be sent or stored on a server until the official submission channel is enabled.");
+en.set("خدمات الشحن والحلول اللوجستية للأفراد والشركات. يتم تحديد تفاصيل كل خدمة وفق بيانات الشحنة والوجهة والمتطلبات المتاحة.", "Shipping and logistics solutions for individuals and businesses. Each service is assessed according to shipment details, destination and applicable requirements.");
+en.set("شحنة شخصية أو احتياج خاص؟", "A personal shipment or a special transport need?");
+en.set("ابدأ بتحديد نوع الشحنة والوجهة، وسنراجع المعلومات اللازمة لدراسة الخدمة.", "Start by identifying the shipment type and destination. We will review the information needed to assess the service.");
+en.set("احتياجات نقل مرتبطة بأعمالك", "Transport needs connected to your business");
+en.set("اعرض طبيعة نشاطك واحتياجات الشحن لنتمكن من دراسة الخيارات اللوجستية المناسبة.", "Tell us about your business and shipping needs so we can assess suitable logistics options.");
+en.set("حاويات شحن مرتبة في ميناء بحري", "Shipping containers arranged at a seaport");
+en.set("مستودع لوجستي وتجهيز البضائع للشحن", "A logistics warehouse preparing goods for shipment");
+en.set("إغلاق القائمة", "Close menu");
+en.set("فتح القائمة", "Open menu");
+en.set("التنقل الرئيسي", "Main navigation");
+en.set("التنقل على الأجهزة الصغيرة", "Mobile navigation");
+en.set("روابط التذييل", "Footer links");
+en.set("تعرّف على نهج NAWQIL LOGISTICS في دراسة احتياجات الشحن والخدمات اللوجستية.", "Learn how NAWQIL LOGISTICS assesses shipping and logistics requirements.");
+en.set("حلول شحن وتنسيق لوجستي للأعمال والمنشآت بحسب طبيعة النشاط والاحتياج.", "Shipping and logistics coordination for businesses based on their operations and needs.");
+en.set("معلومات حول التواصل مع NAWQIL LOGISTICS وطلب دراسة خدمة الشحن.", "Contact NAWQIL LOGISTICS and request a shipping service assessment.");
+en.set("إجابات أولية عن طلب خدمات الشحن وتجهيز معلومات الشحنة.", "Initial answers about requesting shipping services and preparing shipment information.");
+en.set("معلومات تساعد الأفراد على تجهيز طلب الشحن وتحديد تفاصيل الشحنة والوجهة.", "Information to help individuals prepare a shipping request and identify shipment and destination details.");
+en.set("توضيح أولي لطبيعة البيانات المدخلة في نموذج طلب عرض السعر أثناء مرحلة التجهيز.", "An initial explanation of the information entered in the quote request form during preparation.");
+en.set("صفحة تتبع الشحنات في NAWQIL LOGISTICS قيد التجهيز لحين ربط مزود تتبع معتمد.", "The NAWQIL LOGISTICS tracking page is being prepared until an approved tracking provider is connected.");
+en.set("الخدمة غير موجودة", "Service not found");
+en.set("اطلب دراسة شحنتك", "Request a shipment assessment");
+
 export function t(locale: Locale, value: string): string {
   return locale === "en" ? (en.get(value) ?? value) : value;
 }
