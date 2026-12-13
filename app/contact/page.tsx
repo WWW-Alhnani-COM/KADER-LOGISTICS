@@ -31,7 +31,6 @@ export default async function ContactPage(): Promise<React.JSX.Element> {
       detail: "+966 554 605 420",
       hint: isArabic ? "راسل فريقنا مباشرة" : "Message our team directly",
       href: "https://wa.me/966554605420",
-      external: true,
     },
     {
       type: "phone" as const,
@@ -39,7 +38,6 @@ export default async function ContactPage(): Promise<React.JSX.Element> {
       detail: "+966 562 283 211",
       hint: isArabic ? "تواصل معنا عبر الهاتف" : "Speak with our team",
       href: "tel:+966562283211",
-      external: false,
     },
     {
       type: "email" as const,
@@ -90,7 +88,7 @@ export default async function ContactPage(): Promise<React.JSX.Element> {
               <h2 className="mt-6 text-2xl font-bold">{isArabic ? "هل لديك شحنة جاهزة للتخطيط؟" : "Ready to plan your shipment?"}</h2>
               <p className="mt-4 text-sm leading-8 text-slate-300">{isArabic ? "جهّز معلومات الشحنة والوجهة في نموذج طلب عرض السعر. النموذج حاليًا للمعاينة وتجهيز البيانات فقط، ولا يرسلها تلقائيًا." : "Prepare your shipment and destination details in our quote request form. The form is currently for preview only and does not submit your information."}</p>
             </div>
-            <Link className="relative mt-8 inline-flex min-h-13 w-fit items-center justify-center gap-3 rounded-lg bg-kader-yellow px-6 py-3 text-sm font-extrabold text-kader-navy transition-colors hover:bg-[#ffd15c]" href="/quote">
+            <Link className="relative mt-8 inline-flex min-h-12 w-fit items-center justify-center gap-3 rounded-lg bg-kader-yellow px-6 py-3 text-sm font-extrabold text-kader-navy transition-colors hover:bg-[#ffd15c]" href="/quote">
               {isArabic ? "ابدأ طلب عرض سعر" : "Start a quote request"}
               <span aria-hidden="true">{isArabic ? "←" : "→"}</span>
             </Link>
