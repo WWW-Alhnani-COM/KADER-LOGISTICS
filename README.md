@@ -1,6 +1,6 @@
-# KADER LOGISTICS
+# NAWQIL LOGISTICS
 
-Corporate website for KADER LOGISTICS, a logistics and shipping business serving individuals and companies.
+Corporate website for NAWQIL LOGISTICS, a logistics and shipping business serving individuals and companies.
 
 ## Project status
 
