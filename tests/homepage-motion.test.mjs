@@ -12,7 +12,7 @@ const footer = readFileSync(new URL("../components/site-footer.tsx", import.meta
 
 test("header retains the NAWQIL brand mark without a quote CTA, and hero has no corner HUD", () => {
   assert.ok(header.includes('src="/sequence/Logo.png"'));
-  assert.ok(header.includes('src="/sequence/Logo.png"'));
+  assert.ok(header.includes('className="hidden leading-tight sm:block"'));
   assert.match(footer, /src="\/sequence\/Logo\.png"/);
   assert.deepEqual(appIcon.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
   assert.match(layout, /metadataBase: new URL\(siteUrl\)/);
@@ -88,5 +88,5 @@ test("floating contact launcher exposes WhatsApp, phone, and email actions", () 
 
 test("mobile header hides the brand text while retaining the logo image", () => {
   assert.ok(header.includes('src="/sequence/Logo.png"'));
-  assert.ok(header.includes('src="/sequence/Logo.png"'));
+  assert.ok(header.includes('className="hidden leading-tight sm:block"'));
 });
