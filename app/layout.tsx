@@ -9,22 +9,22 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: {
-    default: "كادر للخدمات اللوجستية | KADER LOGISTICS",
-    template: "%s | KADER LOGISTICS",
+    default: "نواقل الإمداد | NAWQIL LOGISTICS",
+    template: "%s | NAWQIL LOGISTICS",
   },
   description:
-    "خدمات الشحن والحلول اللوجستية للأفراد والشركات. تعرّف على خدمات كادر واطلب عرض سعر.",
-  applicationName: "KADER LOGISTICS",
+    "خدمات الشحن والحلول اللوجستية للأفراد والشركات. تعرّف على خدمات نواقل الإمداد واطلب عرض سعر.",
+  applicationName: "NAWQIL LOGISTICS",
   openGraph: {
     type: "website",
-    siteName: "KADER LOGISTICS",
-    title: "كادر للخدمات اللوجستية",
+    siteName: "NAWQIL LOGISTICS",
+    title: "نواقل الإمداد للخدمات اللوجستية",
     description: "خدمات الشحن والحلول اللوجستية للأفراد والشركات.",
     locale: "ar",
   },
   twitter: {
     card: "summary_large_image",
-    title: "كادر للخدمات اللوجستية",
+    title: "نواقل الإمداد للخدمات اللوجستية",
     description: "خدمات الشحن والحلول اللوجستية للأفراد والشركات.",
   },
 };
