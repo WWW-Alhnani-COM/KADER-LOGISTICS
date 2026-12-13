@@ -25,8 +25,8 @@ test("header retains the NAWQIL brand mark without a quote CTA, and hero has no 
   assert.match(header, /aria-label=\{t\(locale, "نواقل الإمداد - الرئيسية"\)\}/);
   assert.doesNotMatch(header, /اطلب عرض سعر|عرض سعر/);
   const menuButtonIndex = header.indexOf('<button');
-  const desktopNavIndex = header.indexOf('<nav aria-label="التنقل الرئيسي"');
-  const logoLinkIndex = header.indexOf('<Link aria-label="نواقل الإمداد - الرئيسية"');
+  const desktopNavIndex = header.indexOf('<nav aria-label={t(locale, "التنقل الرئيسي")}');
+  const logoLinkIndex = header.indexOf('<Link aria-label={t(locale, "نواقل الإمداد - الرئيسية")}');
   assert.ok(menuButtonIndex >= 0 && menuButtonIndex < desktopNavIndex, "menu button precedes desktop navigation");
   assert.ok(desktopNavIndex >= 0 && desktopNavIndex < logoLinkIndex, "desktop navigation precedes NAWQIL logo");
   assert.ok(header.includes("container-shell flex min-h-[5rem] items-center justify-between"), "header distributes items across opposite edges");
