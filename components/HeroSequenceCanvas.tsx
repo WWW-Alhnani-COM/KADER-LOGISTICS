@@ -304,8 +304,8 @@ export function HeroSequenceCanvas({
       lang={locale}
       aria-label={
         isArabic
-          ? "المشهد الرئيسي لكادر للخدمات اللوجستية"
-          : "KADER Logistics hero"
+          ? "المشهد الرئيسي لنواقل الإمداد للخدمات اللوجستية"
+          : "NAWQIL Logistics hero"
       }
       id="home-hero-sequence"
       className="relative h-[300svh] bg-[#10243A]"
@@ -340,7 +340,7 @@ export function HeroSequenceCanvas({
             >
               <p className="mb-7 flex items-center justify-center gap-3 text-xs font-semibold tracking-normal text-[#F5B82E] sm:mb-8 sm:text-sm">
                 <span className="h-px w-10 bg-[#F5B82E]" />
-                كادر للخدمات اللوجستية
+                نواقل الإمداد
               </p>
 
               <h1 className="mx-auto max-w-[13ch] text-4xl font-bold leading-[1.5] tracking-normal text-white sm:text-6xl sm:leading-[1.42] lg:text-7xl">
@@ -378,7 +378,7 @@ export function HeroSequenceCanvas({
             >
               <p className="mb-7 flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.2em] text-[#F5B82E] sm:mb-8 sm:text-sm">
                 <span className="h-px w-10 bg-[#F5B82E]" />
-                KADER LOGISTICS
+                NAWQIL LOGISTICS
               </p>
 
               <h2 className="mx-auto max-w-[13ch] text-4xl font-bold leading-[1.2] tracking-[-0.045em] text-white sm:text-6xl sm:leading-[1.15] lg:text-7xl">
