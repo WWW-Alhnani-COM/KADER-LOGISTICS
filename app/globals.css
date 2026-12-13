@@ -80,3 +80,43 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Language-aware typography and logical alignment. */
+html[lang="en"] body,
+.font-english {
+  font-family: "Inter", "Manrope", Arial, sans-serif;
+}
+
+html[dir="ltr"] .text-right {
+  text-align: left;
+}
+
+html[dir="ltr"] .text-left {
+  text-align: right;
+}
+
+html[dir="ltr"] .border-r-4 {
+  border-right-width: 0;
+  border-left-width: 4px;
+}
+
+html[dir="ltr"] .border-r-2 {
+  border-right-width: 0;
+  border-left-width: 2px;
+}
+
+html[dir="ltr"] .pr-4 {
+  padding-right: 0;
+  padding-left: 1rem;
+}
+
+html[dir="ltr"] .pr-5 {
+  padding-right: 0;
+  padding-left: 1.25rem;
+}
+
+html[dir="ltr"] .pl-4 {
+  padding-left: 0;
+  padding-right: 1rem;
+}
