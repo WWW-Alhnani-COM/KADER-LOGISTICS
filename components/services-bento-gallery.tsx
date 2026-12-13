@@ -6,10 +6,12 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import type { ServiceItem } from "@/lib/site-data";
 import { SERVICE_IMAGES } from "@/lib/service-images";
+import { t, type Locale } from "@/lib/messages";
 
 interface ServicesBentoGalleryProps {
   services: readonly ServiceItem[];
   variant?: "home" | "all";
+  locale?: Locale;
 }
 
 interface BentoServiceCardProps {
@@ -18,9 +20,10 @@ interface BentoServiceCardProps {
   progress: MotionValue<number>;
   compact: boolean;
   isMobileViewport: boolean;
+  locale: Locale;
 }
 
-function BentoServiceCard({ service, index, progress, compact, isMobileViewport }: BentoServiceCardProps): React.JSX.Element {
+function BentoServiceCard({ service, index, progress, compact, isMobileViewport, locale }: BentoServiceCardProps): React.JSX.Element {
   const reduceMotion = useReducedMotion();
   const offset = index % 2 === 0 ? 64 : -64;
   const y = useTransform(progress, [0, 0.45, 1], [offset, offset * 0.35, 0]);
@@ -66,14 +69,14 @@ function BentoServiceCard({ service, index, progress, compact, isMobileViewport 
           href={`/services/${service.slug}`}
           className={`${compact ? "mt-3" : "mt-5"} inline-flex w-fit items-center gap-2 border-b border-kader-yellow pb-1.5 text-sm font-bold text-white transition-colors hover:text-kader-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kader-yellow ${compact ? "text-xs sm:text-sm" : ""}`}
         >
-          تفاصيل الخدمة <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-1">←</span>
+          {t(locale, "تفاصيل الخدمة")} <span aria-hidden="true" className={`transition-transform duration-300 ${locale === "ar" ? "group-hover:-translate-x-1" : "group-hover:translate-x-1"}`}>{locale === "ar" ? "←" : "→"}</span>
         </Link>
       </div>
     </motion.article>
   );
 }
 
-export function ServicesBentoGallery({ services, variant = "all" }: ServicesBentoGalleryProps): React.JSX.Element {
+export function ServicesBentoGallery({ services, variant = "all", locale = "ar" }: ServicesBentoGalleryProps): React.JSX.Element {
   const sectionRef = useRef<HTMLElement>(null);
   const [isMobileViewport, setIsMobileViewport] = useState(true);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
@@ -96,15 +99,15 @@ export function ServicesBentoGallery({ services, variant = "all" }: ServicesBent
       <div className="container-shell">
         <div className="mb-9 flex flex-col justify-between gap-5 md:mb-12 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="mb-3 text-sm font-bold text-kader-blue">خدماتنا</p>
+            <p className="mb-3 text-sm font-bold text-kader-blue">{t(locale, "خدماتنا")}</p>
             <h2 id={compact ? "home-services-title" : "all-services-title"} className="text-3xl font-bold leading-snug text-kader-navy sm:text-4xl">
-              {compact ? "مسارات متعددة لاحتياجات مختلفة" : "حلول نقل وخدمات لوجستية وفق احتياجك"}
+              {t(locale, compact ? "مسارات متعددة لاحتياجات مختلفة" : "حلول نقل وخدمات لوجستية وفق احتياجك")}
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-7 text-slate-500">
-              {compact ? "استكشف مجالات الخدمة واختر المسار الأقرب لشحنتك" : "تعرّف على خدماتنا، واطّلع على تفاصيل كل مسار قبل إرسال طلبك"}
+              {t(locale, compact ? "استكشف مجالات الخدمة واختر المسار الأقرب لشحنتك" : "تعرّف على خدماتنا، واطّلع على تفاصيل كل مسار قبل إرسال طلبك")}
             </p>
           </div>
-          {compact ? <Link className="w-fit border-b border-kader-yellow pb-1 text-sm font-bold text-kader-navy" href="/services">عرض جميع الخدمات</Link> : null}
+          {compact ? <Link className="w-fit border-b border-kader-yellow pb-1 text-sm font-bold text-kader-navy" href="/services">{t(locale, "عرض جميع الخدمات")}</Link> : null}
         </div>
 
         <div className={compact ? "relative h-auto min-h-0" : "relative"}>
@@ -119,6 +122,7 @@ export function ServicesBentoGallery({ services, variant = "all" }: ServicesBent
                 progress={scrollYProgress}
                 compact={compact}
                 isMobileViewport={isMobileViewport}
+                locale={locale}
               />
             ))}
           </div>

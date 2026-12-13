@@ -5,8 +5,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { mainNavigation } from "@/lib/site-data";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { t, type Locale } from "@/lib/messages";
 
-export function SiteHeader(): React.JSX.Element {
+export function SiteHeader({ locale }: { locale: Locale }): React.JSX.Element {
   const pathname = usePathname();
   const isHomePage = pathname === "/";
   const [isOverHero, setIsOverHero] = useState(isHomePage);
@@ -49,7 +51,7 @@ export function SiteHeader(): React.JSX.Element {
       <div className="container-shell flex min-h-[5rem] items-center justify-between gap-5">
         <button
           type="button"
-          aria-label={isMenuOpen ? "إغلاق القائمة" : "فتح القائمة"}
+          aria-label={isMenuOpen ? t(locale, "إغلاق القائمة") : t(locale, "فتح القائمة")}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-primary-navigation"
           onClick={() => setIsMenuOpen((open) => !open)}
@@ -60,7 +62,7 @@ export function SiteHeader(): React.JSX.Element {
           </svg>
         </button>
 
-        <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-5 xl:flex">
+        <nav aria-label={t(locale, "التنقل الرئيسي")} className="hidden items-center gap-5 xl:flex">
           {mainNavigation.map((item) => (
             <Link
               aria-current={pathname === item.href ? "page" : undefined}
@@ -68,30 +70,31 @@ export function SiteHeader(): React.JSX.Element {
               href={item.href}
               key={item.href}
             >
-              {item.label}
+              {t(locale, item.label)}
             </Link>
           ))}
         </nav>
 
-        <Link aria-label="نواقل الإمداد - الرئيسية" className={`flex shrink-0 items-center gap-3 ${foreground}`} href="/">
+        <Link aria-label={t(locale, "نواقل الإمداد - الرئيسية")} className={`flex shrink-0 items-center gap-3 ${foreground}`} href="/">
           <Image
             src="/sequence/Logo.png"
-            alt="شعار نواقل الإمداد"
+            alt={t(locale, "شعار نواقل الإمداد")}
             width={48}
             height={48}
             priority
             className="size-11 shrink-0 object-contain"
           />
           <span className="hidden leading-tight sm:block">
-            <span className="block text-base font-extrabold tracking-normal sm:text-lg">نواقل الإمداد</span>
-            <span className={`mt-0.5 block text-[0.62rem] font-semibold tracking-[0.18em] ${isTransparent ? "text-white/75" : "text-slate-500"}`}>NAWQIL LOGISTICS</span>
+            <span className="block text-base font-extrabold tracking-normal sm:text-lg">{t(locale, "نواقل الإمداد")}</span>
+            <span dir="ltr" className={`mt-0.5 block text-[0.62rem] font-semibold tracking-[0.18em] ${isTransparent ? "text-white/75" : "text-slate-500"}`}>NAWQIL LOGISTICS</span>
           </span>
         </Link>
+        <LanguageSwitcher locale={locale} />
       </div>
 
       {isMenuOpen && (
         <div id="mobile-primary-navigation" className="border-t border-slate-200 bg-white px-4 py-3 text-kader-navy shadow-xl xl:hidden">
-          <nav aria-label="التنقل على الأجهزة الصغيرة" className="container-shell grid grid-cols-2 gap-x-5 gap-y-1">
+          <nav aria-label={t(locale, "التنقل على الأجهزة الصغيرة")} className="container-shell grid grid-cols-2 gap-x-5 gap-y-1">
             {mainNavigation.map((item) => (
               <Link
                 aria-current={pathname === item.href ? "page" : undefined}
@@ -100,7 +103,7 @@ export function SiteHeader(): React.JSX.Element {
                 key={item.href}
                 onClick={() => setIsMenuOpen(false)}
               >
-                {item.label}
+                {t(locale, item.label)}
               </Link>
             ))}
           </nav>

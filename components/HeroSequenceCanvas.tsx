@@ -131,8 +131,8 @@ export function HeroSequenceCanvas({
       drawFrame(frameIndex);
     };
 
-    const updateLanguageVisibility = (progress: number): void => {
-      const englishIsActive = startsInArabic ? progress >= 0.47 : progress < 0.47;
+    const updateLanguageVisibility = (): void => {
+      const englishIsActive = locale === "en";
       arabicContent.setAttribute("aria-hidden", String(englishIsActive));
       englishContent.setAttribute("aria-hidden", String(!englishIsActive));
       if (reducedMotion) {
@@ -219,16 +219,16 @@ export function HeroSequenceCanvas({
           end: "bottom bottom",
           onUpdate: (self) => {
             updateSequence(self.progress);
-            updateLanguageVisibility(self.progress);
+            updateLanguageVisibility();
           },
           onRefresh: (self) => {
             updateSequence(self.progress);
-            updateLanguageVisibility(self.progress);
+            updateLanguageVisibility();
           },
           invalidateOnRefresh: true,
         });
         updateSequence(0);
-        updateLanguageVisibility(0);
+        updateLanguageVisibility();
         return;
       }
 
@@ -250,35 +250,12 @@ export function HeroSequenceCanvas({
           ease: "none",
           onUpdate: () => {
             updateSequence(playhead.progress);
-            updateLanguageVisibility(playhead.progress);
+            updateLanguageVisibility();
           },
         },
         0,
       );
 
-      if (startsInArabic) {
-        timeline.to(
-          arabicContent,
-          { autoAlpha: 0, y: -18, duration: 0.13, ease: "power2.in" },
-          0.27,
-        );
-        timeline.to(
-          englishContent,
-          { autoAlpha: 1, y: 0, duration: 0.15, ease: "power2.out" },
-          0.32,
-        );
-      } else {
-        timeline.to(
-          englishContent,
-          { autoAlpha: 0, y: -18, duration: 0.13, ease: "power2.in" },
-          0.27,
-        );
-        timeline.to(
-          arabicContent,
-          { autoAlpha: 1, y: 0, duration: 0.15, ease: "power2.out" },
-          0.32,
-        );
-      }
     }, section);
 
     requestAnimationFrame(() => {
@@ -336,7 +313,7 @@ export function HeroSequenceCanvas({
               dir="rtl"
               lang="ar"
               className="col-start-1 row-start-1 mx-auto flex w-full max-w-2xl flex-col items-center px-1"
-              style={{ opacity: 1, visibility: "visible" }}
+              style={{ opacity: isArabic ? 1 : 0, visibility: isArabic ? "visible" : "hidden" }}
             >
               <p className="mb-7 flex items-center justify-center gap-3 text-xs font-semibold tracking-normal text-[#F5B82E] sm:mb-8 sm:text-sm">
                 <span className="h-px w-10 bg-[#F5B82E]" />
@@ -374,7 +351,7 @@ export function HeroSequenceCanvas({
               dir="ltr"
               lang="en"
               className="col-start-1 row-start-1 mx-auto flex w-full max-w-2xl flex-col items-center px-1 font-english"
-              style={{ opacity: 0, visibility: "hidden" }}
+              style={{ opacity: isArabic ? 0 : 1, visibility: isArabic ? "hidden" : "visible" }}
             >
               <p className="mb-7 flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.2em] text-[#F5B82E] sm:mb-8 sm:text-sm">
                 <span className="h-px w-10 bg-[#F5B82E]" />

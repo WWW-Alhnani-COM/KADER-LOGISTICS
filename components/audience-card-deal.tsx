@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { t, type Locale } from "@/lib/messages";
 import {
   motion,
   useReducedMotion,
@@ -28,6 +29,7 @@ interface CardDealItemProps {
   progress: MotionValue<number>;
   reduceMotion: boolean;
   isMobileViewport: boolean;
+  locale: Locale;
 }
 
 const AUDIENCE_CARDS: AudienceCard[] = [
@@ -68,6 +70,7 @@ function CardDealItem({
   progress,
   reduceMotion,
   isMobileViewport,
+  locale,
 }: CardDealItemProps): React.JSX.Element {
   const start = index === 0 ? 0.08 : 0.28;
   const end = index === 0 ? 0.58 : 0.78;
@@ -110,7 +113,7 @@ function CardDealItem({
           <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] bg-[#10243A]">
             <Image
               src={card.image}
-              alt={card.imageAlt}
+              alt={t(locale, card.imageAlt)}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
@@ -126,7 +129,7 @@ function CardDealItem({
             />
             <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center pt-5">
               <span className="rounded-full border border-white/45 bg-[#06182B]/35 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
-                {card.audience}
+                {t(locale, card.audience)}
               </span>
             </div>
           </div>
@@ -168,15 +171,15 @@ function CardDealItem({
           </span>
         </div>
 
-        <div className="px-1 pb-2 pt-5 text-right">
+        <div className="px-1 pb-2 pt-5 text-start">
           <h3 className="text-xl font-bold tracking-tight text-kader-navy sm:text-2xl">
-            {card.title}
+            {t(locale, card.title)}
           </h3>
           <p className="mt-2 max-w-xl text-sm leading-7 text-slate-600 sm:text-[0.95rem]">
-            {card.description}
+            {t(locale, card.description)}
           </p>
           <span className="mt-3 inline-flex items-center gap-2 border-b border-kader-yellow pb-1 text-sm font-bold text-kader-navy transition-colors group-hover:text-kader-blue">
-            {card.linkLabel}
+            {t(locale, card.linkLabel)}
             <span aria-hidden="true">←</span>
           </span>
         </div>
@@ -185,7 +188,7 @@ function CardDealItem({
   );
 }
 
-export function AudienceCardDeal(): React.JSX.Element {
+export function AudienceCardDeal({ locale = "ar" }: { locale?: Locale }): React.JSX.Element {
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
   const [isMobileViewport, setIsMobileViewport] = useState(true);
@@ -227,15 +230,15 @@ export function AudienceCardDeal(): React.JSX.Element {
             y: reduceMotion || isMobileViewport ? 0 : headingY,
           }}
         >
-          <p className="mb-3 text-sm font-bold text-kader-blue">اختر مسارك</p>
+          <p className="mb-3 text-sm font-bold text-kader-blue">{t(locale, "اختر مسارك")}</p>
           <h2
             id="audience-deal-title"
             className="text-3xl font-bold leading-snug text-kader-navy sm:text-4xl"
           >
-            خدمات مصممة لاحتياجك
+            {t(locale, "خدمات مصممة لاحتياجك")}
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-8 text-slate-600 sm:text-base">
-            سواء كانت شحنتك شخصية أو مرتبطة بأعمالك، ابدأ من المسار المناسب لك.
+            {t(locale, "سواء كانت شحنتك شخصية أو مرتبطة بأعمالك، ابدأ من المسار المناسب لك.")}
           </p>
         </motion.div>
 
@@ -248,6 +251,7 @@ export function AudienceCardDeal(): React.JSX.Element {
               progress={scrollYProgress}
               reduceMotion={Boolean(reduceMotion)}
               isMobileViewport={isMobileViewport}
+              locale={locale}
             />
           ))}
         </div>
