@@ -2,22 +2,11 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/components/page-intro";
 import { ServicesBentoGallery } from "@/components/services-bento-gallery";
 import { services } from "@/lib/site-data";
+import { getLocale, localizeService, t } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "الخدمات",
-  description:
-    "استكشف خدمات الشحن البحري والجوي والبري والمحلي والتخليص الجمركي والحلول اللوجستية.",
-};
+export async function generateMetadata(): Promise<Metadata> { const locale=await getLocale(); return { title:t(locale,"الخدمات"), description:t(locale,"استكشف خدمات الشحن البحري والجوي والبري والمحلي والتخليص الجمركي والحلول اللوجستية.") }; }
 
-export default function ServicesPage(): React.JSX.Element {
-  return (
-    <>
-      <PageIntro
-        eyebrow="خدماتنا"
-        title="الخدمة المناسبة تبدأ من تفاصيل الشحنة."
-        description="استعرض مجالات الخدمة المتاحة، ثم اختر المسار الأقرب لاحتياجك. تعتمد إمكانية التنفيذ والتفاصيل على طبيعة الشحنة والوجهة والمتطلبات."
-      />
-      <ServicesBentoGallery services={services} variant="all" />
-    </>
-  );
+export default async function ServicesPage(): Promise<React.JSX.Element> {
+ const locale=await getLocale();
+ return <><PageIntro eyebrow={t(locale,"خدماتنا")} title={t(locale,"الخدمة المناسبة تبدأ من تفاصيل الشحنة.")} description={t(locale,"استعرض مجالات الخدمة المتاحة، ثم اختر المسار الأقرب لاحتياجك. تعتمد إمكانية التنفيذ والتفاصيل على طبيعة الشحنة والوجهة والمتطلبات.")}/><ServicesBentoGallery services={services.map((service)=>localizeService(service,locale))} variant="all" locale={locale}/></>;
 }
