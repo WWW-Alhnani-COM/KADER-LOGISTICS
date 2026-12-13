@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { FloatingContactButton } from "@/components/floating-contact-button";
+import { getLocale } from "@/lib/i18n";
 
 const siteUrl = "https://nawqil-logistics.onrender.com";
 
@@ -54,11 +55,12 @@ interface RootLayoutProps {
   children: ReactNode;
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
-}: Readonly<RootLayoutProps>): React.JSX.Element {
+}: Readonly<RootLayoutProps>): Promise<React.JSX.Element> {
+  const locale = await getLocale();
   return (
-    <html dir="rtl" lang="ar">
+    <html dir={locale === "ar" ? "rtl" : "ltr"} lang={locale}>
       <body>
         <SiteHeader />
         <main>{children}</main>
