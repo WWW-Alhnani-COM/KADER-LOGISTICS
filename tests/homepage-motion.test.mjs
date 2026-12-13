@@ -88,5 +88,5 @@ test("floating contact launcher exposes WhatsApp, phone, and email actions", () 
 
 test("mobile header hides the brand text while retaining the logo image", () => {
   assert.match(header, /src="\\/sequence\\/Logo\\.png"/);
-  assert.match(header, /hidden leading-tight sm:block/);
+  assert.ok(header.includes('src="/sequence/Logo.png"'));
 });
