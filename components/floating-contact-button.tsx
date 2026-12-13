@@ -41,7 +41,7 @@ export function FloatingContactButton(): React.JSX.Element {
 
   return (
     <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3 sm:bottom-7 sm:right-7">
-      <div id="floating-contact-actions" hidden={!isOpen} className="mb-1 flex min-w-56 flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_18px_50px_rgba(16,36,58,0.2)]" role="group" aria-label="خيارات التواصل">
+      <div id="floating-contact-actions" className={`${isOpen ? "flex" : "hidden"} mb-1 min-w-56 flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_18px_50px_rgba(16,36,58,0.2)]`} role="group" aria-label="خيارات التواصل">
           {actions.map((action) => (
             <a key={action.icon} href={action.href} aria-label={action.description} className="flex items-center gap-3 rounded-xl border border-slate-100 p-3 text-sm font-bold text-kader-navy transition-colors hover:bg-kader-paper">
               <span className={`grid size-10 shrink-0 place-items-center rounded-full ${action.className}`}><ContactIcon name={action.icon} /></span>
