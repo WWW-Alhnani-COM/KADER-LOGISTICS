@@ -4,7 +4,7 @@ import "./globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { FloatingContactButton } from "@/components/floating-contact-button";
-import { getLocale, t } from "@/lib/i18n";
+import { getLocale } from "@/lib/i18n";
 
 const siteUrl = "https://nawqil-logistics.onrender.com";
 
