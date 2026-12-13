@@ -131,8 +131,8 @@ export function HeroSequenceCanvas({
       drawFrame(frameIndex);
     };
 
-    const updateLanguageVisibility = (progress: number): void => {
-      const englishIsActive = startsInArabic ? progress >= 0.47 : progress < 0.47;
+    const updateLanguageVisibility = (_progress: number): void => {
+      const englishIsActive = locale === "en";
       arabicContent.setAttribute("aria-hidden", String(englishIsActive));
       englishContent.setAttribute("aria-hidden", String(!englishIsActive));
       if (reducedMotion) {
