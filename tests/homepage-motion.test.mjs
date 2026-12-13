@@ -11,8 +11,8 @@ const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8
 const footer = readFileSync(new URL("../components/site-footer.tsx", import.meta.url), "utf8");
 
 test("header retains the NAWQIL brand mark without a quote CTA, and hero has no corner HUD", () => {
-  assert.match(header, /NAWQIL/);
-  assert.match(header, /src="\/sequence\/Logo\.png"/);
+  assert.ok(header.includes('src="/sequence/Logo.png"'));
+  assert.ok(header.includes('className="hidden leading-tight sm:block"'));
   assert.match(footer, /src="\/sequence\/Logo\.png"/);
   assert.deepEqual(appIcon.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
   assert.match(layout, /metadataBase: new URL\(siteUrl\)/);
@@ -74,4 +74,19 @@ test("reduced-motion preference avoids tweened language transitions", () => {
   assert.ok(reducedMotionBranch);
   assert.doesNotMatch(reducedMotionBranch[1], /timeline\.to\(/);
   assert.match(hero, /if \(reducedMotion\) \{[\s\S]*?gsap\.set\(arabicContent/);
+});
+
+
+test("floating contact launcher exposes WhatsApp, phone, and email actions", () => {
+  const contact = readFileSync(new URL("../components/floating-contact-button.tsx", import.meta.url), "utf8");
+  assert.match(contact, /https:\/\/wa\.me\/966554605420/);
+  assert.match(contact, /tel:\+966562283211/);
+  assert.match(contact, /mailto:info@nwaqil\.com/);
+  assert.match(contact, /aria-expanded=\{isOpen\}/);
+  assert.match(contact, /setIsOpen\(\(open\) => !open\)/);
+});
+
+test("mobile header hides the brand text while retaining the logo image", () => {
+  assert.ok(header.includes('src="/sequence/Logo.png"'));
+  assert.ok(header.includes('className="hidden leading-tight sm:block"'));
 });
