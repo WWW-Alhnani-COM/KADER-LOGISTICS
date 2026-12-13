@@ -61,6 +61,18 @@ en.set("صفحة تتبع الشحنات في NAWQIL LOGISTICS قيد التجه
 en.set("الخدمة غير موجودة", "Service not found");
 en.set("اطلب دراسة شحنتك", "Request a shipment assessment");
 
+en.set("تواصل مباشرة مع فريق نواقل الإمداد عبر القنوات الرسمية التالية.", "Contact the NAWQIL Logistics team directly through the following official channels.");
+en.set("النموذج لا يرسل البيانات تلقائيًا حتى تفعيل قناة الإرسال الرسمية.", "The form does not submit information automatically until the official submission channel is enabled.");
+en.set("لم يتم تفعيل قناة رسمية لاستقبال الطلبات عبر البريد أو أي خدمة إرسال أخرى. لن يتم الادعاء باستلام طلب قبل وجود تكامل فعلي يؤكد ذلك.", "Direct contact details are available on the Contact page. The quote form itself does not submit or transmit its information at this stage.");
+en.set("شحنة شخصية أو احتياج خاص؟", "A personal shipment or a special transport need?");
+en.set("ابدأ بتحديد نوع الشحنة والوجهة، وسنراجع المعلومات اللازمة لدراسة الخدمة.", "Start by identifying the shipment type and destination. We will review the information needed to assess the service.");
+en.set("احتياجات نقل مرتبطة بأعمالك", "Transport needs connected to your business");
+en.set("اعرض طبيعة نشاطك واحتياجات الشحن لنتمكن من دراسة الخيارات اللوجستية المناسبة.", "Tell us about your business and shipping needs so we can assess suitable logistics options.");
+en.set("حاويات شحن مرتبة في ميناء بحري", "Shipping containers arranged in a seaport");
+en.set("مستودع لوجستي وتجهيز البضائع للشحن", "A logistics warehouse preparing goods for shipment");
+en.set("خدمات الشحن والحلول اللوجستية للأفراد والشركات. يتم تحديد تفاصيل كل خدمة وفق بيانات الشحنة والوجهة والمتطلبات المتاحة.", "Freight and logistics solutions for individuals and businesses. Each service is assessed according to shipment details, destination and applicable requirements.");
+en.set("تُستخدم هذه البيانات ضمن نموذج التجهيز فقط، ولا يتم إرسالها إلى خادم في هذه المرحلة.", "These details are used in the preparation form only and are not sent to a server at this stage.");
+
 export function t(locale: Locale, value: string): string {
   return locale === "en" ? (en.get(value) ?? value) : value;
 }
