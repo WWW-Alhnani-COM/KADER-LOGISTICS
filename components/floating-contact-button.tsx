@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { t, type Locale } from "@/lib/i18n";
 
 const actions = [
   {
@@ -36,22 +37,22 @@ function ContactIcon({ name }: { name: (typeof actions)[number]["icon"] }): Reac
   return <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>;
 }
 
-export function FloatingContactButton(): React.JSX.Element {
+export function FloatingContactButton({ locale }: { locale: Locale }): React.JSX.Element {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3 sm:bottom-7 sm:right-7">
-      <div id="floating-contact-actions" className={`${isOpen ? "flex" : "hidden"} mb-1 min-w-56 flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_18px_50px_rgba(16,36,58,0.2)]`} role="group" aria-label="خيارات التواصل">
+      <div id="floating-contact-actions" className={`${isOpen ? "flex" : "hidden"} mb-1 min-w-56 flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_18px_50px_rgba(16,36,58,0.2)]`} role="group" aria-label={t(locale, "خيارات التواصل")}>
           {actions.map((action) => (
-            <a key={action.icon} href={action.href} aria-label={action.description} className="flex items-center gap-3 rounded-xl border border-slate-100 p-3 text-sm font-bold text-kader-navy transition-colors hover:bg-kader-paper">
+            <a key={action.icon} href={action.href} aria-label={t(locale, action.description)} className="flex items-center gap-3 rounded-xl border border-slate-100 p-3 text-sm font-bold text-kader-navy transition-colors hover:bg-kader-paper">
               <span className={`grid size-10 shrink-0 place-items-center rounded-full ${action.className}`}><ContactIcon name={action.icon} /></span>
-              <span>{action.label}</span>
+              <span>{t(locale, action.label)}</span>
             </a>
           ))}
         </div>
       <button
         type="button"
-        aria-label={isOpen ? "إغلاق خيارات التواصل" : "فتح خيارات التواصل"}
+        aria-label={isOpen ? t(locale, "إغلاق خيارات التواصل") : t(locale, "فتح خيارات التواصل")}
         aria-expanded={isOpen}
         aria-controls="floating-contact-actions"
         onClick={() => setIsOpen((open) => !open)}
