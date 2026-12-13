@@ -23,6 +23,19 @@ interface BentoServiceCardProps {
   locale: Locale;
 }
 
+function FreightServiceIcon({ slug }: { slug: string }): React.JSX.Element {
+  if (slug === "sea-freight") {
+    return <svg aria-hidden="true" viewBox="0 0 48 48" className="size-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 25h34l-5 11H14L7 25Z"/><path d="M17 25V12h14v13M24 12V7M7 40c3 2 6 2 9 0 3 2 6 2 9 0 3 2 6 2 9 0 3 2 5 2 7 0"/></svg>;
+  }
+  if (slug === "air-freight") {
+    return <svg aria-hidden="true" viewBox="0 0 48 48" className="size-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 26 16-5 7-14c1-2 4-1 4 1l-3 12 11-4c3-1 5 3 2 5L29 29l-3 12-4 2-2-12-11 3-4-3 12-6-12-1Z"/></svg>;
+  }
+  if (slug === "land-freight" || slug === "local-shipping") {
+    return <svg aria-hidden="true" viewBox="0 0 48 48" className="size-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h24v22H5zM29 20h8l6 7v7H29z"/><circle cx="14" cy="36" r="4"/><circle cx="36" cy="36" r="4"/><path d="M34 20v7h9"/></svg>;
+  }
+  return <svg aria-hidden="true" viewBox="0 0 48 48" className="size-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m24 5 17 9v20l-17 9-17-9V14l17-9Z"/><path d="m7 14 17 10 17-10M24 24v19M16 10l17 10"/></svg>;
+}
+
 function BentoServiceCard({ service, index, progress, compact, isMobileViewport, locale }: BentoServiceCardProps): React.JSX.Element {
   const reduceMotion = useReducedMotion();
   const offset = index % 2 === 0 ? 64 : -64;
@@ -61,6 +74,7 @@ function BentoServiceCard({ service, index, progress, compact, isMobileViewport,
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#081827] via-[#10243a]/65 to-[#10243a]/10 transition-opacity duration-500 group-hover:opacity-95" />
       <div className="absolute inset-x-0 top-0 h-1 bg-kader-yellow opacity-90" />
+      <div className="absolute start-6 top-6 grid size-14 place-items-center rounded-2xl border border-white/15 bg-[#10243A]/75 text-kader-yellow shadow-lg backdrop-blur-md sm:start-7 sm:top-7"><FreightServiceIcon slug={service.slug} /></div>
       <div className={`flex h-full ${compact ? "min-h-[30rem] p-6 sm:p-8" : "min-h-[23rem] sm:min-h-[25rem] lg:min-h-[27rem] p-6 sm:p-7 lg:p-8"} flex-col justify-end text-white`}>
         <span className="mb-4 block h-1 w-12 rounded-full bg-kader-yellow transition-all duration-500 group-hover:w-20" />
         <h3 className={`max-w-xl font-bold leading-snug ${compact ? "text-base sm:text-lg" : "text-xl sm:text-2xl"}`}>{service.title}</h3>

@@ -38,16 +38,14 @@ export function SiteHeader({ locale }: { locale: Locale }): React.JSX.Element {
     return () => observer.disconnect();
   }, [isHomePage, pathname]);
 
-  const foreground = isTransparent ? "text-white" : "text-kader-navy";
-  const mutedForeground = isTransparent
-    ? "text-white/80 hover:text-kader-yellow"
-    : "text-slate-600 hover:text-kader-navy";
+  const foreground = "text-white";
+  const mutedForeground = "text-white/80 hover:text-kader-yellow";
   const headerSurface = isTransparent
     ? "border-transparent bg-transparent"
-    : "border-slate-200/70 bg-white/95 shadow-[0_8px_30px_rgba(16,36,58,0.08)] backdrop-blur-xl";
+    : "border-white/10 bg-kader-navy/95 shadow-[0_8px_30px_rgba(16,36,58,0.2)] backdrop-blur-xl";
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300 ${headerSurface}`}>
+    <header dir={locale === "ar" ? "rtl" : "ltr"} className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300 ${headerSurface}`}>
       <div className="container-shell flex min-h-[5rem] items-center justify-between gap-5">
         <button
           type="button"
@@ -86,19 +84,19 @@ export function SiteHeader({ locale }: { locale: Locale }): React.JSX.Element {
           />
           <span className="hidden leading-tight sm:block">
             <span className="block text-base font-extrabold tracking-normal sm:text-lg">{t(locale, "نواقل الإمداد")}</span>
-            <span dir="ltr" className={`mt-0.5 block text-[0.62rem] font-semibold tracking-[0.18em] ${isTransparent ? "text-white/75" : "text-slate-500"}`}>NAWQIL LOGISTICS</span>
+            <span dir="ltr" className={`mt-0.5 block text-[0.62rem] font-semibold tracking-[0.18em] ${isTransparent ? "text-white/75" : "text-white/65"}`}>NAWQIL LOGISTICS</span>
           </span>
         </Link>
         <LanguageSwitcher locale={locale} />
       </div>
 
       {isMenuOpen && (
-        <div id="mobile-primary-navigation" className="border-t border-slate-200 bg-white px-4 py-3 text-kader-navy shadow-xl xl:hidden">
+        <div id="mobile-primary-navigation" className="border-t border-white/10 bg-kader-navy px-4 py-3 text-white shadow-xl xl:hidden">
           <nav aria-label={t(locale, "التنقل على الأجهزة الصغيرة")} className="container-shell grid grid-cols-2 gap-x-5 gap-y-1">
             {mainNavigation.map((item) => (
               <Link
                 aria-current={pathname === item.href ? "page" : undefined}
-                className={`border-b border-slate-100 py-3 text-sm font-semibold transition-colors hover:text-kader-blue ${pathname === item.href ? "text-kader-blue" : "text-slate-600"}`}
+                className={`border-b border-white/10 py-3 text-sm font-semibold transition-colors hover:text-kader-yellow ${pathname === item.href ? "text-kader-yellow" : "text-white/80"}`}
                 href={item.href}
                 key={item.href}
                 onClick={() => setIsMenuOpen(false)}

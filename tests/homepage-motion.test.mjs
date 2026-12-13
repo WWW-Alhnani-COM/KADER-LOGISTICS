@@ -96,3 +96,40 @@ test("hero language remains fixed to the selected locale while scrolling", () =>
   assert.match(hero, /const englishIsActive = locale === "en";/);
   assert.doesNotMatch(hero, /progress >= 0\.47|progress < 0\.47/);
 });
+
+
+test("English is the default locale unless Arabic was explicitly selected", () => {
+  const i18n = readFileSync(new URL("../lib/i18n.ts", import.meta.url), "utf8");
+  assert.match(i18n, /store\.get\("nawqil-locale"\)\?\.value === "ar" \? "ar" : "en"/);
+});
+
+test("floating contact actions are vertical, transparent and pinned independently of RTL", () => {
+  const contact = readFileSync(new URL("../components/floating-contact-button.tsx", import.meta.url), "utf8");
+  assert.match(contact, /fixed bottom-5 right-5/);
+  assert.match(contact, /dir="ltr" className="fixed/);
+  assert.match(contact, /flex-col items-center gap-3 bg-transparent p-0/);
+  assert.doesNotMatch(contact, /min-w-56|bg-white p-3|rotate-45/);
+  assert.match(contact, /bg-kader-yellow text-kader-navy/);
+});
+
+test("header uses the brand navy surface after the homepage hero", () => {
+  assert.match(header, /bg-kader-navy\/95/);
+  assert.match(header, /text-white\/80 hover:text-kader-yellow/);
+  assert.match(header, /bg-kader-navy px-4 py-3 text-white/);
+});
+
+test("service cards include dedicated sea, air and land freight icons", () => {
+  assert.match(services, /slug === "sea-freight"/);
+  assert.match(services, /slug === "air-freight"/);
+  assert.match(services, /slug === "land-freight"/);
+  assert.match(services, /<FreightServiceIcon slug=\{service\.slug\} \/>/);
+});
+
+test("contact page presents WhatsApp, phone, email and quote actions in a responsive layout", () => {
+  const contactPage = readFileSync(new URL("../app/contact/page.tsx", import.meta.url), "utf8");
+  assert.match(contactPage, /https:\/\/wa\.me\/966554605420/);
+  assert.match(contactPage, /tel:\+966562283211/);
+  assert.match(contactPage, /mailto:info@nwaqil\.com/);
+  assert.match(contactPage, /href="\/quote"/);
+  assert.match(contactPage, /lg:grid-cols/);
+});

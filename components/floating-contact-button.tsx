@@ -1,29 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { t, type Locale } from "@/lib/messages";
+import type { Locale } from "@/lib/messages";
 
 const actions = [
   {
-    label: "واتساب",
-    description: "تواصل معنا عبر واتساب",
+    label: "WhatsApp",
     href: "https://wa.me/966554605420",
     icon: "whatsapp",
     className: "bg-[#25D366] text-white",
   },
   {
-    label: "اتصل بنا",
-    description: "اتصال مباشر",
+    label: "Call us",
     href: "tel:+966562283211",
     icon: "phone",
     className: "bg-kader-navy text-white",
   },
   {
-    label: "البريد الإلكتروني",
-    description: "أرسل رسالة عبر البريد الإلكتروني",
+    label: "Email",
     href: "mailto:info@nwaqil.com",
     icon: "mail",
-    className: "bg-white text-kader-navy",
+    className: "bg-kader-yellow text-kader-navy",
   },
 ] as const;
 
@@ -39,26 +36,46 @@ function ContactIcon({ name }: { name: (typeof actions)[number]["icon"] }): Reac
 
 export function FloatingContactButton({ locale }: { locale: Locale }): React.JSX.Element {
   const [isOpen, setIsOpen] = useState(false);
+  const labels = locale === "ar"
+    ? { open: "فتح خيارات التواصل", close: "إغلاق خيارات التواصل" }
+    : { open: "Open contact options", close: "Close contact options" };
 
   return (
-    <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3 sm:bottom-7 sm:right-7">
-      <div id="floating-contact-actions" className={`${isOpen ? "flex" : "hidden"} mb-1 min-w-56 flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_18px_50px_rgba(16,36,58,0.2)]`} role="group" aria-label={t(locale, "خيارات التواصل")}>
-          {actions.map((action) => (
-            <a key={action.icon} href={action.href} aria-label={t(locale, action.description)} className="flex items-center gap-3 rounded-xl border border-slate-100 p-3 text-sm font-bold text-kader-navy transition-colors hover:bg-kader-paper">
-              <span className={`grid size-10 shrink-0 place-items-center rounded-full ${action.className}`}><ContactIcon name={action.icon} /></span>
-              <span>{t(locale, action.label)}</span>
-            </a>
-          ))}
-        </div>
+    <div dir="ltr" className="fixed bottom-5 right-5 z-[60] flex flex-col items-center gap-3 sm:bottom-7 sm:right-7">
+      <div
+        id="floating-contact-actions"
+        dir="ltr"
+        className={`${isOpen ? "flex" : "hidden"} flex-col items-center gap-3 bg-transparent p-0`}
+        role="group"
+        aria-label={locale === "ar" ? "خيارات التواصل" : "Contact options"}
+      >
+        {actions.map((action) => (
+          <a
+            key={action.icon}
+            href={action.href}
+            aria-label={locale === "ar"
+              ? action.icon === "whatsapp" ? "تواصل عبر واتساب" : action.icon === "phone" ? "اتصل بنا" : "أرسل بريدًا إلكترونيًا"
+              : action.label}
+            title={locale === "ar"
+              ? action.icon === "whatsapp" ? "واتساب" : action.icon === "phone" ? "اتصال" : "البريد الإلكتروني"
+              : action.label}
+            className={`grid size-12 place-items-center rounded-full ${action.className} shadow-[0_8px_24px_rgba(16,36,58,0.24)] transition-transform duration-200 hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kader-yellow`}
+          >
+            <ContactIcon name={action.icon} />
+          </a>
+        ))}
+      </div>
       <button
         type="button"
-        aria-label={isOpen ? t(locale, "إغلاق خيارات التواصل") : t(locale, "فتح خيارات التواصل")}
+        aria-label={isOpen ? labels.close : labels.open}
         aria-expanded={isOpen}
         aria-controls="floating-contact-actions"
         onClick={() => setIsOpen((open) => !open)}
-        className="grid size-14 place-items-center rounded-full bg-kader-yellow text-kader-navy shadow-[0_10px_30px_rgba(16,36,58,0.28)] transition duration-300 hover:scale-105 hover:bg-[#ffd15c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kader-navy"
+        className="grid size-14 shrink-0 place-items-center rounded-full bg-kader-yellow text-kader-navy shadow-[0_10px_30px_rgba(16,36,58,0.28)] transition-colors duration-200 hover:bg-[#ffd15c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kader-navy"
       >
-        <svg aria-hidden="true" viewBox="0 0 24 24" className={`size-7 transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        {isOpen
+          ? <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          : <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 5v14M5 12h14"/></svg>}
       </button>
     </div>
   );
