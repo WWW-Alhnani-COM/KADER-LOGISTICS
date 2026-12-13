@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { t, type Locale } from "@/lib/i18n";
-import { t, type Locale } from "@/lib/i18n";
 import {
   motion,
   useReducedMotion,
