@@ -6,14 +6,18 @@ const hero = readFileSync(new URL("../components/HeroSequenceCanvas.tsx", import
 const audience = readFileSync(new URL("../components/audience-card-deal.tsx", import.meta.url), "utf8");
 const services = readFileSync(new URL("../components/services-bento-gallery.tsx", import.meta.url), "utf8");
 const header = readFileSync(new URL("../components/site-header.tsx", import.meta.url), "utf8");
-const brandMark = readFileSync(new URL("../components/brand-mark.tsx", import.meta.url), "utf8");
+const appIcon = readFileSync(new URL("../app/icon.png", import.meta.url));
 const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
 const footer = readFileSync(new URL("../components/site-footer.tsx", import.meta.url), "utf8");
 
 test("header retains the NAWQIL brand mark without a quote CTA, and hero has no corner HUD", () => {
   assert.match(header, /NAWQIL/);
-  assert.match(brandMark, /viewBox="0 0 48 48"/);
-  assert.match(header, /<BrandMark className="size-11 shrink-0" \/>/);
+  assert.match(header, /src="\/sequence\/Logo\.png"/);
+  assert.match(footer, /src="\/sequence\/Logo\.png"/);
+  assert.deepEqual(appIcon.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  assert.match(layout, /metadataBase: new URL\(siteUrl\)/);
+  assert.match(layout, /openGraph:[\s\S]*?images:[\s\S]*?\/sequence\/Logo\.png/);
+  assert.match(layout, /twitter:[\s\S]*?images: \["\/sequence\/Logo\.png"\]/);
   assert.match(footer, /نواقل الإمداد/);
   assert.match(footer, /NAWQIL LOGISTICS/);
   assert.match(layout, /نواقل الإمداد \| NAWQIL LOGISTICS/);
