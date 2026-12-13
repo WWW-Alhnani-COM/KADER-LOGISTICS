@@ -7,15 +7,15 @@ const audience = readFileSync(new URL("../components/audience-card-deal.tsx", im
 const services = readFileSync(new URL("../components/services-bento-gallery.tsx", import.meta.url), "utf8");
 const header = readFileSync(new URL("../components/site-header.tsx", import.meta.url), "utf8");
 
-test("header retains the KADER brand mark without a quote CTA, and hero has no corner HUD", () => {
-  assert.match(header, /KADER/);
-  assert.match(header, /aria-label="كادر للخدمات اللوجستية - الرئيسية"/);
+test("header retains the NAWQIL brand mark without a quote CTA, and hero has no corner HUD", () => {
+  assert.match(header, /NAWQIL/);
+  assert.match(header, /aria-label="نواقل الإمداد - الرئيسية"/);
   assert.doesNotMatch(header, /اطلب عرض سعر|عرض سعر/);
   const menuButtonIndex = header.indexOf('<button');
   const desktopNavIndex = header.indexOf('<nav aria-label="التنقل الرئيسي"');
-  const logoLinkIndex = header.indexOf('<Link aria-label="كادر للخدمات اللوجستية - الرئيسية"');
+  const logoLinkIndex = header.indexOf('<Link aria-label="نواقل الإمداد - الرئيسية"');
   assert.ok(menuButtonIndex >= 0 && menuButtonIndex < desktopNavIndex, "menu button precedes desktop navigation");
-  assert.ok(desktopNavIndex >= 0 && desktopNavIndex < logoLinkIndex, "desktop navigation precedes KADER logo");
+  assert.ok(desktopNavIndex >= 0 && desktopNavIndex < logoLinkIndex, "desktop navigation precedes NAWQIL logo");
   assert.ok(header.includes("container-shell flex min-h-[5rem] items-center justify-between"), "header distributes items across opposite edges");
   assert.doesNotMatch(hero, /K \/ LOGISTICS|01—60|hudPosition/);
 });
