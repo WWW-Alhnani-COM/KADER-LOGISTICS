@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { FloatingContactButton } from "@/components/floating-contact-button";
 
 const siteUrl = "https://nawqil-logistics.onrender.com";
 
@@ -62,6 +63,7 @@ export default function RootLayout({
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
+        <FloatingContactButton />
       </body>
     </html>
   );
