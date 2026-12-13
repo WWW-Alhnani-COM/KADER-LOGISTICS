@@ -22,7 +22,7 @@ test("header retains the NAWQIL brand mark without a quote CTA, and hero has no 
   assert.match(footer, /NAWQIL LOGISTICS/);
   assert.match(layout, /نواقل الإمداد \| NAWQIL LOGISTICS/);
   assert.doesNotMatch(layout, /KADER|كادر/);
-  assert.match(header, /aria-label="نواقل الإمداد - الرئيسية"/);
+  assert.match(header, /aria-label=\{t\(locale, "نواقل الإمداد - الرئيسية"\)\}/);
   assert.doesNotMatch(header, /اطلب عرض سعر|عرض سعر/);
   const menuButtonIndex = header.indexOf('<button');
   const desktopNavIndex = header.indexOf('<nav aria-label="التنقل الرئيسي"');
@@ -56,7 +56,7 @@ test("both motion modes map the hero section scroll progress to the sequence", (
   const reducedMotionBranch = hero.match(/if \(reducedMotion\) \{\n        \/\/ Keep scroll-driven frame updates, but do not pin or tween the stage\/text\.([\s\S]*?)\n      \}/);
   assert.ok(reducedMotionBranch, "reduced-motion branch exists");
   assert.match(reducedMotionBranch[1], /updateSequence\(self\.progress\)/);
-  assert.match(reducedMotionBranch[1], /updateLanguageVisibility\(self\.progress\)/);
+  assert.match(reducedMotionBranch[1], /updateLanguageVisibility\(\)/);
   assert.match(reducedMotionBranch[1], /onRefresh:/);
   assert.doesNotMatch(reducedMotionBranch[1], /timeline\.to\(/);
 
@@ -89,4 +89,10 @@ test("floating contact launcher exposes WhatsApp, phone, and email actions", () 
 test("mobile header hides the brand text while retaining the logo image", () => {
   assert.ok(header.includes('src="/sequence/Logo.png"'));
   assert.ok(header.includes('className="hidden leading-tight sm:block"'));
+});
+
+
+test("hero language remains fixed to the selected locale while scrolling", () => {
+  assert.match(hero, /const englishIsActive = locale === "en";/);
+  assert.doesNotMatch(hero, /progress >= 0\.47|progress < 0\.47/);
 });
