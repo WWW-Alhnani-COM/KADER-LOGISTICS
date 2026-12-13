@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { isValidEmail } from "@/lib/email-validation";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/lib/messages";
 
 type QuoteValues = {
   customerType: "individual" | "business";
