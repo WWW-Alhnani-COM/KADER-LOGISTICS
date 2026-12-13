@@ -18,7 +18,7 @@ test("every logistics service has its own matching local image", () => {
 test("all mapped service image assets exist in public", () => {
   for (const [slug, imagePath] of Object.entries(SERVICE_IMAGES)) {
     assert.ok(
-      existsSync(resolve(process.cwd(), "public", imagePath.replace(/^\\//, ""))),
+      existsSync(resolve(process.cwd(), "public", imagePath.replace(/^\/+/, ""))),
       `Missing local image for ${slug}: ${imagePath}`,
     );
   }
@@ -30,6 +30,6 @@ test("service gallery uses slug-based image mapping, not index rotation", async 
     resolve(process.cwd(), "components/services-bento-gallery.tsx"),
     "utf8",
   );
-  assert.match(source, /SERVICE_IMAGES\\[service\\.slug\\]/);
-  assert.doesNotMatch(source, /SERVICE_IMAGES\\[index % SERVICE_IMAGES\\.length\\]/);
+  assert.match(source, /SERVICE_IMAGES\[service\.slug\]/);
+  assert.doesNotMatch(source, /SERVICE_IMAGES\[index % SERVICE_IMAGES\.length\]/);
 });
