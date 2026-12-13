@@ -75,3 +75,18 @@ test("reduced-motion preference avoids tweened language transitions", () => {
   assert.doesNotMatch(reducedMotionBranch[1], /timeline\.to\(/);
   assert.match(hero, /if \(reducedMotion\) \{[\s\S]*?gsap\.set\(arabicContent/);
 });
+
+
+test("floating contact launcher exposes WhatsApp, phone, and email actions", () => {
+  const contact = readFileSync(new URL("../components/floating-contact-button.tsx", import.meta.url), "utf8");
+  assert.match(contact, /https:\/\/wa\.me\/966554605420/);
+  assert.match(contact, /tel:\+966562283211/);
+  assert.match(contact, /mailto:info@nwaqil\.com/);
+  assert.match(contact, /aria-expanded=\{isOpen\}/);
+  assert.match(contact, /setIsOpen\(\(open\) => !open\)/);
+});
+
+test("mobile header hides the brand text while retaining the logo image", () => {
+  assert.match(header, /src="\\/sequence\\/Logo\\.png"/);
+  assert.match(header, /hidden leading-tight sm:block/);
+});
