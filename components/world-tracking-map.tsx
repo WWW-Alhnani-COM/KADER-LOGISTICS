@@ -14,7 +14,6 @@ export function WorldTrackingMap(): React.JSX.Element {
         <WorldMap
           data={[]}
           size={1200}
-          projection="equalEarth"
           color="#F5B82E"
           backgroundColor="transparent"
           borderColor="rgba(16, 36, 58, 0.72)"
