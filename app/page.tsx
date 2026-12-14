@@ -20,9 +20,18 @@ export default async function HomePage(): Promise<React.JSX.Element> {
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_12%_15%,rgba(245,184,46,0.18),transparent_38%),linear-gradient(105deg,rgba(10,27,45,0.94),rgba(16,36,58,0.78)_55%,rgba(24,59,91,0.88))]"/>
     <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between md:gap-10">
      <div className="max-w-2xl">
-      <div className="mb-5 inline-flex items-center gap-3 rounded-full border border-[#f5b82e]/35 bg-[#f5b82e]/10 px-4 py-2 text-xs font-bold tracking-[0.12em] text-[#ffd36a]">
-       <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#f5b82e] shadow-[0_0_14px_rgba(245,184,46,0.9)]"/>
-       {t(locale,"ابدأ طلبك")}
+      <div className="mb-6 inline-flex max-w-full items-center gap-3 sm:gap-4">
+       <Image
+        src="/sequence/Logo.png"
+        alt={t(locale,"شعار نواقل الإمداد")}
+        width={64}
+        height={64}
+        className="size-12 shrink-0 object-contain sm:size-16"
+       />
+       <div className="min-w-0 border-s-2 border-[#f5b82e]/70 ps-3 sm:ps-4">
+        <p className="text-lg font-extrabold leading-tight tracking-normal text-white sm:text-xl">{t(locale,"نواقل الإمداد")}</p>
+        <p dir="ltr" className="mt-1 text-[0.62rem] font-semibold tracking-[0.2em] text-[#f5c65e] sm:text-xs">NAWQIL LOGISTICS</p>
+       </div>
       </div>
       <h2 className="max-w-2xl text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">{t(locale,"هل لديك شحنة تحتاج إلى ترتيب؟")}</h2>
       <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">{t(locale,"أدخل تفاصيل الشحنة والوجهة في نموذج طلب عرض السعر. الإرسال الإلكتروني سيُفعّل بعد إعداد قناة التواصل الرسمية.")}</p>
