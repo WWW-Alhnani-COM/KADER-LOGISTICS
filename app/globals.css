@@ -283,3 +283,38 @@ html[dir="ltr"] .pl-4 { padding-left: 0; padding-right: 1rem; }
     radial-gradient(ellipse at 12% 18%, rgba(245,184,46,.045), transparent 34%),
     radial-gradient(ellipse at 88% 78%, rgba(24,59,91,.045), transparent 38%);
 }
+
+
+/* About: Logistics Blueprint — quiet technical linework, cargo geometry and planning routes. */
+.about-blueprint {
+  opacity: .86;
+  background:
+    radial-gradient(ellipse at 18% 42%, rgba(245,184,46,.065), transparent 34%),
+    radial-gradient(ellipse at 82% 54%, rgba(143,180,210,.06), transparent 38%);
+}
+.about-blueprint__art {
+  opacity: .82;
+  animation: about-blueprint-drift 34s ease-in-out infinite alternate;
+}
+.about-blueprint__routes {
+  animation: about-blueprint-flow 38s linear infinite;
+}
+.about-blueprint__veil {
+  background:
+    linear-gradient(90deg, rgba(16,36,58,.32), transparent 19%, transparent 81%, rgba(16,36,58,.3)),
+    linear-gradient(180deg, rgba(16,36,58,.12), transparent 38%, rgba(16,36,58,.2));
+}
+@keyframes about-blueprint-drift {
+  from { transform: translate3d(-.3%, .35%, 0) scale(1.01); }
+  to { transform: translate3d(.3%, -.35%, 0) scale(1.035); }
+}
+@keyframes about-blueprint-flow {
+  to { stroke-dashoffset: -380; }
+}
+@media (max-width: 640px) {
+  .about-blueprint { opacity: .66; }
+  .about-blueprint__art { width: 148%; max-width: none; left: -24%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-blueprint__art, .about-blueprint__routes { animation: none !important; }
+}
