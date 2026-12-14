@@ -20,7 +20,6 @@ export default async function TrackingPage(): Promise<React.JSX.Element> {
         title={t(locale, "تابع حالة شحنتك من مكان واحد.")}
         description={t(locale, "نعمل على تجهيز خدمة التتبع وربطها بمصدر بيانات تشغيلي موثوق.")}
         logisticsMotion
-        cargoGeometry
       />
       <section className="container-shell py-20">
         <div className="mx-auto max-w-2xl border border-slate-200 p-8 sm:p-12">
