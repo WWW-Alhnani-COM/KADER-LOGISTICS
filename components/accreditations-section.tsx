@@ -98,16 +98,16 @@ export function AccreditationsSection({ locale = "en" }: { locale?: Locale }): R
         <svg className="accreditations-pattern__art absolute inset-0 h-full w-full" viewBox="0 0 1440 980" fill="none" preserveAspectRatio="xMidYMid slice">
           <defs>
             <linearGradient id="accreditation-gold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#F5B82E" stopOpacity=".12" />
-              <stop offset=".55" stopColor="#D69B20" stopOpacity=".42" />
-              <stop offset="1" stopColor="#F5B82E" stopOpacity=".08" />
+              <stop offset="0" stopColor="#F5B82E" stopOpacity=".32" />
+              <stop offset=".55" stopColor="#D69B20" stopOpacity=".62" />
+              <stop offset="1" stopColor="#F5B82E" stopOpacity=".14" />
             </linearGradient>
             <linearGradient id="accreditation-blue" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#183B5B" stopOpacity=".08" />
-              <stop offset="1" stopColor="#183B5B" stopOpacity=".22" />
+              <stop offset="0" stopColor="#183B5B" stopOpacity=".16" />
+              <stop offset="1" stopColor="#183B5B" stopOpacity=".34" />
             </linearGradient>
           </defs>
-          <g className="accreditations-pattern__routes" stroke="url(#accreditation-gold)" strokeWidth="1.5" strokeDasharray="5 10">
+          <g className="accreditations-pattern__routes" stroke="url(#accreditation-gold)" strokeWidth="1.8" strokeDasharray="5 9">
             <path d="M-40 210C190 65 310 340 520 220S850 85 1030 220s270 70 460-65" />
             <path d="M-70 760C180 610 340 850 560 720s370-150 560-20 260 100 390-15" />
             <path d="M160 0C250 180 390 180 520 300s260 120 390 30 220-180 390-120" />
@@ -120,14 +120,14 @@ export function AccreditationsSection({ locale = "en" }: { locale?: Locale }): R
             <path d="M1120 340h190v190h-190z" rx="20" />
             <circle cx="1215" cy="435" r="58" />
             <circle cx="1215" cy="435" r="43" strokeDasharray="3 7" />
-            <path d="m1189 435 18 18 36-40" stroke="#D69B20" strokeOpacity=".3" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="m1189 435 18 18 36-40" stroke="#D69B20" strokeOpacity=".58" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
           </g>
           <g fill="#F5B82E">
             <circle className="accreditations-pattern__node" cx="520" cy="220" r="4" />
             <circle className="accreditations-pattern__node accreditations-pattern__node--delay" cx="910" cy="250" r="4" />
             <circle className="accreditations-pattern__node accreditations-pattern__node--delay-two" cx="560" cy="720" r="4" />
           </g>
-          <g fill="#183B5B" fillOpacity=".12">
+          <g fill="#183B5B" fillOpacity=".22">
             <circle cx="82" cy="290" r="4" /><circle cx="302" cy="580" r="4" />
             <circle cx="1120" cy="340" r="4" /><circle cx="1310" cy="530" r="4" />
           </g>
