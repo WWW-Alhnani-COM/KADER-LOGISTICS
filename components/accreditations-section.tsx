@@ -43,7 +43,7 @@ function AccreditationGroup({
         <span aria-hidden="true" className="h-px w-9 bg-kader-yellow" />
         <h3 className="text-lg font-bold text-kader-navy sm:text-xl">{t(locale, title)}</h3>
       </div>
-      <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3 xl:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4 xl:gap-5">
         {items.map((item, index) => (
           <motion.article
             key={item.image}
@@ -52,23 +52,23 @@ function AccreditationGroup({
             viewport={{ once: true, amount: 0.18 }}
             transition={{ duration: 0.55, delay: reduceMotion ? 0 : index * 0.07, ease: [0.22, 1, 0.36, 1] }}
             whileHover={reduceMotion ? undefined : { y: -5 }}
-            className="group flex aspect-square min-w-0 flex-col overflow-hidden rounded-[22px] border border-slate-200/90 bg-white p-3 shadow-[0_8px_30px_rgba(16,36,58,0.045)] transition-shadow duration-300 hover:border-kader-yellow/60 hover:shadow-[0_18px_42px_rgba(16,36,58,0.10)] sm:rounded-[26px] sm:p-4"
+            className="group flex aspect-square min-w-0 flex-col overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-2.5 shadow-[0_8px_30px_rgba(16,36,58,0.045)] transition-shadow duration-300 hover:border-kader-yellow/60 hover:shadow-[0_18px_42px_rgba(16,36,58,0.10)] sm:rounded-[24px] sm:p-3.5"
           >
-            <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-[16px] bg-slate-50/80 p-3 sm:rounded-[20px] sm:p-5">
+            <div className="relative flex min-h-0 flex-[1.15] items-center justify-center overflow-hidden rounded-[15px] bg-slate-50/80 sm:rounded-[18px]">
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(16,36,58,0.045),transparent_68%)]" />
               <Image
                 src={item.image}
                 alt={t(locale, item.alt)}
                 fill
                 sizes="(min-width: 1280px) 18vw, (min-width: 640px) 28vw, 44vw"
-                className="object-contain p-4 transition-transform duration-500 ease-out group-hover:scale-[1.06] sm:p-6"
+                className="object-contain p-1.5 transition-transform duration-500 ease-out group-hover:scale-[1.04] sm:p-2.5"
               />
             </div>
-            <div className="flex min-h-[88px] flex-col justify-center px-1 pt-3 text-start sm:min-h-[104px] sm:pt-4">
-              <h4 className="line-clamp-2 text-xs font-bold leading-5 text-kader-navy sm:text-sm sm:leading-6">
+            <div className="flex min-h-[76px] flex-[0.72] flex-col justify-center px-1 pt-2 text-start sm:min-h-[88px] sm:pt-3">
+              <h4 className="line-clamp-2 text-[11px] font-bold leading-[1.45] text-kader-navy sm:text-sm sm:leading-5">
                 {t(locale, item.name)}
               </h4>
-              <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-slate-500 sm:text-xs sm:leading-5">
+              <p className="mt-1 line-clamp-2 text-[9px] leading-[1.45] text-slate-500 sm:text-[11px] sm:leading-4">
                 {t(locale, item.description)}
               </p>
             </div>
