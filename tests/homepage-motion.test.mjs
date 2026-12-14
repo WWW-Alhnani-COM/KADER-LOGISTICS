@@ -155,21 +155,21 @@ test("Choose Your Path includes subtle animated air, sea, and land logistics rou
 });
 
 
-test("services page intro opts into subtle air, sea, and land Logistics Motion without changing copy", () => {
+test("services page intro uses the shared animated global world map without changing copy", () => {
   const intro = readFileSync(new URL("../components/page-intro.tsx", import.meta.url), "utf8");
   const servicesPage = readFileSync(new URL("../app/services/page.tsx", import.meta.url), "utf8");
+  const map = readFileSync(new URL("../components/services-world-map.tsx", import.meta.url), "utf8");
+  const gallery = readFileSync(new URL("../components/services-bento-gallery.tsx", import.meta.url), "utf8");
   const styles = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
-  assert.match(servicesPage, /logisticsMotion/);
-  assert.match(intro, /logisticsMotion\?: boolean/);
-  assert.match(intro, /page-intro-motion pointer-events-none absolute inset-0 z-0/);
-  assert.match(intro, /id="services-route-air"/);
-  assert.match(intro, /id="services-route-sea"/);
-  assert.match(intro, /id="services-route-land"/);
-  assert.equal((intro.match(/<animateMotion/g) || []).length, 3);
-  assert.match(intro, /className="container-shell relative z-10"/);
-  assert.match(styles, /\.page-intro-motion \{[\s\S]*?opacity: \.62/);
-  assert.match(styles, /@media \(max-width: 640px\)[\s\S]*?\.page-intro-motion \{ opacity: \.34; \}/);
-  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.page-intro-motion \.logistics-route \{ animation: none !important/);
+  assert.match(servicesPage, /servicesWorldMap/);
+  assert.match(intro, /servicesWorldMap\?: boolean/);
+  assert.match(intro, /<ServicesWorldMap variant="dark" \/>/);
+  assert.match(map, /react-svg-worldmap/);
+  assert.match(map, /services-world-map__route-flow/);
+  assert.match(map, /<animateMotion/);
+  assert.match(gallery, /<ServicesWorldMap variant="light" \/>/);
+  assert.match(styles, /\.services-world-map__route-flow/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.services-world-map__traveler \{ display: none; \}/);
 });
 
 test("all-services cards render visibly before viewport animations are observed", () => {

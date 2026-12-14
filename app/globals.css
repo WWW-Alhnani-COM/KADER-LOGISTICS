@@ -206,3 +206,80 @@ html[dir="ltr"] .pl-4 { padding-left: 0; padding-right: 1rem; }
   .help-center-svg-pattern__art,
   .help-center-svg-pattern__routes { animation: none !important; }
 }
+
+
+/* Services: dotted continents with restrained animated global route arcs. */
+.services-world-map {
+  opacity: .72;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 84%, transparent 100%);
+}
+.services-world-map__map {
+  animation: services-world-map-float 28s ease-in-out infinite alternate;
+}
+.services-world-map__map > div {
+  width: 100%;
+  max-width: 1540px;
+}
+.services-world-map__map svg {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-width: none;
+}
+.services-world-map__routes {
+  overflow: visible;
+}
+.services-world-map__route-flow {
+  animation: services-world-map-flow 32s linear infinite;
+}
+.services-world-map__nodes {
+  animation: services-world-map-pulse 5s ease-in-out infinite alternate;
+}
+.services-world-map__traveler {
+  filter: drop-shadow(0 0 5px rgba(245,184,46,.7));
+}
+.services-world-map--light { opacity: .48; }
+.services-world-map--light .services-world-map__veil {
+  background: linear-gradient(90deg, rgba(248,250,252,.5), transparent 17%, transparent 83%, rgba(248,250,252,.5)),
+    linear-gradient(180deg, rgba(248,250,252,.12), transparent 35%, rgba(248,250,252,.18));
+}
+.services-world-map--dark { opacity: .68; }
+.services-world-map--dark .services-world-map__veil {
+  background: linear-gradient(90deg, rgba(16,36,58,.38), transparent 18%, transparent 82%, rgba(16,36,58,.38)),
+    linear-gradient(180deg, rgba(16,36,58,.08), transparent 40%, rgba(16,36,58,.18));
+}
+@keyframes services-world-map-float {
+  from { transform: translate3d(-.35%, .4%, 0) scale(1.01); }
+  to { transform: translate3d(.35%, -.4%, 0) scale(1.045); }
+}
+@keyframes services-world-map-flow {
+  to { stroke-dashoffset: -420; }
+}
+@keyframes services-world-map-pulse {
+  from { opacity: .64; }
+  to { opacity: 1; }
+}
+@media (max-width: 640px) {
+  .services-world-map { opacity: .36; }
+  .services-world-map--light { opacity: .27; }
+  .services-world-map__map { animation-duration: 34s; }
+  .services-world-map__map svg { transform: scale(1.2); }
+  .services-world-map--light .services-world-map__veil {
+    background: linear-gradient(90deg, rgba(248,250,252,.58), transparent 12%, transparent 88%, rgba(248,250,252,.58));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .services-world-map__map,
+  .services-world-map__route-flow,
+  .services-world-map__nodes { animation: none !important; }
+  .services-world-map__traveler { display: none; }
+}
+
+
+/* The new world map replaces the earlier abstract map artwork in Services. */
+.services-section {
+  background-image:
+    radial-gradient(ellipse at 12% 18%, rgba(245,184,46,.045), transparent 34%),
+    radial-gradient(ellipse at 88% 78%, rgba(24,59,91,.045), transparent 38%);
+}

@@ -1,4 +1,5 @@
 import { WorldTrackingMap } from "@/components/world-tracking-map";
+import { ServicesWorldMap } from "@/components/services-world-map";
 
 interface PageIntroProps {
   eyebrow: string;
@@ -7,13 +8,15 @@ interface PageIntroProps {
   logisticsMotion?: boolean;
   cargoGeometry?: boolean;
   worldTrackingMap?: boolean;
+  servicesWorldMap?: boolean;
   helpCenterPattern?: boolean;
 }
 
-export function PageIntro({ eyebrow, title, description, logisticsMotion = false, cargoGeometry = false, worldTrackingMap = false, helpCenterPattern = false }: PageIntroProps): React.JSX.Element {
+export function PageIntro({ eyebrow, title, description, logisticsMotion = false, cargoGeometry = false, worldTrackingMap = false, servicesWorldMap = false, helpCenterPattern = false }: PageIntroProps): React.JSX.Element {
   return (
     <section className={`relative isolate overflow-hidden bg-kader-navy pb-16 pt-28 text-white sm:pb-20 sm:pt-32 lg:pt-36 ${logisticsMotion ? "page-intro-logistics" : ""}`}>
       {worldTrackingMap ? <WorldTrackingMap /> : null}
+      {servicesWorldMap ? <ServicesWorldMap variant="dark" /> : null}
       {helpCenterPattern ? (
         <div aria-hidden="true" className="help-center-svg-pattern pointer-events-none absolute inset-0 z-0 overflow-hidden">
           <svg className="help-center-svg-pattern__art absolute inset-0 h-full w-full" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" fill="none">

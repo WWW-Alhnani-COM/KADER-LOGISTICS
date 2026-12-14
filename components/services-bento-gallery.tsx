@@ -6,6 +6,7 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import type { ServiceItem } from "@/lib/site-data";
 import { SERVICE_IMAGES } from "@/lib/service-images";
+import { ServicesWorldMap } from "@/components/services-world-map";
 import { t, type Locale } from "@/lib/messages";
 
 interface ServicesBentoGalleryProps {
@@ -103,9 +104,10 @@ export function ServicesBentoGallery({ services, variant = "all", locale = "en" 
     <section
       ref={sectionRef}
       aria-labelledby={compact ? "home-services-title" : "all-services-title"}
-      className={compact ? "services-section relative pb-8 pt-14 sm:pb-10 sm:pt-16" : "services-section relative py-14 sm:py-16 lg:py-20"}
+      className={compact ? "services-section relative isolate overflow-hidden pb-8 pt-14 sm:pb-10 sm:pt-16" : "services-section relative isolate overflow-hidden py-14 sm:py-16 lg:py-20"}
     >
-      <div className="container-shell">
+      <ServicesWorldMap variant="light" />
+      <div className="container-shell relative z-10">
         <div className="mb-9 flex flex-col justify-between gap-5 md:mb-12 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="mb-3 text-sm font-bold text-kader-blue">{t(locale, "خدماتنا")}</p>
