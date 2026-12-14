@@ -134,3 +134,22 @@ test("accreditations section follows audience paths with square responsive cards
     assert.ok(messages.includes(phrase), `English translation exists: ${phrase}`);
   }
 });
+
+
+test("Choose Your Path includes subtle animated air, sea, and land logistics routes", () => {
+  const styles = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+  assert.match(audience, /className="logistics-motion pointer-events-none absolute inset-0 z-0 overflow-hidden"/);
+  assert.match(audience, /id="logistics-route-air"/);
+  assert.match(audience, /id="logistics-route-sea"/);
+  assert.match(audience, /id="logistics-route-land"/);
+  assert.equal((audience.match(/<animateMotion/g) || []).length, 3);
+  assert.match(audience, /aria-hidden="true"[\s\S]*?className="logistics-motion/);
+  assert.match(styles, /\.logistics-motion \{[\s\S]*?opacity: \.72/);
+  assert.match(styles, /@media \(max-width: 640px\)[\s\S]*?\.logistics-motion \{ opacity: \.38; \}/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.logistics-route \{ animation: none !important/);
+  assert.match(styles, /\.logistics-motion-node \{ display: none; \}/);
+  assert.match(audience, /className="container-shell relative z-10/);
+  assert.match(audience, /اختر مسارك/);
+  assert.match(audience, /خدمات مصممة لاحتياجك/);
+  assert.match(audience, /سواء كانت شحنتك شخصية أو مرتبطة بأعمالك، ابدأ من المسار المناسب لك\./);
+});

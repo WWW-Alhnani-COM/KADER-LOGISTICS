@@ -222,7 +222,46 @@ export function AudienceCardDeal({ locale = "ar" }: { locale?: Locale }): React.
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-slate-200"
       />
 
-      <div className="container-shell lg:sticky lg:top-0 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:py-16">
+      <div
+        aria-hidden="true"
+        className="logistics-motion pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        <svg
+          className="absolute inset-0 h-full w-full"
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+        >
+          <defs>
+            <linearGradient id="logistics-route-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#F5B82E" stopOpacity=".08" />
+              <stop offset=".52" stopColor="#F5B82E" stopOpacity=".42" />
+              <stop offset="1" stopColor="#F5B82E" stopOpacity=".08" />
+            </linearGradient>
+            <linearGradient id="logistics-route-blue" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#183B5B" stopOpacity=".04" />
+              <stop offset=".5" stopColor="#183B5B" stopOpacity=".22" />
+              <stop offset="1" stopColor="#183B5B" stopOpacity=".04" />
+            </linearGradient>
+          </defs>
+          <path id="logistics-route-air" className="logistics-route logistics-route--air" d="M-80 250 C 180 80, 310 430, 570 270 S 980 80, 1520 245" stroke="url(#logistics-route-gold)" strokeWidth="2" strokeLinecap="round" />
+          <path id="logistics-route-sea" className="logistics-route logistics-route--sea" d="M-100 620 C 180 430, 360 790, 650 600 S 1110 430, 1530 650" stroke="url(#logistics-route-blue)" strokeWidth="2.2" strokeLinecap="round" />
+          <path id="logistics-route-land" className="logistics-route logistics-route--land" d="M120 900 C 300 700, 430 780, 620 500 S 1020 300, 1320 -40" stroke="url(#logistics-route-gold)" strokeWidth="1.6" strokeLinecap="round" />
+          <circle className="logistics-motion-node" r="4" fill="#F5B82E" opacity=".72">
+            <animateMotion dur="13s" repeatCount="indefinite" rotate="auto"><mpath href="#logistics-route-air" /></animateMotion>
+          </circle>
+          <circle className="logistics-motion-node" r="3.5" fill="#183B5B" opacity=".48">
+            <animateMotion dur="17s" repeatCount="indefinite" rotate="auto"><mpath href="#logistics-route-sea" /></animateMotion>
+          </circle>
+          <circle className="logistics-motion-node" r="3" fill="#F5B82E" opacity=".56">
+            <animateMotion dur="19s" repeatCount="indefinite" rotate="auto"><mpath href="#logistics-route-land" /></animateMotion>
+          </circle>
+        </svg>
+        <span className="logistics-motion-glow logistics-motion-glow--one" />
+        <span className="logistics-motion-glow logistics-motion-glow--two" />
+      </div>
+
+      <div className="container-shell relative z-10 lg:sticky lg:top-0 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:py-16">
         <motion.div
           className="mb-8 max-w-2xl sm:mb-10"
           style={{
