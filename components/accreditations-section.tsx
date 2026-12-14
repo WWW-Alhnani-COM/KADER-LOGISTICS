@@ -61,7 +61,7 @@ function AccreditationGroup({
                 alt={t(locale, item.alt)}
                 fill
                 sizes="(min-width: 1280px) 18vw, (min-width: 640px) 28vw, 44vw"
-                className="relative z-10 !h-[72%] !w-[82%] !object-contain transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+                className="object-contain p-4 transition-transform duration-500 ease-out group-hover:scale-[1.06] sm:p-6"
               />
             </div>
             <div className="flex min-h-[88px] flex-col justify-center px-1 pt-3 text-start sm:min-h-[104px] sm:pt-4">
