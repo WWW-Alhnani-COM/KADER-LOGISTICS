@@ -67,12 +67,11 @@ export function SiteHeader({ locale }: { locale: Locale }): React.JSX.Element {
           {mainNavigation.map((item) => (
             <Link
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={isActive(item.href) ? "relative whitespace-nowrap rounded-full bg-white/15 px-3 py-2 text-[0.78rem] font-semibold text-kader-yellow shadow-[inset_0_0_0_1px_rgba(245,184,46,0.32)]" : "whitespace-nowrap rounded-full px-3 py-2 text-[0.78rem] font-semibold text-white/80 transition-colors duration-200 hover:bg-white/10 hover:text-white"}
+              className={isActive(item.href) ? "whitespace-nowrap px-3 py-2 text-[0.78rem] font-semibold text-kader-yellow transition-colors duration-200" : "whitespace-nowrap px-3 py-2 text-[0.78rem] font-semibold text-white/80 transition-colors duration-200 hover:text-white"}
               href={item.href}
               key={item.href}
             >
               {t(locale, item.label)}
-              {isActive(item.href) ? <span aria-hidden="true" className="absolute inset-x-3 -bottom-1 h-0.5 rounded-full bg-kader-yellow" /> : null}
             </Link>
           ))}
         </nav>
