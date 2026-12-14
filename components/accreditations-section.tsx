@@ -28,8 +28,6 @@ const LOGISTICS_ITEMS: AccreditationItem[] = [
 
 function AccreditationGroup({
   title,
-  items,
-  title,
   description,
   items,
   locale,
