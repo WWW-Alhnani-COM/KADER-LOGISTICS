@@ -44,7 +44,7 @@ function BentoServiceCard({ service, index, progress, compact, isMobileViewport,
 
   return (
     <motion.article
-      initial={compact || reduceMotion ? false : { opacity: 0, y: 28 }}
+      initial={false}
       whileInView={compact || reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.16 }}
       whileHover={compact || reduceMotion ? undefined : { y: -7 }}
