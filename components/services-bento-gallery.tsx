@@ -23,6 +23,14 @@ interface BentoServiceCardProps {
   locale: Locale;
 }
 
+function ServiceModeIcon({ slug }: { slug: string }): React.JSX.Element {
+  const common = { className: "size-7", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
+  if (slug === "sea-freight") return <svg {...common}><path d="M3 15.5 5.5 17a4 4 0 0 0 4.5 0 4 4 0 0 1 4.5 0 4 4 0 0 0 4.5 0l1.5-1.5-2-7H5l-2 7Z"/><path d="M8 8.5V4h8v4.5M12 4V2M3 21c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></svg>;
+  if (slug === "air-freight") return <svg {...common}><path d="m21 3-7.2 18-3.6-7.2L3 10.2 21 3Z"/><path d="m10.2 13.8 4.5-4.5"/></svg>;
+  if (slug === "land-freight") return <svg {...common}><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>;
+  return <svg {...common}><path d="M3 7h18M5 7l1 13h12l1-13M9 7V4h6v3M9 12h6"/></svg>;
+}
+
 function BentoServiceCard({ service, index, progress, compact, isMobileViewport, locale }: BentoServiceCardProps): React.JSX.Element {
   const reduceMotion = useReducedMotion();
   const offset = index % 2 === 0 ? 64 : -64;
@@ -61,6 +69,7 @@ function BentoServiceCard({ service, index, progress, compact, isMobileViewport,
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#081827] via-[#10243a]/65 to-[#10243a]/10 transition-opacity duration-500 group-hover:opacity-95" />
       <div className="absolute inset-x-0 top-0 h-1 bg-kader-yellow opacity-90" />
+      <div className="absolute right-6 top-7 grid size-14 place-items-center rounded-2xl border border-white/20 bg-kader-navy/55 text-kader-yellow shadow-lg backdrop-blur-md sm:right-8 sm:top-8" aria-hidden="true"><ServiceModeIcon slug={service.slug} /></div>
       <div className={`flex h-full ${compact ? "min-h-[30rem] p-6 sm:p-8" : "min-h-[23rem] sm:min-h-[25rem] lg:min-h-[27rem] p-6 sm:p-7 lg:p-8"} flex-col justify-end text-white`}>
         <span className="mb-4 block h-1 w-12 rounded-full bg-kader-yellow transition-all duration-500 group-hover:w-20" />
         <h3 className={`max-w-xl font-bold leading-snug ${compact ? "text-base sm:text-lg" : "text-xl sm:text-2xl"}`}>{service.title}</h3>
@@ -76,7 +85,7 @@ function BentoServiceCard({ service, index, progress, compact, isMobileViewport,
   );
 }
 
-export function ServicesBentoGallery({ services, variant = "all", locale = "ar" }: ServicesBentoGalleryProps): React.JSX.Element {
+export function ServicesBentoGallery({ services, variant = "all", locale = "en" }: ServicesBentoGalleryProps): React.JSX.Element {
   const sectionRef = useRef<HTMLElement>(null);
   const [isMobileViewport, setIsMobileViewport] = useState(true);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
