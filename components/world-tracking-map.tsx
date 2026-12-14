@@ -9,7 +9,7 @@ function loadMappo(): Promise<void> {
   if (window.customElements.get("mappo-world")) return Promise.resolve();
 
   if (!mappoScriptPromise) {
-    mappoScriptPromise = new Promise((resolve, reject) => {
+    mappoScriptPromise = new Promise<void>((resolve, reject) => {
       // A previous client render may have left behind a failed or incomplete loader.
       // Retry it rather than waiting on a load event that may already have fired.
       document
