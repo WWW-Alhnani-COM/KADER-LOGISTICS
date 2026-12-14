@@ -153,3 +153,26 @@ test("Choose Your Path includes subtle animated air, sea, and land logistics rou
   assert.match(audience, /خدمات مصممة لاحتياجك/);
   assert.match(audience, /سواء كانت شحنتك شخصية أو مرتبطة بأعمالك، ابدأ من المسار المناسب لك\./);
 });
+
+
+test("services page intro opts into subtle air, sea, and land Logistics Motion without changing copy", () => {
+  const intro = readFileSync(new URL("../components/page-intro.tsx", import.meta.url), "utf8");
+  const servicesPage = readFileSync(new URL("../app/services/page.tsx", import.meta.url), "utf8");
+  const styles = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+  assert.match(servicesPage, /logisticsMotion/);
+  assert.match(intro, /logisticsMotion\?: boolean/);
+  assert.match(intro, /page-intro-motion pointer-events-none absolute inset-0 z-0/);
+  assert.match(intro, /id="services-route-air"/);
+  assert.match(intro, /id="services-route-sea"/);
+  assert.match(intro, /id="services-route-land"/);
+  assert.equal((intro.match(/<animateMotion/g) || []).length, 3);
+  assert.match(intro, /className="container-shell relative z-10"/);
+  assert.match(styles, /\.page-intro-motion \{[\s\S]*?opacity: \.62/);
+  assert.match(styles, /@media \(max-width: 640px\)[\s\S]*?\.page-intro-motion \{ opacity: \.34; \}/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.page-intro-motion \.logistics-route \{ animation: none !important/);
+});
+
+test("all-services cards render visibly before viewport animations are observed", () => {
+  assert.match(services, /<motion\.article\s+initial=\{false\}/);
+  assert.match(services, /whileInView=\{compact \|\| reduceMotion \? undefined : \{ opacity: 1, y: 0 \}\}/);
+});
