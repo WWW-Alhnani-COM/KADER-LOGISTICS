@@ -4,11 +4,58 @@ interface PageIntroProps {
   description: string;
   logisticsMotion?: boolean;
   cargoGeometry?: boolean;
+  worldTrackingMap?: boolean;
 }
 
-export function PageIntro({ eyebrow, title, description, logisticsMotion = false, cargoGeometry = false }: PageIntroProps): React.JSX.Element {
+export function PageIntro({ eyebrow, title, description, logisticsMotion = false, cargoGeometry = false, worldTrackingMap = false }: PageIntroProps): React.JSX.Element {
   return (
     <section className={`relative isolate overflow-hidden bg-kader-navy pb-16 pt-28 text-white sm:pb-20 sm:pt-32 lg:pt-36 ${logisticsMotion ? "page-intro-logistics" : ""}`}>
+      {worldTrackingMap ? (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-80">
+          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" fill="none">
+            <defs>
+              <linearGradient id="world-map-land" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#8FB4D2" stopOpacity=".10" />
+                <stop offset="1" stopColor="#8FB4D2" stopOpacity=".025" />
+              </linearGradient>
+              <linearGradient id="world-map-route" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#F5B82E" stopOpacity=".04" />
+                <stop offset=".5" stopColor="#F5B82E" stopOpacity=".58" />
+                <stop offset="1" stopColor="#8FB4D2" stopOpacity=".08" />
+              </linearGradient>
+              <pattern id="world-map-grid" width="54" height="54" patternUnits="userSpaceOnUse">
+                <path d="M54 0H0V54" stroke="#A9C4DB" strokeOpacity=".055" strokeWidth="1" />
+              </pattern>
+            </defs>
+            <rect width="1440" height="520" fill="url(#world-map-grid)" />
+            <g fill="url(#world-map-land)" stroke="#A9C4DB" strokeOpacity=".18" strokeWidth="1.2">
+              <path d="m105 116 35-31 61-12 35 18 20 35-13 24 21 24-13 39-31 17-13 42-28 20-15-25-28-12-12-39-28-22-8-42 17-36Z" />
+              <path d="m270 286 32 11 26 38-7 45-20 34-8 55-24 28-15-39-13-44 5-42-18-43 42-43Z" />
+              <path d="m590 112 37-22 45 9 19 25-14 21-37 8-26-13-24-28Z" />
+              <path d="m633 176 47-23 54 12 35 39-9 45-32 34-20 63-32 44-27-22-9-58-32-42-3-52 28-40Z" />
+              <path d="m760 105 48-27 76 8 37 25 55-3 58 30-7 32-48 12-28 32-51-8-34 26-46-17-41 13-29-36-42-10-23-39 23-38Z" />
+              <path d="m850 251 41-17 46 16 25 45-17 57-36 41-39-21-25-53 5-68Z" />
+              <path d="m1087 340 44-17 58 18 24 34-26 26-64-4-42-23 6-34Z" />
+              <path d="m1240 190 28-14 27 19-8 27-31 4-16-36Z" />
+            </g>
+            <g stroke="url(#world-map-route)" strokeWidth="2" strokeLinecap="round">
+              <path id="world-route-one" d="M190 170 C 370 45, 520 80, 690 208 S 1000 320, 1265 205" />
+              <path id="world-route-two" d="M310 350 C 480 450, 610 390, 760 260 S 1040 110, 1190 150" />
+              <path id="world-route-three" d="M670 210 C 800 330, 920 365, 1080 330 S 1250 300, 1350 365" />
+            </g>
+            <g fill="#F5B82E">
+              <circle r="4" opacity=".9"><animateMotion dur="18s" repeatCount="indefinite"><mpath href="#world-route-one" /></animateMotion></circle>
+              <circle r="3.5" opacity=".75"><animateMotion dur="23s" repeatCount="indefinite"><mpath href="#world-route-two" /></animateMotion></circle>
+              <circle r="3" opacity=".7"><animateMotion dur="20s" repeatCount="indefinite"><mpath href="#world-route-three" /></animateMotion></circle>
+            </g>
+            <g fill="#F5B82E" stroke="#F5B82E" strokeOpacity=".25">
+              <circle cx="190" cy="170" r="3" /><circle cx="690" cy="208" r="3.5" /><circle cx="1265" cy="205" r="3" />
+              <circle cx="310" cy="350" r="3" /><circle cx="760" cy="260" r="3.5" /><circle cx="1190" cy="150" r="3" />
+            </g>
+          </svg>
+          <div className="absolute inset-0 bg-gradient-to-r from-kader-navy/25 via-kader-navy/5 to-kader-navy/35" />
+        </div>
+      ) : null}
       {logisticsMotion ? (
         <div aria-hidden="true" className="page-intro-motion pointer-events-none absolute inset-0 z-0 overflow-hidden">
           <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" fill="none">
