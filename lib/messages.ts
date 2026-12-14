@@ -78,7 +78,6 @@ en.set("إدارة شهادات مطابقة المنتجات", "Product conform
 en.set("الهيئة العامة للغذاء والدواء", "Saudi Food and Drug Authority");
 en.set("إدارة التسجيل وتصاريح الاستيراد", "Registration and import permit management");
 en.set("الهيئة العامة للموانئ (موانئ)", "Saudi Ports Authority (Mawani)");
-en.set("الموانئ البحرية السعودية", "Saudi seaports");
 en.set("الهيئة العامة للطيران المدني", "General Authority of Civil Aviation");
 en.set("هيئة الطيران المدني، للشحن الجوي", "Civil aviation authority for air freight");
 en.set("الهيئة العامة للنقل", "Transport General Authority");

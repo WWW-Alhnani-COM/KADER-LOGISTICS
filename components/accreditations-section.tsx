@@ -16,7 +16,7 @@ const CUSTOMS_ITEMS: AccreditationItem[] = [
   { name: "فسح", description: "الإقرارات الجمركية عبر منصة فسح", image: "/sequence/fasah.png", alt: "شعار منصة فسح" },
   { name: "سابر (ساسو)", description: "إدارة شهادات مطابقة المنتجات", image: "/sequence/saber-saso.png", alt: "شعار سابر وساسو" },
   { name: "الهيئة العامة للغذاء والدواء", description: "إدارة التسجيل وتصاريح الاستيراد", image: "/sequence/sfda.png", alt: "شعار الهيئة العامة للغذاء والدواء" },
-  { name: "الهيئة العامة للموانئ (موانئ)", description: "الموانئ البحرية السعودية", image: "/sequence/mawani.png", alt: "شعار الهيئة العامة للموانئ" },
+  { name: "الهيئة العامة للموانئ (موانئ)", description: "", image: "/sequence/mawani.png", alt: "شعار الهيئة العامة للموانئ" },
 ];
 
 const LOGISTICS_ITEMS: AccreditationItem[] = [
@@ -60,9 +60,13 @@ function AccreditationGroup({
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.5, delay: reduceMotion ? 0 : index * 0.045, ease: [0.22, 1, 0.36, 1] }}
             whileHover={reduceMotion ? undefined : { y: -5 }}
-            className="group flex aspect-square min-h-[176px] min-w-0 flex-col overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-2.5 shadow-[0_8px_30px_rgba(16,36,58,0.045)] transition-shadow duration-300 hover:border-kader-yellow/60 hover:shadow-[0_18px_42px_rgba(16,36,58,0.10)] sm:min-h-0 sm:rounded-[24px] sm:p-3.5"
+            className={item.image === "/sequence/mawani.png"
+              ? "group col-span-full flex min-h-[210px] min-w-0 flex-col gap-4 overflow-hidden rounded-[22px] border border-[#d9e1e9] bg-white p-3 shadow-[0_12px_38px_rgba(16,36,58,0.07)] transition-shadow duration-300 hover:border-kader-yellow/70 hover:shadow-[0_20px_48px_rgba(16,36,58,0.12)] sm:min-h-[230px] sm:flex-row sm:items-center sm:gap-8 sm:rounded-[26px] sm:p-6 lg:gap-12 lg:p-8"
+              : "group flex aspect-square min-h-[176px] min-w-0 flex-col overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-2.5 shadow-[0_8px_30px_rgba(16,36,58,0.045)] transition-shadow duration-300 hover:border-kader-yellow/60 hover:shadow-[0_18px_42px_rgba(16,36,58,0.10)] sm:min-h-0 sm:rounded-[24px] sm:p-3.5"}
           >
-            <div className="relative flex min-h-0 flex-[1.2] items-center justify-center overflow-hidden rounded-[15px] border border-slate-100 bg-white sm:rounded-[18px]">
+            <div className={item.image === "/sequence/mawani.png"
+              ? "relative flex h-36 w-full shrink-0 items-center justify-center overflow-hidden rounded-[16px] border border-slate-100 bg-white sm:h-44 sm:w-[38%] sm:rounded-[20px] lg:h-48"
+              : "relative flex min-h-0 flex-[1.2] items-center justify-center overflow-hidden rounded-[15px] border border-slate-100 bg-white sm:rounded-[18px]"}>
               <Image
                 src={item.image}
                 alt={t(locale, item.alt)}
@@ -71,13 +75,22 @@ function AccreditationGroup({
                 className="object-contain p-1.5 transition-transform duration-500 ease-out group-hover:scale-[1.04] sm:p-2.5"
               />
             </div>
-            <div className="flex min-h-[82px] flex-[0.72] flex-col justify-center px-1 pt-2 text-start sm:min-h-[88px] sm:pt-3">
-              <h4 className="line-clamp-2 text-[11px] font-bold leading-[1.45] text-kader-navy sm:text-sm sm:leading-5">
+            <div className={item.image === "/sequence/mawani.png"
+              ? "flex min-w-0 flex-1 flex-col justify-center px-1 py-1 text-start sm:px-0"
+              : "flex min-h-[82px] flex-[0.72] flex-col justify-center px-1 pt-2 text-start sm:min-h-[88px] sm:pt-3"}>
+              <h4 className={item.image === "/sequence/mawani.png"
+                ? "text-xl font-extrabold leading-tight text-kader-navy sm:text-2xl lg:text-3xl"
+                : "line-clamp-2 text-[11px] font-bold leading-[1.45] text-kader-navy sm:text-sm sm:leading-5"}>
                 {t(locale, item.name)}
               </h4>
-              <p className="mt-1 line-clamp-2 text-[9px] leading-[1.45] text-slate-500 sm:text-[11px] sm:leading-4">
-                {t(locale, item.description)}
-              </p>
+              {item.description ? (
+                <p className="mt-1 line-clamp-2 text-[9px] leading-[1.45] text-slate-500 sm:text-[11px] sm:leading-4">
+                  {t(locale, item.description)}
+                </p>
+              ) : null}
+              {item.image === "/sequence/mawani.png" ? (
+                <span className="mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-[#f5b82e] to-[#183b5b] sm:mt-4 sm:w-20" aria-hidden="true" />
+              ) : null}
             </div>
           </motion.article>
         ))}

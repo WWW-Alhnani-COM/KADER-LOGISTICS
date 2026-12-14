@@ -6,7 +6,6 @@
 @import "@fontsource/inter/500.css";
 @import "@fontsource/inter/600.css";
 @import "@fontsource/inter/700.css";
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -40,7 +39,19 @@ button, a { -webkit-tap-highlight-color: transparent; }
     animation-iteration-count: 1 !important; transition-duration: 0.01ms !important;
   }
 }
-html[lang="en"] body, .font-english { font-family: "Inter", "Manrope", Arial, sans-serif; }
+html[lang="en"] body, .font-english { font-family: "Inter", Arial, sans-serif; }
+html[lang="ar"] body { font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3,
+html[lang="en"] h4, html[lang="en"] h5, html[lang="en"] h6 {
+  letter-spacing: -0.035em;
+}
+p { text-wrap: pretty; }
 html[dir="ltr"] .text-right { text-align: left; }
 html[dir="ltr"] .text-left { text-align: right; }
 html[dir="ltr"] .border-r-4 { border-right-width: 0; border-left-width: 4px; }
