@@ -7,12 +7,64 @@ interface PageIntroProps {
   logisticsMotion?: boolean;
   cargoGeometry?: boolean;
   worldTrackingMap?: boolean;
+  helpCenterPattern?: boolean;
 }
 
-export function PageIntro({ eyebrow, title, description, logisticsMotion = false, cargoGeometry = false, worldTrackingMap = false }: PageIntroProps): React.JSX.Element {
+export function PageIntro({ eyebrow, title, description, logisticsMotion = false, cargoGeometry = false, worldTrackingMap = false, helpCenterPattern = false }: PageIntroProps): React.JSX.Element {
   return (
     <section className={`relative isolate overflow-hidden bg-kader-navy pb-16 pt-28 text-white sm:pb-20 sm:pt-32 lg:pt-36 ${logisticsMotion ? "page-intro-logistics" : ""}`}>
       {worldTrackingMap ? <WorldTrackingMap /> : null}
+      {helpCenterPattern ? (
+        <div aria-hidden="true" className="help-center-svg-pattern pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          <svg className="help-center-svg-pattern__art absolute inset-0 h-full w-full" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" fill="none">
+            <defs>
+              <linearGradient id="help-route-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#F5B82E" stopOpacity="0.02" />
+                <stop offset="0.52" stopColor="#F5B82E" stopOpacity="0.42" />
+                <stop offset="1" stopColor="#F5B82E" stopOpacity="0.04" />
+              </linearGradient>
+              <linearGradient id="help-route-blue" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#9ABBD5" stopOpacity="0.02" />
+                <stop offset="0.5" stopColor="#9ABBD5" stopOpacity="0.28" />
+                <stop offset="1" stopColor="#9ABBD5" stopOpacity="0.02" />
+              </linearGradient>
+            </defs>
+            <g className="help-center-svg-pattern__routes" strokeLinecap="round">
+              <path d="M-90 390 C 170 180, 340 520, 590 330 S 1030 110, 1530 310" stroke="url(#help-route-gold)" strokeWidth="2" strokeDasharray="5 13" />
+              <path d="M-70 170 C 220 330, 360 40, 650 180 S 1110 440, 1510 150" stroke="url(#help-route-blue)" strokeWidth="1.6" strokeDasharray="3 12" />
+              <path d="M170 560 Q 390 280 670 360 T 1260 250" stroke="#A9C4DB" strokeOpacity="0.12" strokeWidth="1.2" />
+            </g>
+            <g className="help-center-svg-pattern__illustrations" strokeWidth="1.5" strokeLinejoin="round">
+              <g transform="translate(170 155)" stroke="#A9C4DB" strokeOpacity="0.24">
+                <path d="M0 42 88 8l92 34-90 38L0 42Z" />
+                <path d="M0 42v105l90 40V80M90 187l90-40V42M88 8v72" />
+                <path d="m45 25 90 37M45 25v94M135 62v94" stroke="#F5B82E" strokeOpacity="0.34" />
+                <path d="M-18 198h220" stroke="#A9C4DB" strokeOpacity="0.1" strokeDasharray="3 9" />
+              </g>
+              <g transform="translate(1070 100)" stroke="#A9C4DB" strokeOpacity="0.26">
+                <path d="M0 0h116l34 34v154H0z" />
+                <path d="M116 0v36h34M25 70h90M25 94h90M25 118h66" stroke="#F5B82E" strokeOpacity="0.38" />
+                <rect x="25" y="142" width="12" height="12" rx="2" stroke="#F5B82E" strokeOpacity="0.48" />
+                <path d="m28 148 3 3 5-6" stroke="#F5B82E" strokeOpacity="0.62" />
+                <path d="M50 148h65" />
+              </g>
+              <g transform="translate(760 330)" stroke="#A9C4DB" strokeOpacity="0.16">
+                <circle cx="0" cy="0" r="42" />
+                <circle cx="0" cy="0" r="28" strokeDasharray="3 8" />
+                <path d="M-12 0h24M0-12v24" stroke="#F5B82E" strokeOpacity="0.42" />
+              </g>
+            </g>
+            <g fill="#F5B82E">
+              <circle cx="170" cy="197" r="4" fillOpacity="0.52" />
+              <circle cx="590" cy="330" r="4" fillOpacity="0.42" />
+              <circle cx="760" cy="330" r="3" fillOpacity="0.48" />
+              <circle cx="1070" cy="100" r="4" fillOpacity="0.5" />
+              <circle cx="1260" cy="250" r="3" fillOpacity="0.4" />
+            </g>
+          </svg>
+          <div className="help-center-svg-pattern__veil absolute inset-0" />
+        </div>
+      ) : null}
       {logisticsMotion ? (
         <div aria-hidden="true" className="page-intro-motion pointer-events-none absolute inset-0 z-0 overflow-hidden">
           <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" fill="none">

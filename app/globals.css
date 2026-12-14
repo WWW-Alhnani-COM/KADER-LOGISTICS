@@ -167,3 +167,42 @@ html[dir="ltr"] .pl-4 { padding-left: 0; padding-right: 1rem; }
 @media (prefers-reduced-motion: reduce) {
   .tracking-world-map__map { animation: none; }
 }
+
+
+/* Help Center: quiet logistics SVG illustration behind the page title. */
+.help-center-svg-pattern {
+  opacity: .9;
+  background:
+    radial-gradient(ellipse at 18% 42%, rgba(245,184,46,.075), transparent 32%),
+    radial-gradient(ellipse at 82% 58%, rgba(143,180,210,.075), transparent 38%);
+}
+.help-center-svg-pattern__art {
+  opacity: .82;
+  animation: help-center-pattern-drift 32s ease-in-out infinite alternate;
+}
+.help-center-svg-pattern__routes {
+  animation: help-center-routes-flow 36s linear infinite;
+}
+.help-center-svg-pattern__veil {
+  background: linear-gradient(90deg, rgba(16,36,58,.28), transparent 20%, transparent 80%, rgba(16,36,58,.24)),
+    linear-gradient(180deg, rgba(16,36,58,.12), transparent 35%, rgba(16,36,58,.18));
+}
+@keyframes help-center-pattern-drift {
+  from { transform: translate3d(-.35%, .4%, 0) scale(1.01); }
+  to { transform: translate3d(.35%, -.4%, 0) scale(1.04); }
+}
+@keyframes help-center-routes-flow {
+  to { stroke-dashoffset: -360; }
+}
+@media (max-width: 640px) {
+  .help-center-svg-pattern { opacity: .68; }
+  .help-center-svg-pattern__art { width: 150%; max-width: none; left: -25%; }
+  .help-center-svg-pattern__illustrations { opacity: .72; }
+  .help-center-svg-pattern__veil {
+    background: linear-gradient(90deg, rgba(16,36,58,.34), transparent 16%, transparent 84%, rgba(16,36,58,.32));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .help-center-svg-pattern__art,
+  .help-center-svg-pattern__routes { animation: none !important; }
+}
