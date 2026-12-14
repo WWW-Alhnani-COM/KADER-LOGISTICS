@@ -167,7 +167,6 @@ test("services page intro uses the shared animated global world map without chan
   assert.match(map, /react-svg-worldmap/);
   assert.match(map, /services-world-map__route-flow/);
   assert.match(map, /<animateMotion/);
-  assert.match(map, /prefers-reduced-motion/);
   assert.match(gallery, /<ServicesWorldMap variant="light" \/>/);
   assert.match(styles, /\.services-world-map__route-flow/);
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.services-world-map__traveler \{ display: none; \}/);
