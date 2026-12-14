@@ -66,7 +66,7 @@ function AccreditationGroup({
           >
             <div className={item.image === "/sequence/mawani.png"
               ? "relative flex h-36 w-full shrink-0 items-center justify-center overflow-hidden rounded-[16px] border border-slate-100 bg-white sm:h-44 sm:w-[38%] sm:rounded-[20px] lg:h-48"
-              : "relative flex min-h-0 flex-[1.2] items-center justify-center overflow-hidden rounded-[15px] border border-slate-100 bg-white sm:rounded-[18px]"}
+              : "relative flex min-h-0 flex-[1.2] items-center justify-center overflow-hidden rounded-[15px] border border-slate-100 bg-white sm:rounded-[18px]"}>
               <Image
                 src={item.image}
                 alt={t(locale, item.alt)}
