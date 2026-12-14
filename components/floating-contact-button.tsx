@@ -81,11 +81,11 @@ export function FloatingContactButton({ locale }: { locale: Locale }): React.JSX
             ? { scale: 1, boxShadow: "0 10px 30px rgba(16,36,58,0.28)" }
             : isScrolling
               ? {
-                  scale: [1, 1.035, 1],
+                  scale: [1, 1.06, 1],
                   boxShadow: [
-                    "0 10px 30px rgba(16,36,58,0.28)",
-                    "0 12px 34px rgba(245,184,46,0.42)",
-                    "0 10px 30px rgba(16,36,58,0.28)",
+                    "0 10px 30px rgba(16,36,58,0.28), 0 0 0 0 rgba(245,184,46,0)",
+                    "0 14px 38px rgba(16,36,58,0.34), 0 0 0 7px rgba(245,184,46,0.28), 0 0 30px 9px rgba(245,184,46,0.58)",
+                    "0 10px 30px rgba(16,36,58,0.28), 0 0 0 0 rgba(245,184,46,0)",
                   ],
                 }
               : { scale: 1, boxShadow: "0 10px 30px rgba(16,36,58,0.28)" }
