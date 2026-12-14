@@ -86,6 +86,9 @@ test("floating contact launcher exposes WhatsApp, phone, and email actions", () 
   assert.match(contact, /mailto:info@nwaqil\.com/);
   assert.match(contact, /aria-expanded=\{isOpen\}/);
   assert.match(contact, /setIsOpen\(\(open\) => !open\)/);
+  assert.match(contact, /window\.addEventListener\("scroll", handleScroll, \{ passive: true \}\)/);
+  assert.match(contact, /repeat: Infinity/);
+  assert.match(contact, /if \(reduceMotion\) return/);
 });
 
 test("mobile header hides the brand text while retaining the logo image", () => {
