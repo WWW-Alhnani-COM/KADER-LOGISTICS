@@ -435,10 +435,10 @@ html[dir="ltr"] .pl-4 { padding-left: 0; padding-right: 1rem; }
   to { opacity: .95; transform: scale(1.18); }
 }
 @media (max-width: 640px) {
-  .accreditations-pattern { opacity: .48; }
+  .accreditations-pattern { opacity: .78; }
   .accreditations-pattern__art { width: 148%; max-width: none; left: -24%; }
   .accreditations-pattern__veil {
-    background: linear-gradient(90deg, rgba(247,249,252,.38), transparent 14%, transparent 86%, rgba(247,249,252,.38));
+    background: linear-gradient(90deg, rgba(247,249,252,.24), transparent 14%, transparent 86%, rgba(247,249,252,.24));
   }
 }
 @media (prefers-reduced-motion: reduce) {
