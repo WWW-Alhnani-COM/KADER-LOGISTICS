@@ -105,3 +105,21 @@ html[dir="ltr"] .pl-4 { padding-left: 0; padding-right: 1rem; }
   .logistics-route { animation: none !important; stroke-dashoffset: 0; }
   .logistics-motion-node { display: none; }
 }
+
+
+/* Services page intro: restrained animated transport routes. */
+.page-intro-logistics { background-color: #10243a; }
+.page-intro-motion {
+  opacity: .62;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+}
+.page-intro-motion .logistics-motion-glow { opacity: .075; }
+@media (max-width: 640px) {
+  .page-intro-motion { opacity: .34; }
+  .page-intro-motion svg { transform: scale(1.22); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-intro-motion .logistics-route { animation: none !important; stroke-dashoffset: 0; }
+  .page-intro-motion .logistics-motion-node { display: none; }
+}
