@@ -318,3 +318,81 @@ html[dir="ltr"] .pl-4 { padding-left: 0; padding-right: 1rem; }
 @media (prefers-reduced-motion: reduce) {
   .about-blueprint__art, .about-blueprint__routes { animation: none !important; }
 }
+
+
+
+/* Individuals: personal parcel journey, packing details and destination route. */
+.individuals-parcel-pattern {
+  opacity: .88;
+  background:
+    radial-gradient(ellipse at 18% 46%, rgba(245,184,46,.07), transparent 34%),
+    radial-gradient(ellipse at 82% 54%, rgba(143,180,210,.065), transparent 38%);
+}
+.individuals-parcel-pattern__art {
+  opacity: .84;
+  animation: individuals-parcel-drift 34s ease-in-out infinite alternate;
+}
+.individuals-parcel-pattern__routes {
+  animation: individuals-parcel-flow 38s linear infinite;
+}
+.individuals-parcel-pattern__parcel {
+  animation: individuals-parcel-float 9s ease-in-out infinite alternate;
+  transform-origin: 305px 255px;
+}
+.individuals-parcel-pattern__veil {
+  background:
+    linear-gradient(90deg, rgba(16,36,58,.34), transparent 19%, transparent 81%, rgba(16,36,58,.3)),
+    linear-gradient(180deg, rgba(16,36,58,.1), transparent 38%, rgba(16,36,58,.18));
+}
+@keyframes individuals-parcel-drift {
+  from { transform: translate3d(-.3%, .3%, 0) scale(1.01); }
+  to { transform: translate3d(.3%, -.3%, 0) scale(1.035); }
+}
+@keyframes individuals-parcel-flow { to { stroke-dashoffset: -380; } }
+@keyframes individuals-parcel-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-7px); }
+}
+@media (max-width: 640px) {
+  .individuals-parcel-pattern { opacity: .66; }
+  .individuals-parcel-pattern__art { width: 148%; max-width: none; left: -24%; }
+  .individuals-parcel-pattern__parcel { opacity: .82; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .individuals-parcel-pattern__art,
+  .individuals-parcel-pattern__routes,
+  .individuals-parcel-pattern__parcel { animation: none !important; }
+}
+
+/* Contact: connected communication channels represented by mail and message linework. */
+.contact-network-pattern {
+  opacity: .88;
+  background:
+    radial-gradient(ellipse at 18% 46%, rgba(245,184,46,.065), transparent 34%),
+    radial-gradient(ellipse at 82% 54%, rgba(143,180,210,.065), transparent 38%);
+}
+.contact-network-pattern__art {
+  opacity: .84;
+  animation: contact-network-drift 36s ease-in-out infinite alternate;
+}
+.contact-network-pattern__routes {
+  animation: contact-network-flow 40s linear infinite;
+}
+.contact-network-pattern__veil {
+  background:
+    linear-gradient(90deg, rgba(16,36,58,.34), transparent 19%, transparent 81%, rgba(16,36,58,.3)),
+    linear-gradient(180deg, rgba(16,36,58,.1), transparent 38%, rgba(16,36,58,.18));
+}
+@keyframes contact-network-drift {
+  from { transform: translate3d(-.3%, .3%, 0) scale(1.01); }
+  to { transform: translate3d(.3%, -.3%, 0) scale(1.035); }
+}
+@keyframes contact-network-flow { to { stroke-dashoffset: -400; } }
+@media (max-width: 640px) {
+  .contact-network-pattern { opacity: .65; }
+  .contact-network-pattern__art { width: 148%; max-width: none; left: -24%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-network-pattern__art,
+  .contact-network-pattern__routes { animation: none !important; }
+}
