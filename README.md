@@ -76,6 +76,10 @@ The current corporate-pages milestone includes Arabic routes for the home page, 
 
 The quote request form is client-side preview only. It does not transmit or persist entered data. Tracking remains disconnected until a verified provider is configured.
 
-## Public site URL
+## Live website
+
+[https://nawqil-logistics.onrender.com](https://nawqil-logistics.onrender.com)
+
+## Public site URL configuration
 
 Set `NEXT_PUBLIC_SITE_URL` to the verified production origin before deployment. The sitemap is intentionally empty until this value is configured, and robots will only advertise a sitemap URL when the origin is known.
