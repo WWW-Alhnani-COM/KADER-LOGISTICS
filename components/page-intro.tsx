@@ -3,9 +3,10 @@ interface PageIntroProps {
   title: string;
   description: string;
   logisticsMotion?: boolean;
+  cargoGeometry?: boolean;
 }
 
-export function PageIntro({ eyebrow, title, description, logisticsMotion = false }: PageIntroProps): React.JSX.Element {
+export function PageIntro({ eyebrow, title, description, logisticsMotion = false, cargoGeometry = false }: PageIntroProps): React.JSX.Element {
   return (
     <section className={`relative isolate overflow-hidden bg-kader-navy pb-16 pt-28 text-white sm:pb-20 sm:pt-32 lg:pt-36 ${logisticsMotion ? "page-intro-logistics" : ""}`}>
       {logisticsMotion ? (
@@ -32,6 +33,33 @@ export function PageIntro({ eyebrow, title, description, logisticsMotion = false
           </svg>
           <span className="logistics-motion-glow logistics-motion-glow--one" />
           <span className="logistics-motion-glow logistics-motion-glow--two" />
+        </div>
+      ) : null}
+      {cargoGeometry ? (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-0 w-[58%] overflow-hidden opacity-70">
+          <svg className="h-full w-full" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid slice" fill="none">
+            <defs>
+              <linearGradient id="cargo-outline" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#8FB4D2" stopOpacity=".02" />
+                <stop offset=".55" stopColor="#8FB4D2" stopOpacity=".24" />
+                <stop offset="1" stopColor="#F5B82E" stopOpacity=".16" />
+              </linearGradient>
+              <pattern id="cargo-corrugation" width="12" height="12" patternUnits="userSpaceOnUse">
+                <path d="M3 0V12" stroke="#A9C4DB" strokeOpacity=".22" strokeWidth="1" />
+              </pattern>
+            </defs>
+            <g stroke="url(#cargo-outline)" strokeWidth="1.5">
+              <path d="M65 130 270 62l230 72-207 78-228-82Z" />
+              <path d="M65 130v185l228 83V212M293 398l207-78V134M270 62v178" />
+              <path d="M340 250 555 174l260 83-225 86-250-93Z" />
+              <path d="M340 250v158l250 91V343M590 499l225-86V257" />
+              <path d="M555 174v169" />
+              <path d="M95 142v158M125 153v158M155 164v158M185 175v158M215 186v158M245 197v158" />
+              <path d="M370 261v151M400 272v151M430 283v151M460 294v151M490 305v151M520 316v151" />
+            </g>
+            <path d="M65 130 293 212l207-78M340 250l250 93 225-86" stroke="#F5B82E" strokeOpacity=".22" strokeWidth="2" />
+            <path d="M0 450H900M0 470H900" stroke="#8FB4D2" strokeOpacity=".08" strokeDasharray="4 12" />
+          </svg>
         </div>
       ) : null}
       <div aria-hidden="true" className="absolute inset-y-0 left-0 z-0 hidden w-1/3 border-r border-white/10 md:block" />
