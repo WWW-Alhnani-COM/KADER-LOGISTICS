@@ -115,7 +115,9 @@ test("accreditations section follows audience paths with square responsive cards
   assert.ok(homepage.indexOf("<AudienceCardDeal") < homepage.indexOf("<AccreditationsSection"));
   assert.match(accreditations, /aspect-square/);
   assert.match(accreditations, /grid-cols-2[\s\S]*?sm:grid-cols-3[\s\S]*?xl:grid-cols-4/);
-  assert.match(accreditations, /<motion\.header[\s\S]*?viewport=\{\{ once: true, amount: 0\.45 \}\}/);
+  assert.match(accreditations, /<motion\\.header[\\s\\S]*?initial=\\{false\\}[\\s\\S]*?viewport=\\{\\{ once: true, amount: 0\\.45 \\}\\}/);
+  assert.equal((accreditations.match(/initial=\\{false\\}/g) || []).length, 2, "section and group headings remain visible before scroll animations");
+  assert.doesNotMatch(accreditations, /initial=\\{reduceMotion \\? false : \\{ opacity: 0/);
   assert.match(accreditations, /border border-slate-100 bg-white/);
   assert.doesNotMatch(accreditations, /bg-\[#E8EDF3\]/);
   assert.match(accreditations, /whileInView/);
