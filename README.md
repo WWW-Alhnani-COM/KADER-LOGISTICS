@@ -1,5 +1,9 @@
 # NAWQIL LOGISTICS
 
+<p align="center">
+  <img src="public/sequence/nawqil-logistics.jpeg" alt="NAWQIL LOGISTICS" width="100%" />
+</p>
+
 Corporate website for NAWQIL LOGISTICS, a logistics and shipping business serving individuals and companies.
 
 ## Project status
