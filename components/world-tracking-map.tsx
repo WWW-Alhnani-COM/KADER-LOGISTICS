@@ -70,15 +70,14 @@ export function WorldTrackingMap(): React.JSX.Element {
   }, []);
 
   return (
-    <div className="tracking-world-map pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-      <div ref={hostRef} className="tracking-world-map__canvas absolute inset-0" />
-      <div className="tracking-world-map__veil absolute inset-0" />
+    <div className="tracking-world-map pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      <div ref={hostRef} className="tracking-world-map__canvas absolute inset-0" aria-hidden="true" />
+      <div className="tracking-world-map__veil absolute inset-0" aria-hidden="true" />
       <a
         className="tracking-world-map__credit pointer-events-auto absolute bottom-5 right-6 z-10 text-[10px] tracking-wide text-slate-300/45 transition-colors hover:text-kader-yellow/80 sm:right-10"
         href="https://mappojs.com/"
         target="_blank"
         rel="noopener noreferrer"
-        tabIndex={-1}
       >
         World maps and globes by Mappo.js
       </a>
