@@ -42,14 +42,14 @@ function AccreditationGroup({
   return (
     <div className="mt-12 first:mt-0">
       <motion.header
-        initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        initial={false}
+        whileInView={reduceMotion ? undefined : { y: 0 }}
         viewport={{ once: true, amount: 0.45 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         className="mb-7 max-w-2xl"
       >
-        <h3 className="text-2xl font-bold leading-snug text-kader-navy sm:text-3xl">{t(locale, title)}</h3>
-        <p className="mt-3 max-w-xl text-sm leading-7 text-slate-500 sm:text-base">{t(locale, description)}</p>
+        <h3 className="text-2xl font-bold leading-snug text-[#10243A] sm:text-3xl">{t(locale, title)}</h3>
+        <p className="mt-3 max-w-xl text-sm leading-7 text-[#536273] sm:text-base">{t(locale, description)}</p>
       </motion.header>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4 xl:gap-5">
         {items.map((item, index) => (
@@ -98,17 +98,17 @@ export function AccreditationsSection({ locale = "en" }: { locale?: Locale }): R
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-24 size-80 rounded-full bg-kader-yellow/[0.07] blur-3xl" />
       <div className="container-shell relative">
         <motion.header
-          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          initial={false}
+          whileInView={reduceMotion ? undefined : { y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-2xl"
         >
-          <p className="mb-3 text-sm font-bold tracking-wide text-kader-blue">{t(locale, "الاعتمادات")}</p>
-          <h2 id="accreditations-title" className="text-3xl font-bold leading-tight text-kader-navy sm:text-4xl">
+          <p className="mb-3 text-sm font-bold tracking-wide text-[#183B5B]">{t(locale, "الاعتمادات")}</p>
+          <h2 id="accreditations-title" className="text-3xl font-bold leading-tight text-[#10243A] sm:text-4xl">
             {t(locale, "الجهات والمنصات ذات الصلة بأعمالنا")}
           </h2>
-          <p className="mt-4 max-w-xl text-sm leading-7 text-slate-500 sm:text-base">
+          <p className="mt-4 max-w-xl text-sm leading-7 text-[#536273] sm:text-base">
             {t(locale, "الجهات والمنصات التي تمرّ عبرها الأعمال الجمركية والشهادات والموانئ وخدمات النقل والخدمات اللوجستية.")}
           </p>
         </motion.header>
