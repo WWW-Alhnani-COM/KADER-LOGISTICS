@@ -33,6 +33,8 @@ export function SiteHeader({ locale }: { locale: Locale }): React.JSX.Element {
     return () => observer.disconnect();
   }, [isHomePage, pathname]);
 
+  const isActive = (href: string): boolean => href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
+
   const headerSurface = isTransparent
     ? "xl:border-transparent xl:bg-transparent xl:backdrop-blur-0 xl:shadow-none"
     : "xl:border-white/20 xl:bg-[#10243A]/[0.78] xl:backdrop-blur-2xl xl:shadow-[0_8px_30px_rgba(5,18,32,0.28)]";
@@ -61,15 +63,16 @@ export function SiteHeader({ locale }: { locale: Locale }): React.JSX.Element {
           </span>
         </Link>
 
-        <nav aria-label={t(locale, "التنقل الرئيسي")} dir={locale === "ar" ? "rtl" : "ltr"} className="hidden items-center gap-5 xl:flex">
+        <nav aria-label={t(locale, "التنقل الرئيسي")} dir={locale === "ar" ? "rtl" : "ltr"} className="hidden items-center gap-2 xl:flex">
           {mainNavigation.map((item) => (
             <Link
-              aria-current={pathname === item.href ? "page" : undefined}
-              className="whitespace-nowrap text-[0.78rem] font-semibold text-white/80 transition-colors duration-200 hover:text-kader-yellow"
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={isActive(item.href) ? "relative whitespace-nowrap rounded-full bg-white/15 px-3 py-2 text-[0.78rem] font-semibold text-kader-yellow shadow-[inset_0_0_0_1px_rgba(245,184,46,0.32)]" : "whitespace-nowrap rounded-full px-3 py-2 text-[0.78rem] font-semibold text-white/80 transition-colors duration-200 hover:bg-white/10 hover:text-white"}
               href={item.href}
               key={item.href}
             >
               {t(locale, item.label)}
+              {isActive(item.href) ? <span aria-hidden="true" className="absolute inset-x-3 -bottom-1 h-0.5 rounded-full bg-kader-yellow" /> : null}
             </Link>
           ))}
         </nav>
@@ -97,7 +100,7 @@ export function SiteHeader({ locale }: { locale: Locale }): React.JSX.Element {
             {mainNavigation.map((item) => (
               <Link
                 aria-current={pathname === item.href ? "page" : undefined}
-                className={`border-b border-white/10 py-3 text-sm font-semibold transition-colors hover:text-kader-yellow ${pathname === item.href ? "text-kader-yellow" : "text-white/85"}`}
+                className={`border-b border-white/10 py-3 text-sm font-semibold transition-colors hover:text-kader-yellow ${isActive(item.href) ? "text-kader-yellow" : "text-white/85"}`}
                 href={item.href}
                 key={item.href}
                 onClick={() => setIsMenuOpen(false)}
