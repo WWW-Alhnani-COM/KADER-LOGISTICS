@@ -396,3 +396,53 @@ html[dir="ltr"] .pl-4 { padding-left: 0; padding-right: 1rem; }
   .contact-network-pattern__art,
   .contact-network-pattern__routes { animation: none !important; }
 }
+
+
+/* Accreditations: understated certification geometry and connected authority network. */
+.accreditations-section { isolation: isolate; }
+.accreditations-pattern {
+  z-index: -1;
+  opacity: .72;
+  background:
+    radial-gradient(ellipse at 14% 30%, rgba(245,184,46,.055), transparent 32%),
+    radial-gradient(ellipse at 86% 66%, rgba(24,59,91,.045), transparent 36%);
+}
+.accreditations-pattern__art {
+  opacity: .78;
+  animation: accreditations-pattern-drift 38s ease-in-out infinite alternate;
+}
+.accreditations-pattern__routes {
+  animation: accreditations-routes-flow 44s linear infinite;
+}
+.accreditations-pattern__node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: accreditations-node-pulse 5.5s ease-in-out infinite alternate;
+}
+.accreditations-pattern__node--delay { animation-delay: -1.8s; }
+.accreditations-pattern__node--delay-two { animation-delay: -3.4s; }
+.accreditations-pattern__veil {
+  background: linear-gradient(90deg, rgba(247,249,252,.22), transparent 18%, transparent 82%, rgba(247,249,252,.22)),
+    linear-gradient(180deg, rgba(247,249,252,.16), transparent 26%, transparent 76%, rgba(247,249,252,.22));
+}
+@keyframes accreditations-pattern-drift {
+  from { transform: translate3d(-.25%, .25%, 0) scale(1.005); }
+  to { transform: translate3d(.25%, -.25%, 0) scale(1.025); }
+}
+@keyframes accreditations-routes-flow { to { stroke-dashoffset: -420; } }
+@keyframes accreditations-node-pulse {
+  from { opacity: .45; transform: scale(.8); }
+  to { opacity: .95; transform: scale(1.18); }
+}
+@media (max-width: 640px) {
+  .accreditations-pattern { opacity: .48; }
+  .accreditations-pattern__art { width: 148%; max-width: none; left: -24%; }
+  .accreditations-pattern__veil {
+    background: linear-gradient(90deg, rgba(247,249,252,.38), transparent 14%, transparent 86%, rgba(247,249,252,.38));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .accreditations-pattern__art,
+  .accreditations-pattern__routes,
+  .accreditations-pattern__node { animation: none !important; }
+}

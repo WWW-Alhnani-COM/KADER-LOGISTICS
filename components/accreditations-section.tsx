@@ -92,8 +92,48 @@ export function AccreditationsSection({ locale = "en" }: { locale?: Locale }): R
   return (
     <section
       aria-labelledby="accreditations-title"
-      className="relative overflow-hidden bg-[#F7F9FC] py-16 sm:py-20 lg:py-24"
+      className="accreditations-section relative isolate overflow-hidden bg-[#F7F9FC] py-16 sm:py-20 lg:py-24"
     >
+      <div aria-hidden="true" className="accreditations-pattern pointer-events-none absolute inset-0 overflow-hidden">
+        <svg className="accreditations-pattern__art absolute inset-0 h-full w-full" viewBox="0 0 1440 980" fill="none" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="accreditation-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#F5B82E" stopOpacity=".12" />
+              <stop offset=".55" stopColor="#D69B20" stopOpacity=".42" />
+              <stop offset="1" stopColor="#F5B82E" stopOpacity=".08" />
+            </linearGradient>
+            <linearGradient id="accreditation-blue" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#183B5B" stopOpacity=".08" />
+              <stop offset="1" stopColor="#183B5B" stopOpacity=".22" />
+            </linearGradient>
+          </defs>
+          <g className="accreditations-pattern__routes" stroke="url(#accreditation-gold)" strokeWidth="1.5" strokeDasharray="5 10">
+            <path d="M-40 210C190 65 310 340 520 220S850 85 1030 220s270 70 460-65" />
+            <path d="M-70 760C180 610 340 850 560 720s370-150 560-20 260 100 390-15" />
+            <path d="M160 0C250 180 390 180 520 300s260 120 390 30 220-180 390-120" />
+          </g>
+          <g stroke="url(#accreditation-blue)" strokeWidth="1">
+            <path d="M0 120H1440M0 860H1440" strokeDasharray="2 12" />
+            <path d="M180 0V980M1260 0V980" strokeDasharray="2 12" />
+            <rect x="82" y="290" width="220" height="290" rx="18" />
+            <path d="M120 360H260M120 398H240M120 436H254M120 474H218" />
+            <path d="M1120 340h190v190h-190z" rx="20" />
+            <circle cx="1215" cy="435" r="58" />
+            <circle cx="1215" cy="435" r="43" strokeDasharray="3 7" />
+            <path d="m1189 435 18 18 36-40" stroke="#D69B20" strokeOpacity=".3" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+          <g fill="#F5B82E">
+            <circle className="accreditations-pattern__node" cx="520" cy="220" r="4" />
+            <circle className="accreditations-pattern__node accreditations-pattern__node--delay" cx="910" cy="250" r="4" />
+            <circle className="accreditations-pattern__node accreditations-pattern__node--delay-two" cx="560" cy="720" r="4" />
+          </g>
+          <g fill="#183B5B" fillOpacity=".12">
+            <circle cx="82" cy="290" r="4" /><circle cx="302" cy="580" r="4" />
+            <circle cx="1120" cy="340" r="4" /><circle cx="1310" cy="530" r="4" />
+          </g>
+        </svg>
+        <div className="accreditations-pattern__veil absolute inset-0" />
+      </div>
       <div aria-hidden="true" className="pointer-events-none absolute -right-28 top-20 size-72 rounded-full bg-kader-blue/[0.035] blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-24 size-80 rounded-full bg-kader-yellow/[0.07] blur-3xl" />
       <div className="container-shell relative">

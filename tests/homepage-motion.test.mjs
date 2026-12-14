@@ -176,3 +176,18 @@ test("all-services cards render visibly before viewport animations are observed"
   assert.match(services, /<motion\.article\s+initial=\{false\}/);
   assert.match(services, /whileInView=\{compact \|\| reduceMotion \? undefined : \{ opacity: 1, y: 0 \}\}/);
 });
+
+
+test("accreditations section includes a restrained animated SVG pattern without replacing authority logos", () => {
+  const accreditations = readFileSync(new URL("../components/accreditations-section.tsx", import.meta.url), "utf8");
+  const styles = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+  assert.match(accreditations, /accreditations-pattern__art/);
+  assert.match(accreditations, /accreditation-gold/);
+  assert.match(accreditations, /accreditation-blue/);
+  assert.match(accreditations, /accreditations-pattern__routes/);
+  assert.match(styles, /\.accreditations-pattern__routes[\s\S]*?animation: accreditations-routes-flow/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.accreditations-pattern__art,[\s\S]*?animation: none !important/);
+  for (const logo of ["zatca.png", "fasah.png", "saber-saso.png", "sfda.png", "mawani.png", "gaca.png", "tga.png", "sar.png", "nidlp.png"]) {
+    assert.ok(accreditations.includes(`/sequence/${logo}`), `existing accreditation logo remains: ${logo}`);
+  }
+});
