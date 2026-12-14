@@ -89,6 +89,8 @@ test("floating contact launcher exposes WhatsApp, phone, and email actions", () 
   assert.match(contact, /window\.addEventListener\("scroll", handleScroll, \{ passive: true \}\)/);
   assert.match(contact, /repeat: Infinity/);
   assert.match(contact, /if \(reduceMotion\) return/);
+  assert.match(contact, /rgba\(245,184,46,0\.58\)/);
+  assert.match(contact, /scale: \[1, 1\.06, 1\]/);
 });
 
 test("mobile header hides the brand text while retaining the logo image", () => {
@@ -115,6 +117,9 @@ test("accreditations section follows audience paths with square responsive cards
   assert.match(accreditations, /border border-slate-100 bg-white/);
   assert.doesNotMatch(accreditations, /bg-\[#E8EDF3\]/);
   assert.match(accreditations, /whileInView/);
+  assert.match(accreditations, /initial=\{reduceMotion \? false : \{ opacity: 1, y: 14, scale: 0\.99 \}\}/);
+  assert.match(accreditations, /viewport=\{\{ once: true, amount: 0\.05 \}\}/);
+  assert.match(accreditations, /min-h-\[176px\]/);
   assert.match(accreditations, /useReducedMotion/);
   assert.doesNotMatch(accreditations, /<Link|<button/);
   for (const asset of assets) {
