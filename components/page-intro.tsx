@@ -10,9 +10,10 @@ interface PageIntroProps {
   worldTrackingMap?: boolean;
   servicesWorldMap?: boolean;
   helpCenterPattern?: boolean;
+  aboutBlueprint?: boolean;
 }
 
-export function PageIntro({ eyebrow, title, description, logisticsMotion = false, cargoGeometry = false, worldTrackingMap = false, servicesWorldMap = false, helpCenterPattern = false }: PageIntroProps): React.JSX.Element {
+export function PageIntro({ eyebrow, title, description, logisticsMotion = false, cargoGeometry = false, worldTrackingMap = false, servicesWorldMap = false, helpCenterPattern = false, aboutBlueprint = false }: PageIntroProps): React.JSX.Element {
   return (
     <section className={`relative isolate overflow-hidden bg-kader-navy pb-16 pt-28 text-white sm:pb-20 sm:pt-32 lg:pt-36 ${logisticsMotion ? "page-intro-logistics" : ""}`}>
       {worldTrackingMap ? <WorldTrackingMap /> : null}
@@ -66,6 +67,60 @@ export function PageIntro({ eyebrow, title, description, logisticsMotion = false
             </g>
           </svg>
           <div className="help-center-svg-pattern__veil absolute inset-0" />
+        </div>
+      ) : null}
+      {aboutBlueprint ? (
+        <div aria-hidden="true" className="about-blueprint pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          <svg className="about-blueprint__art absolute inset-0 h-full w-full" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" fill="none">
+            <defs>
+              <linearGradient id="about-blueprint-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#F5B82E" stopOpacity=".02" />
+                <stop offset=".5" stopColor="#F5B82E" stopOpacity=".38" />
+                <stop offset="1" stopColor="#F5B82E" stopOpacity=".03" />
+              </linearGradient>
+              <linearGradient id="about-blueprint-blue" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#9ABBD5" stopOpacity=".02" />
+                <stop offset=".5" stopColor="#9ABBD5" stopOpacity=".24" />
+                <stop offset="1" stopColor="#9ABBD5" stopOpacity=".02" />
+              </linearGradient>
+              <pattern id="about-blueprint-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+                <path d="M44 0H0V44" stroke="#A9C4DB" strokeOpacity=".07" strokeWidth=".8" />
+              </pattern>
+            </defs>
+            <rect width="1440" height="560" fill="url(#about-blueprint-grid)" />
+            <g className="about-blueprint__routes" strokeLinecap="round">
+              <path d="M-80 420 C 160 230 340 470 560 320 S 1000 100 1510 280" stroke="url(#about-blueprint-gold)" strokeWidth="2" strokeDasharray="5 13" />
+              <path d="M-60 150 C 220 310 390 50 650 180 S 1100 410 1500 130" stroke="url(#about-blueprint-blue)" strokeWidth="1.6" strokeDasharray="3 12" />
+              <path d="M160 560 Q 390 280 700 350 T 1280 220" stroke="#A9C4DB" strokeOpacity=".12" strokeWidth="1.2" />
+            </g>
+            <g stroke="#A9C4DB" strokeOpacity=".23" strokeWidth="1.5" strokeLinejoin="round">
+              <g transform="translate(145 165)">
+                <path d="M0 36 82 4l86 32-84 36L0 36Z" />
+                <path d="M0 36v100l84 38V72M84 174l84-38V36M82 4v68" />
+                <path d="m42 20 84 36M42 20v90M126 56v90" stroke="#F5B82E" strokeOpacity=".34" />
+                <path d="M-20 188h210" strokeDasharray="3 9" strokeOpacity=".5" />
+              </g>
+              <g transform="translate(1110 105)">
+                <path d="M0 0h110l32 32v145H0z" />
+                <path d="M110 0v34h32M22 65h90M22 88h90M22 111h66" stroke="#F5B82E" strokeOpacity=".38" />
+                <rect x="22" y="133" width="12" height="12" rx="2" stroke="#F5B82E" strokeOpacity=".48" />
+                <path d="m25 139 3 3 5-6M46 139h66" stroke="#F5B82E" strokeOpacity=".58" />
+              </g>
+              <g transform="translate(770 345)">
+                <circle r="46" />
+                <circle r="31" strokeDasharray="3 8" />
+                <path d="M-16 0h32M0-16v32" stroke="#F5B82E" strokeOpacity=".42" />
+              </g>
+            </g>
+            <g fill="#F5B82E">
+              <circle cx="145" cy="201" r="4" fillOpacity=".5" />
+              <circle cx="560" cy="320" r="4" fillOpacity=".42" />
+              <circle cx="770" cy="345" r="3" fillOpacity=".46" />
+              <circle cx="1110" cy="105" r="4" fillOpacity=".48" />
+              <circle cx="1280" cy="220" r="3" fillOpacity=".38" />
+            </g>
+          </svg>
+          <div className="about-blueprint__veil absolute inset-0" />
         </div>
       ) : null}
       {logisticsMotion ? (
