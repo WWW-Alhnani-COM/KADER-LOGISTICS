@@ -44,7 +44,7 @@ html[lang="ar"] body { font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif; 
 h1, h2, h3, h4, h5, h6 {
   font-family: inherit;
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: normal;
   text-wrap: balance;
 }
 html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3,
