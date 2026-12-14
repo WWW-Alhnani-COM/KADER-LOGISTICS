@@ -1,3 +1,5 @@
+import { WorldTrackingMap } from "@/components/world-tracking-map";
+
 interface PageIntroProps {
   eyebrow: string;
   title: string;
@@ -6,8 +8,6 @@ interface PageIntroProps {
   cargoGeometry?: boolean;
   worldTrackingMap?: boolean;
 }
-
-import { WorldTrackingMap } from "@/components/world-tracking-map";
 
 export function PageIntro({ eyebrow, title, description, logisticsMotion = false, cargoGeometry = false, worldTrackingMap = false }: PageIntroProps): React.JSX.Element {
   return (
