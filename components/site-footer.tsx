@@ -14,8 +14,9 @@ const footerLinks = [
 
 export function SiteFooter({ locale }: { locale: Locale }): React.JSX.Element {
   return (
-    <footer className="bg-kader-navy py-12 text-white">
-      <div className="container-shell grid gap-10 md:grid-cols-[1fr_1fr]">
+    <footer className="site-footer-blueprint relative isolate overflow-hidden bg-kader-navy py-12 text-white">
+      <div aria-hidden="true" className="site-footer-blueprint__art pointer-events-none absolute inset-0" />
+      <div className="container-shell relative z-10 grid gap-10 md:grid-cols-[1fr_1fr]">
         <div>
           <div className="flex items-center gap-3">
             <Image
@@ -38,7 +39,7 @@ export function SiteFooter({ locale }: { locale: Locale }): React.JSX.Element {
           {footerLinks.map((link) => <Link className="transition-colors hover:text-kader-yellow" href={link.href} key={link.href}>{t(locale, link.label)}</Link>)}
         </nav>
       </div>
-      <div className="container-shell mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 text-xs text-slate-400"><span>© {new Date().getFullYear()} NAWQIL LOGISTICS</span><LanguageSwitcher locale={locale} /></div>
+      <div className="container-shell relative z-10 mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 text-xs text-slate-400"><span>© {new Date().getFullYear()} NAWQIL LOGISTICS</span><LanguageSwitcher locale={locale} /></div>
     </footer>
   );
 }
