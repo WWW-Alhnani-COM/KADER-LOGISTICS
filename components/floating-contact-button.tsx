@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { t, type Locale } from "@/lib/messages";
 
 const actions = [
@@ -39,6 +40,25 @@ function ContactIcon({ name }: { name: (typeof actions)[number]["icon"] }): Reac
 
 export function FloatingContactButton({ locale }: { locale: Locale }): React.JSX.Element {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolling, setIsScrolling] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (reduceMotion) return;
+
+    let idleTimer: ReturnType<typeof setTimeout> | undefined;
+    const handleScroll = (): void => {
+      setIsScrolling(true);
+      if (idleTimer) clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => setIsScrolling(false), 850);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (idleTimer) clearTimeout(idleTimer);
+    };
+  }, [reduceMotion]);
 
   return (
     <div dir="ltr" className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3 sm:bottom-7 sm:right-7">
@@ -50,16 +70,35 @@ export function FloatingContactButton({ locale }: { locale: Locale }): React.JSX
             </a>
           ))}
         </div>
-      <button
+      <motion.button
         type="button"
         aria-label={isOpen ? t(locale, "إغلاق خيارات التواصل") : t(locale, "فتح خيارات التواصل")}
         aria-expanded={isOpen}
         aria-controls="floating-contact-actions"
         onClick={() => setIsOpen((open) => !open)}
-        className="grid size-14 shrink-0 place-items-center rounded-full bg-kader-yellow text-kader-navy shadow-[0_10px_30px_rgba(16,36,58,0.28)] transition duration-300 hover:scale-105 hover:bg-[#ffd15c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kader-navy"
+        animate={
+          reduceMotion
+            ? { scale: 1, boxShadow: "0 10px 30px rgba(16,36,58,0.28)" }
+            : isScrolling
+              ? {
+                  scale: [1, 1.035, 1],
+                  boxShadow: [
+                    "0 10px 30px rgba(16,36,58,0.28)",
+                    "0 12px 34px rgba(245,184,46,0.42)",
+                    "0 10px 30px rgba(16,36,58,0.28)",
+                  ],
+                }
+              : { scale: 1, boxShadow: "0 10px 30px rgba(16,36,58,0.28)" }
+        }
+        transition={
+          isScrolling && !reduceMotion
+            ? { duration: 1.05, repeat: Infinity, ease: "easeInOut" }
+            : { duration: 0.25, ease: "easeOut" }
+        }
+        className="grid size-14 shrink-0 place-items-center rounded-full bg-kader-yellow text-kader-navy shadow-[0_10px_30px_rgba(16,36,58,0.28)] transition-colors duration-300 hover:bg-[#ffd15c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kader-navy"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className={`size-7 transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 5v14M5 12h14"/></svg>
-      </button>
+      </motion.button>
     </div>
   );
 }
