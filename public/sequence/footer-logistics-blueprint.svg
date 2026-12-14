@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620" fill="none">
+<defs>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+    <path d="M48 0H0V48" stroke="#A9C0D2" stroke-opacity=".10" stroke-width="1"/>
+    <circle cx="0" cy="0" r="1.5" fill="#F5B82E" fill-opacity=".22"/>
+  </pattern>
+  <linearGradient id="fade" x1="0" y1="0" x2="1600" y2="620" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#10243A" stop-opacity=".05"/>
+    <stop offset=".52" stop-color="#10243A" stop-opacity=".28"/>
+    <stop offset="1" stop-color="#10243A" stop-opacity=".06"/>
+  </linearGradient>
+</defs>
+<rect width="1600" height="620" fill="url(#grid)"/>
+<g stroke="#A9C0D2" stroke-opacity=".20" stroke-width="1.25">
+  <path d="M0 470H1600M0 510H1600M0 550H1600" stroke-dasharray="3 12"/>
+  <path d="M170 0V620M210 0V620M1390 0V620M1430 0V620" stroke-dasharray="3 12"/>
+  <path d="M70 410 260 300 430 350 600 210 790 265 970 145 1160 205 1340 100 1530 155"/>
+  <path d="M80 535 280 435 470 470 670 355 870 390 1080 280 1280 330 1510 225" stroke-opacity=".13"/>
+</g>
+<g stroke="#F5B82E" stroke-opacity=".40" stroke-width="1.5">
+  <path d="M260 300 430 350 600 210 790 265 970 145 1160 205 1340 100"/>
+  <path d="M600 210V120H790V265M970 145V55H1160V205"/>
+</g>
+<g fill="#F5B82E" fill-opacity=".62">
+  <circle cx="260" cy="300" r="4"/><circle cx="600" cy="210" r="4"/><circle cx="790" cy="265" r="3.5"/>
+  <circle cx="970" cy="145" r="4"/><circle cx="1160" cy="205" r="3.5"/><circle cx="1340" cy="100" r="4"/>
+</g>
+<g stroke="#D8E4ED" stroke-opacity=".23" stroke-width="1.4" fill="#183B5B" fill-opacity=".12">
+  <path d="M1030 350h170v105h-170zM1045 365h140v75h-140zM1218 380h112v75h-112z"/>
+  <path d="M1050 350v-22h130v22M1070 328v-18h90v18M1232 380v-18h84v18"/>
+  <path d="M1030 385h170M1030 420h170M1218 415h112"/>
+  <path d="M1085 350v105M1140 350v105M1255 380v75"/>
+</g>
+<g stroke="#F5B82E" stroke-opacity=".24" stroke-width="1.2">
+  <path d="M90 120h210v110H90zM105 135h180v80H105zM90 175h210M150 120v110M230 120v110"/>
+  <path d="M1310 500h190v78h-190zM1325 515h160v48h-160zM1360 500v78M1410 500v78M1460 500v78"/>
+</g>
+<rect width="1600" height="620" fill="url(#fade)"/>
+</svg>

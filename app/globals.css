@@ -446,3 +446,26 @@ html[dir="ltr"] .pl-4 { padding-left: 0; padding-right: 1rem; }
   .accreditations-pattern__routes,
   .accreditations-pattern__node { animation: none !important; }
 }
+
+/* Footer: static Logistics Blueprint linework, kept subtle beneath readable content. */
+.site-footer-blueprint {
+  background-color: #10243a;
+}
+.site-footer-blueprint__art {
+  z-index: -1;
+  opacity: .72;
+  background-image:
+    radial-gradient(ellipse at 16% 18%, rgba(245,184,46,.085), transparent 34%),
+    radial-gradient(ellipse at 84% 76%, rgba(117,153,183,.10), transparent 38%),
+    url("/sequence/footer-logistics-blueprint.svg");
+  background-repeat: no-repeat;
+  background-position: center, center, center;
+  background-size: cover, cover, cover;
+}
+@media (max-width: 640px) {
+  .site-footer-blueprint__art {
+    opacity: .48;
+    background-position: center, center, 58% center;
+    background-size: cover, cover, auto 100%;
+  }
+}
