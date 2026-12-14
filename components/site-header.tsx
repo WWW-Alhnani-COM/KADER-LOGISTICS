@@ -34,12 +34,12 @@ export function SiteHeader({ locale }: { locale: Locale }): React.JSX.Element {
   }, [isHomePage, pathname]);
 
   const headerSurface = isTransparent
-    ? "xl:border-transparent xl:bg-transparent xl:shadow-none"
-    : "xl:border-white/10 xl:bg-[#10243A] xl:shadow-[0_8px_30px_rgba(16,36,58,0.2)]";
+    ? "xl:border-transparent xl:bg-transparent xl:backdrop-blur-0 xl:shadow-none"
+    : "xl:border-white/20 xl:bg-[#10243A]/[0.78] xl:backdrop-blur-2xl xl:shadow-[0_8px_30px_rgba(5,18,32,0.28)]";
 
   return (
     <header
-      className={`fixed inset-x-0 top-3 z-50 mx-auto w-[calc(100%-1.5rem)] max-w-[76rem] rounded-full border border-white/20 bg-[#10243A]/60 shadow-[0_10px_35px_rgba(5,18,32,0.18)] backdrop-blur-2xl transition-[background-color,border-color,box-shadow] duration-300 xl:top-0 xl:w-full xl:max-w-none xl:rounded-none xl:border-x-0 xl:border-t-0 xl:bg-transparent xl:backdrop-blur-0 ${headerSurface}`}
+      className={`fixed inset-x-0 top-3 z-50 mx-auto w-[calc(100%-1.5rem)] max-w-[76rem] rounded-full border border-white/20 bg-[#10243A]/60 shadow-[0_10px_35px_rgba(5,18,32,0.18)] backdrop-blur-2xl transition-[background-color,border-color,box-shadow] duration-300 xl:top-0 xl:w-full xl:max-w-none xl:rounded-none xl:border-x-0 xl:border-t-0 ${headerSurface}`}
     >
       <div dir="ltr" className="mx-auto flex min-h-[60px] w-full max-w-[76rem] items-center justify-between gap-5 px-3 sm:px-4 xl:min-h-[5rem] xl:px-6">
         <Link
