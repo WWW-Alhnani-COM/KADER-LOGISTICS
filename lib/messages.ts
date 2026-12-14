@@ -115,6 +115,9 @@ en.set("مستودع لوجستي وتجهيز البضائع للشحن", "A lo
 en.set("تُستخدم هذه البيانات ضمن نموذج التجهيز فقط، ولا يتم إرسالها إلى خادم في هذه المرحلة.", "These details are used in the preparation form only and are not sent to a server at this stage.");
 en.set("خدمات الشحن والحلول اللوجستية للأفراد والشركات. يتم تحديد تفاصيل كل خدمة وفق بيانات الشحنة والوجهة والمتطلبات المتاحة.", "Freight and logistics solutions for individuals and businesses. Each service is assessed according to shipment details, destination and applicable requirements.");
 
+en.set("تنسيق الإجراءات الجمركية وشهادات المطابقة ومتطلبات الموانئ عبر الجهات والمنصات ذات العلاقة.", "Coordination of customs procedures, conformity certificates and port requirements through relevant authorities and platforms.");
+en.set("الجهات التنظيمية والبنية التحتية المرتبطة بالنقل الجوي والبري والسككي والخدمات اللوجستية.", "Regulatory authorities and infrastructure related to air, road and rail transport and logistics services.");
+
 export function t(locale: Locale, value: string): string {
   return locale === "en" ? (en.get(value) ?? value) : value;
 }
