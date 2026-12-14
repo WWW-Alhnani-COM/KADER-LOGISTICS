@@ -55,14 +55,14 @@ function AccreditationGroup({
         {items.map((item, index) => (
           <motion.article
             key={item.image}
-            initial={reduceMotion ? false : { opacity: 0, y: 22, scale: 0.97 }}
+            initial={reduceMotion ? false : { opacity: 1, y: 14, scale: 0.99 }}
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.18 }}
-            transition={{ duration: 0.55, delay: reduceMotion ? 0 : index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.5, delay: reduceMotion ? 0 : index * 0.045, ease: [0.22, 1, 0.36, 1] }}
             whileHover={reduceMotion ? undefined : { y: -5 }}
-            className="group flex aspect-square min-w-0 flex-col overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-2.5 shadow-[0_8px_30px_rgba(16,36,58,0.045)] transition-shadow duration-300 hover:border-kader-yellow/60 hover:shadow-[0_18px_42px_rgba(16,36,58,0.10)] sm:rounded-[24px] sm:p-3.5"
+            className="group flex aspect-square min-h-[176px] min-w-0 flex-col overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-2.5 shadow-[0_8px_30px_rgba(16,36,58,0.045)] transition-shadow duration-300 hover:border-kader-yellow/60 hover:shadow-[0_18px_42px_rgba(16,36,58,0.10)] sm:min-h-0 sm:rounded-[24px] sm:p-3.5"
           >
-            <div className="relative flex min-h-0 flex-[1.15] items-center justify-center overflow-hidden rounded-[15px] border border-slate-100 bg-white sm:rounded-[18px]">
+            <div className="relative flex min-h-0 flex-[1.2] items-center justify-center overflow-hidden rounded-[15px] border border-slate-100 bg-white sm:rounded-[18px]">
               <Image
                 src={item.image}
                 alt={t(locale, item.alt)}
@@ -71,7 +71,7 @@ function AccreditationGroup({
                 className="object-contain p-1.5 transition-transform duration-500 ease-out group-hover:scale-[1.04] sm:p-2.5"
               />
             </div>
-            <div className="flex min-h-[76px] flex-[0.72] flex-col justify-center px-1 pt-2 text-start sm:min-h-[88px] sm:pt-3">
+            <div className="flex min-h-[82px] flex-[0.72] flex-col justify-center px-1 pt-2 text-start sm:min-h-[88px] sm:pt-3">
               <h4 className="line-clamp-2 text-[11px] font-bold leading-[1.45] text-kader-navy sm:text-sm sm:leading-5">
                 {t(locale, item.name)}
               </h4>
