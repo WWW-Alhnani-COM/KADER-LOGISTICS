@@ -1,125 +1,30 @@
-@import "@fontsource/ibm-plex-sans-arabic/400.css";
-@import "@fontsource/ibm-plex-sans-arabic/500.css";
-@import "@fontsource/ibm-plex-sans-arabic/600.css";
-@import "@fontsource/ibm-plex-sans-arabic/700.css";
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/600.css";
-@import "@fontsource/inter/700.css";
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-:root {
-  color-scheme: light;
-  --kader-navy: #10243a;
-  --kader-blue: #183b5b;
-  --kader-yellow: #f5b82e;
-  --kader-paper: #f5f7fa;
-  --kader-ink: #172333;
+/* Mappo.js: a restrained, full-width animated map in the tracking hero only. */
+.tracking-world-map {
+  opacity: .48;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 76%, transparent 100%);
 }
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: #ffffff; scroll-padding-top: 7rem; }
-body {
-  margin: 0; background: #ffffff; color: var(--kader-ink);
-  font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
-  text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+.tracking-world-map__canvas,
+.tracking-world-map__canvas mappo-world {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-a { color: inherit; text-decoration: none; }
-button, a { -webkit-tap-highlight-color: transparent; }
-::selection { background: var(--kader-yellow); color: var(--kader-navy); }
-:focus-visible { outline: 3px solid var(--kader-yellow); outline-offset: 4px; }
-.container-shell { width: min(100% - 3rem, 76rem); margin-inline: auto; }
-@media (max-width: 640px) { .container-shell { width: min(100% - 2rem, 76rem); } }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important; animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important; transition-duration: 0.01ms !important;
+.tracking-world-map__canvas .mappo-svg {
+  width: 100%;
+  height: 100%;
+}
+.tracking-world-map__veil {
+  background:
+    linear-gradient(90deg, rgba(16,36,58,.46), transparent 18%, transparent 82%, rgba(16,36,58,.46)),
+    linear-gradient(180deg, rgba(16,36,58,.16), transparent 30%, rgba(16,36,58,.12));
+}
+.tracking-world-map__credit { text-decoration: none; }
+.tracking-world-map[data-map-unavailable="true"] { display: none; }
+@media (max-width: 640px) {
+  .tracking-world-map { opacity: .32; }
+  .tracking-world-map__veil {
+    background: linear-gradient(90deg, rgba(16,36,58,.38), transparent 15%, transparent 85%, rgba(16,36,58,.38));
   }
-}
-html[lang="en"] body, .font-english { font-family: "Inter", "Manrope", Arial, sans-serif; }
-html[dir="ltr"] .text-right { text-align: left; }
-html[dir="ltr"] .text-left { text-align: right; }
-html[dir="ltr"] .border-r-4 { border-right-width: 0; border-left-width: 4px; }
-html[dir="ltr"] .border-r-2 { border-right-width: 0; border-left-width: 2px; }
-html[dir="ltr"] .pr-4 { padding-right: 0; padding-left: 1rem; }
-html[dir="ltr"] .pr-5 { padding-right: 0; padding-left: 1.25rem; }
-html[dir="ltr"] .pl-4 { padding-left: 0; padding-right: 1rem; }
-
-/* Global Shipping Network: intentionally low-contrast, lightweight route map. */
-.services-section {
-  position: relative; isolation: isolate; overflow: hidden;
-  background-color: #f8fafc;
-  background-image:
-    radial-gradient(ellipse at 12% 18%, rgba(245,184,46,.045), transparent 34%),
-    radial-gradient(ellipse at 88% 78%, rgba(24,59,91,.045), transparent 38%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='700' viewBox='0 0 1440 700' fill='none'%3E%3Cg fill='%23183B5B' fill-opacity='.055'%3E%3Cpath d='m112 178 32-42 58-15 31 20 50-8 34 29-14 31-44 11-20 35-48 8-34-28-37 5-25-22 17-24Zm130 105 42-21 40 13 25 38-16 42-35 24-29-20-7-39-30-17 10-20Zm208-172 42-31 72 8 36 25 60-5 47 25 43-5 51 28-18 28-63 3-31 32-48-8-26 32-54-8-26-35-47-2-32-35-43-9 7-43Zm115 135 50-18 43 18 21 42-26 35-53 9-31-29-4-35Zm173-151 46-26 69 12 32 33 61 5 26 37-34 28-55-9-37 23-47-12-19-35-52-8 10-48Zm115 172 43-18 52 15 28 37-21 42-49 9-36-28-17-57Z'/%3E%3C/g%3E%3Cg stroke='%23183B5B' stroke-opacity='.105' stroke-width='1.5' stroke-dasharray='5 9'%3E%3Cpath d='M145 190Q330 5 520 220T925 200T1300 175'/%3E%3Cpath d='M250 310Q510 500 710 310T1160 330'/%3E%3Cpath d='M520 220Q660 90 840 175T1160 330'/%3E%3C/g%3E%3Cg fill='%23F5B82E' fill-opacity='.22'%3E%3Ccircle cx='145' cy='190' r='5'/%3E%3Ccircle cx='520' cy='220' r='5'/%3E%3Ccircle cx='710' cy='310' r='4'/%3E%3Ccircle cx='925' cy='200' r='5'/%3E%3Ccircle cx='1160' cy='330' r='4'/%3E%3Ccircle cx='1300' cy='175' r='4'/%3E%3C/g%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: center; background-size: cover;
-  color: #1e293b;
-}
-.global-network-card::after {
-  content: ""; position: absolute; inset: 0; z-index: -5; pointer-events: none;
-  opacity: .22; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 900 600' fill='none'%3E%3Cg stroke='%23FFFFFF' stroke-opacity='.38' stroke-width='1.2' stroke-dasharray='4 8'%3E%3Cpath d='M40 420Q180 110 390 290T850 170M120 120Q330 420 540 170T880 420'/%3E%3C/g%3E%3Cg fill='%23F5B82E' fill-opacity='.5'%3E%3Ccircle cx='40' cy='420' r='4'/%3E%3Ccircle cx='390' cy='290' r='4'/%3E%3Ccircle cx='540' cy='170' r='4'/%3E%3Ccircle cx='850' cy='170' r='4'/%3E%3C/g%3E%3C/svg%3E");
-  background-position: center; background-size: cover;
-}
-@media (max-width: 640px) {
-  .services-section { background-size: auto 100%, auto 100%, auto 78%; background-position: center, center, center 42%; }
-  .global-network-card::after { opacity: .14; background-size: auto 80%; }
-}
-
-
-/* Logistics Motion: subtle transport routes behind the Choose Your Path content. */
-.logistics-motion {
-  opacity: .72;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 86%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 86%, transparent 100%);
-}
-.logistics-route {
-  stroke-dasharray: 7 13;
-  animation: logistics-route-flow 26s linear infinite;
-}
-.logistics-route--sea { animation-duration: 34s; animation-direction: reverse; }
-.logistics-route--land { animation-duration: 30s; }
-.logistics-motion-glow {
-  position: absolute;
-  width: 19rem;
-  height: 19rem;
-  border-radius: 9999px;
-  filter: blur(70px);
-  opacity: .10;
-}
-.logistics-motion-glow--one { top: 12%; left: -8rem; background: #F5B82E; }
-.logistics-motion-glow--two { right: -9rem; bottom: 8%; background: #183B5B; }
-@keyframes logistics-route-flow {
-  to { stroke-dashoffset: -400; }
-}
-@media (max-width: 640px) {
-  .logistics-motion { opacity: .38; }
-  .logistics-motion svg { transform: scale(1.25); }
-  .logistics-motion-glow { width: 12rem; height: 12rem; filter: blur(55px); opacity: .07; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .logistics-route { animation: none !important; stroke-dashoffset: 0; }
-  .logistics-motion-node { display: none; }
-}
-
-
-/* Services page intro: restrained animated transport routes. */
-.page-intro-logistics { background-color: #10243a; }
-.page-intro-motion {
-  opacity: .62;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
-}
-.page-intro-motion .logistics-motion-glow { opacity: .075; }
-@media (max-width: 640px) {
-  .page-intro-motion { opacity: .34; }
-  .page-intro-motion svg { transform: scale(1.22); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .page-intro-motion .logistics-route { animation: none !important; stroke-dashoffset: 0; }
-  .page-intro-motion .logistics-motion-node { display: none; }
+  .tracking-world-map__credit { right: 1rem; bottom: .75rem; font-size: 9px; }
 }
