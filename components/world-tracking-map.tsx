@@ -19,7 +19,7 @@ function loadMappo(): Promise<void> {
 
       const script = document.createElement("script");
       script.type = "module";
-      script.src = "https://unpkg.com/mappo@0.7.0/dist/mappo.js";
+      script.src = "https://unpkg.com/mappo@0.7.0/dist/all.js";
       script.dataset.mappoLoader = "true";
       script.onload = () => resolve();
       script.onerror = () => reject(new Error("Mappo.js failed to load"));
@@ -39,13 +39,14 @@ export function WorldTrackingMap(): React.JSX.Element {
 
     const map = document.createElement("mappo-world");
     const attributes: Record<string, string> = {
+      mode: "flat",
       cols: "124",
       figure: "dots",
       "figure-color": "#F5B82E",
       "dot-size": "0.58",
       "ground-color": "none",
       background: "none",
-      animation: "sweep",
+      animation: "wave",
       "animation-period": "11",
       "animation-height": "0.32",
       "animation-width": "0.18",
