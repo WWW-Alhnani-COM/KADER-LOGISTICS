@@ -121,9 +121,25 @@ html[dir="ltr"] .pl-4 {
   padding-right: 1rem;
 }
 
-/* Subtle hexagon texture for the homepage services section. */
+/* Subtle Global Shipping Network texture for the homepage services section. */
 .services-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background-color: #f8fafc;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg id='hexagons' fill='%230B192C' fill-opacity='0.04' fill-rule='nonzero'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-image:
+    radial-gradient(ellipse at 12% 18%, rgba(245, 184, 46, 0.055), transparent 34%),
+    radial-gradient(ellipse at 88% 78%, rgba(24, 59, 91, 0.055), transparent 38%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='620' viewBox='0 0 1440 620' fill='none'%3E%3Cg stroke='%23183B5B' stroke-opacity='.13' stroke-width='1.5'%3E%3Cpath d='M75 185 C250 65 350 85 485 205 S735 350 900 205 S1170 70 1370 185'/%3E%3Cpath d='M35 410 C210 300 355 300 510 390 S805 525 970 390 S1210 285 1410 405'/%3E%3Cpath d='M245 65 C350 180 390 300 510 390 M485 205 C610 120 740 125 900 205 M900 205 C1000 315 1080 365 1210 285'/%3E%3C/g%3E%3Cg fill='%23F5B82E' fill-opacity='.25'%3E%3Ccircle cx='75' cy='185' r='4'/%3E%3Ccircle cx='245' cy='65' r='3'/%3E%3Ccircle cx='485' cy='205' r='5'/%3E%3Ccircle cx='510' cy='390' r='4'/%3E%3Ccircle cx='900' cy='205' r='5'/%3E%3Ccircle cx='970' cy='390' r='4'/%3E%3Ccircle cx='1210' cy='285' r='4'/%3E%3Ccircle cx='1370' cy='185' r='3'/%3E%3C/g%3E%3Cg fill='%23183B5B' fill-opacity='.12'%3E%3Ccircle cx='170' cy='130' r='2'/%3E%3Ccircle cx='350' cy='130' r='2'/%3E%3Ccircle cx='650' cy='155' r='2'/%3E%3Ccircle cx='760' cy='300' r='2'/%3E%3Ccircle cx='1080' cy='135' r='2'/%3E%3Ccircle cx='1300' cy='350' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
   color: #1e293b;
+}
+
+@media (max-width: 640px) {
+  .services-section {
+    background-size: auto 100%, auto 100%, auto 78%;
+    background-position: center, center, center 42%;
+  }
 }
