@@ -125,33 +125,45 @@ html[dir="ltr"] .pl-4 { padding-left: 0; padding-right: 1rem; }
 }
 
 
-/* Mappo.js: a restrained, full-width animated map in the tracking hero only. */
+/* react-svg-worldmap: bundled SVG map for the tracking hero only. */
 .tracking-world-map {
   opacity: .48;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 76%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 76%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 78%, transparent 100%);
 }
-.tracking-world-map__canvas,
-.tracking-world-map__canvas mappo-world {
+.tracking-world-map__map {
+  overflow: hidden;
+  animation: tracking-map-float 22s ease-in-out infinite alternate;
+}
+.tracking-world-map__map > div {
+  width: 100%;
+  max-width: 1500px;
+}
+.tracking-world-map__map svg {
   display: block;
-  width: 100%;
-  height: 100%;
-}
-.tracking-world-map__canvas .mappo-svg {
-  width: 100%;
-  height: 100%;
+  width: 100% !important;
+  height: auto !important;
+  max-width: none;
 }
 .tracking-world-map__veil {
   background:
-    linear-gradient(90deg, rgba(16,36,58,.46), transparent 18%, transparent 82%, rgba(16,36,58,.46)),
-    linear-gradient(180deg, rgba(16,36,58,.16), transparent 30%, rgba(16,36,58,.12));
+    linear-gradient(90deg, rgba(16,36,58,.44), transparent 16%, transparent 84%, rgba(16,36,58,.44)),
+    linear-gradient(180deg, rgba(16,36,58,.12), transparent 34%, rgba(16,36,58,.14));
 }
 .tracking-world-map__credit { text-decoration: none; }
-.tracking-world-map__canvas[data-map-unavailable="true"] { display: none; }
+@keyframes tracking-map-float {
+  from { transform: translate3d(-.5%, 1%, 0) scale(1.015); }
+  to { transform: translate3d(.5%, -1%, 0) scale(1.045); }
+}
 @media (max-width: 640px) {
-  .tracking-world-map { opacity: .32; }
+  .tracking-world-map { opacity: .34; }
+  .tracking-world-map__map { animation-duration: 30s; }
+  .tracking-world-map__map svg { transform: scale(1.18); }
   .tracking-world-map__veil {
-    background: linear-gradient(90deg, rgba(16,36,58,.38), transparent 15%, transparent 85%, rgba(16,36,58,.38));
+    background: linear-gradient(90deg, rgba(16,36,58,.36), transparent 13%, transparent 87%, rgba(16,36,58,.36));
   }
   .tracking-world-map__credit { right: 1rem; bottom: .75rem; font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tracking-world-map__map { animation: none; }
 }

@@ -17,7 +17,9 @@
     "react-dom": "^19.1.1",
     "@fontsource/ibm-plex-sans-arabic": "^5.2.6",
     "@fontsource/inter": "^5.2.6",
-    "gsap": "^3.13.0"
+    "gsap": "^3.13.0",
+    "react-svg-worldmap": "^3.0.2",
+    "internmap": "^2.0.3"
   },
   "devDependencies": {
     "@types/node": "^22.18.6",
