@@ -53,9 +53,9 @@ export function ServicesWorldMap({ variant = "light" }: ServicesWorldMapProps): 
           </linearGradient>
         </defs>
         <g className="services-world-map__route-flow" strokeLinecap="round">
-          <path d="M115 205 C 245 45, 390 60, 520 210 S 790 390, 930 220 S 1190 90, 1335 190" stroke="url(#services-map-route-gold-${idPrefix})" strokeWidth="2.2" strokeDasharray="5 12" />
-          <path d="M190 365 C 360 245, 510 285, 650 355 S 930 430, 1085 285 S 1250 230, 1380 315" stroke="url(#services-map-route-blue-${idPrefix})" strokeWidth="1.7" strokeDasharray="3 11" />
-          <path d="M365 115 Q 560 10 735 175 T 1115 160" stroke="url(#services-map-route-gold)" strokeWidth="1.4" strokeDasharray="4 13" />
+          <path d="M115 205 C 245 45, 390 60, 520 210 S 790 390, 930 220 S 1190 90, 1335 190" stroke={`url(#services-map-route-gold-${idPrefix})`} strokeWidth="2.2" strokeDasharray="5 12" />
+          <path d="M190 365 C 360 245, 510 285, 650 355 S 930 430, 1085 285 S 1250 230, 1380 315" stroke={`url(#services-map-route-blue-${idPrefix})`} strokeWidth="1.7" strokeDasharray="3 11" />
+          <path d="M365 115 Q 560 10 735 175 T 1115 160" stroke={`url(#services-map-route-gold-${idPrefix})`} strokeWidth="1.4" strokeDasharray="4 13" />
         </g>
         <g className="services-world-map__nodes">
           {[[115,205],[520,210],[650,355],[930,220],[1085,285],[1335,190],[735,175]].map(([cx,cy], index) => (
