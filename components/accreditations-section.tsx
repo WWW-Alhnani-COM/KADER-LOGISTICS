@@ -103,8 +103,8 @@ export function AccreditationsSection({ locale = "en" }: { locale?: Locale }): R
               <stop offset="1" stopColor="#F5B82E" stopOpacity=".14" />
             </linearGradient>
             <linearGradient id="accreditation-blue" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#183B5B" stopOpacity=".08" />
-              <stop offset="1" stopColor="#183B5B" stopOpacity=".22" />
+              <stop offset="0" stopColor="#183B5B" stopOpacity=".16" />
+              <stop offset="1" stopColor="#183B5B" stopOpacity=".34" />
             </linearGradient>
           </defs>
           <g className="accreditations-pattern__routes" stroke="url(#accreditation-gold)" strokeWidth="1.8" strokeDasharray="5 9">
