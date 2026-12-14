@@ -275,3 +275,11 @@ html[dir="ltr"] .pl-4 { padding-left: 0; padding-right: 1rem; }
   .services-world-map__nodes { animation: none !important; }
   .services-world-map__traveler { display: none; }
 }
+
+
+/* The new world map replaces the earlier abstract map artwork in Services. */
+.services-section {
+  background-image:
+    radial-gradient(ellipse at 12% 18%, rgba(245,184,46,.045), transparent 34%),
+    radial-gradient(ellipse at 88% 78%, rgba(24,59,91,.045), transparent 38%);
+}
