@@ -69,3 +69,38 @@ html[dir="ltr"] .pl-4 { padding-left: 0; padding-right: 1rem; }
   .services-section { background-size: auto 100%, auto 100%, auto 78%; background-position: center, center, center 42%; }
   .global-network-card::after { opacity: .14; background-size: auto 80%; }
 }
+
+
+/* Logistics Motion: subtle transport routes behind the Choose Your Path content. */
+.logistics-motion {
+  opacity: .72;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 86%, transparent 100%);
+}
+.logistics-route {
+  stroke-dasharray: 7 13;
+  animation: logistics-route-flow 26s linear infinite;
+}
+.logistics-route--sea { animation-duration: 34s; animation-direction: reverse; }
+.logistics-route--land { animation-duration: 30s; }
+.logistics-motion-glow {
+  position: absolute;
+  width: 19rem;
+  height: 19rem;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: .10;
+}
+.logistics-motion-glow--one { top: 12%; left: -8rem; background: #F5B82E; }
+.logistics-motion-glow--two { right: -9rem; bottom: 8%; background: #183B5B; }
+@keyframes logistics-route-flow {
+  to { stroke-dashoffset: -400; }
+}
+@media (max-width: 640px) {
+  .logistics-motion { opacity: .38; }
+  .logistics-motion svg { transform: scale(1.25); }
+  .logistics-motion-glow { width: 12rem; height: 12rem; filter: blur(55px); opacity: .07; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logistics-route { animation: none !important; stroke-dashoffset: 0; }
+}
