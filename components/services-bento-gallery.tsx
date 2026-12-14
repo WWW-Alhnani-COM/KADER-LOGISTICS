@@ -49,7 +49,7 @@ function BentoServiceCard({ service, index, progress, compact, isMobileViewport,
       viewport={{ once: true, amount: 0.16 }}
       whileHover={compact || reduceMotion ? undefined : { y: -7 }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: compact ? 0 : (index % 3) * 0.07 }}
-      className={`group relative isolate ${compact ? "min-h-[30rem] lg:min-h-0" : "min-h-[23rem] sm:min-h-[25rem] lg:min-h-[27rem]"} overflow-hidden rounded-[1.5rem] bg-kader-navy shadow-[0_14px_38px_rgba(16,36,58,0.12)] transition-shadow duration-500 hover:shadow-[0_24px_55px_rgba(16,36,58,0.2)] ${layoutClass}`}
+      className={`global-network-card group relative isolate ${compact ? "min-h-[30rem] lg:min-h-0" : "min-h-[23rem] sm:min-h-[25rem] lg:min-h-[27rem]"} overflow-hidden rounded-[1.5rem] bg-kader-navy shadow-[0_14px_38px_rgba(16,36,58,0.12)] transition-shadow duration-500 hover:shadow-[0_24px_55px_rgba(16,36,58,0.2)] ${layoutClass}`}
       style={{
         y: compact && !reduceMotion && !isMobileViewport ? y : 0,
         scale: compact && !reduceMotion && !isMobileViewport ? scale : 1,
@@ -103,7 +103,7 @@ export function ServicesBentoGallery({ services, variant = "all", locale = "en" 
     <section
       ref={sectionRef}
       aria-labelledby={compact ? "home-services-title" : "all-services-title"}
-      className={compact ? "services-section relative pb-8 pt-14 sm:pb-10 sm:pt-16" : "relative py-14 sm:py-16 lg:py-20"}
+      className={compact ? "services-section relative pb-8 pt-14 sm:pb-10 sm:pt-16" : "services-section relative py-14 sm:py-16 lg:py-20"}
     >
       <div className="container-shell">
         <div className="mb-9 flex flex-col justify-between gap-5 md:mb-12 md:flex-row md:items-end">
