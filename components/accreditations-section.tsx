@@ -29,20 +29,24 @@ const LOGISTICS_ITEMS: AccreditationItem[] = [
 function AccreditationGroup({
   title,
   items,
+  title,
+  description,
+  items,
   locale,
   reduceMotion,
 }: {
   title: string;
+  description: string;
   items: AccreditationItem[];
   locale: Locale;
   reduceMotion: boolean;
 }): React.JSX.Element {
   return (
     <div className="mt-12 first:mt-0">
-      <div className="mb-6 flex items-center gap-4">
-        <span aria-hidden="true" className="h-px w-9 bg-kader-yellow" />
-        <h3 className="text-lg font-bold text-kader-navy sm:text-xl">{t(locale, title)}</h3>
-      </div>
+      <header className="mb-7 max-w-2xl">
+        <h3 className="text-2xl font-bold leading-snug text-kader-navy sm:text-3xl">{t(locale, title)}</h3>
+        <p className="mt-3 max-w-xl text-sm leading-7 text-slate-500 sm:text-base">{t(locale, description)}</p>
+      </header>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4 xl:gap-5">
         {items.map((item, index) => (
           <motion.article
@@ -54,7 +58,7 @@ function AccreditationGroup({
             whileHover={reduceMotion ? undefined : { y: -5 }}
             className="group flex aspect-square min-w-0 flex-col overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-2.5 shadow-[0_8px_30px_rgba(16,36,58,0.045)] transition-shadow duration-300 hover:border-kader-yellow/60 hover:shadow-[0_18px_42px_rgba(16,36,58,0.10)] sm:rounded-[24px] sm:p-3.5"
           >
-            <div className="relative flex min-h-0 flex-[1.15] items-center justify-center overflow-hidden rounded-[15px] bg-slate-50/80 sm:rounded-[18px]">
+            <div className="relative flex min-h-0 flex-[1.15] items-center justify-center overflow-hidden rounded-[15px] bg-[#E8EDF3] sm:rounded-[18px]">
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(16,36,58,0.045),transparent_68%)]" />
               <Image
                 src={item.image}
@@ -101,14 +105,14 @@ export function AccreditationsSection({ locale = "en" }: { locale?: Locale }): R
           <h2 id="accreditations-title" className="text-3xl font-bold leading-tight text-kader-navy sm:text-4xl">
             {t(locale, "الجهات والمنصات ذات الصلة بأعمالنا")}
           </h2>
-          <p className="mt-4 text-sm leading-8 text-slate-600 sm:text-base">
+          <p className="mt-4 max-w-xl text-sm leading-7 text-slate-500 sm:text-base">
             {t(locale, "الجهات والمنصات التي تمرّ عبرها الأعمال الجمركية والشهادات والموانئ وخدمات النقل والخدمات اللوجستية.")}
           </p>
         </motion.header>
 
         <div className="mt-10 sm:mt-14">
-          <AccreditationGroup title="الجمارك والشهادات والموانئ" items={CUSTOMS_ITEMS} locale={locale} reduceMotion={Boolean(reduceMotion)} />
-          <AccreditationGroup title="النقل والخدمات اللوجستية" items={LOGISTICS_ITEMS} locale={locale} reduceMotion={Boolean(reduceMotion)} />
+          <AccreditationGroup title="الجمارك والشهادات والموانئ" description="تنسيق الإجراءات الجمركية وشهادات المطابقة ومتطلبات الموانئ عبر الجهات والمنصات ذات العلاقة." items={CUSTOMS_ITEMS} locale={locale} reduceMotion={Boolean(reduceMotion)} />
+          <AccreditationGroup title="النقل والخدمات اللوجستية" description="الجهات التنظيمية والبنية التحتية المرتبطة بالنقل الجوي والبري والسككي والخدمات اللوجستية." items={LOGISTICS_ITEMS} locale={locale} reduceMotion={Boolean(reduceMotion)} />
         </div>
       </div>
     </section>
