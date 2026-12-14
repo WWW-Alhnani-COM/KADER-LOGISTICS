@@ -41,10 +41,16 @@ function AccreditationGroup({
 }): React.JSX.Element {
   return (
     <div className="mt-12 first:mt-0">
-      <header className="mb-7 max-w-2xl">
+      <motion.header
+        initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.45 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="mb-7 max-w-2xl"
+      >
         <h3 className="text-2xl font-bold leading-snug text-kader-navy sm:text-3xl">{t(locale, title)}</h3>
         <p className="mt-3 max-w-xl text-sm leading-7 text-slate-500 sm:text-base">{t(locale, description)}</p>
-      </header>
+      </motion.header>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4 xl:gap-5">
         {items.map((item, index) => (
           <motion.article
@@ -56,8 +62,7 @@ function AccreditationGroup({
             whileHover={reduceMotion ? undefined : { y: -5 }}
             className="group flex aspect-square min-w-0 flex-col overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-2.5 shadow-[0_8px_30px_rgba(16,36,58,0.045)] transition-shadow duration-300 hover:border-kader-yellow/60 hover:shadow-[0_18px_42px_rgba(16,36,58,0.10)] sm:rounded-[24px] sm:p-3.5"
           >
-            <div className="relative flex min-h-0 flex-[1.15] items-center justify-center overflow-hidden rounded-[15px] bg-[#E8EDF3] sm:rounded-[18px]">
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(16,36,58,0.045),transparent_68%)]" />
+            <div className="relative flex min-h-0 flex-[1.15] items-center justify-center overflow-hidden rounded-[15px] border border-slate-100 bg-white sm:rounded-[18px]">
               <Image
                 src={item.image}
                 alt={t(locale, item.alt)}
