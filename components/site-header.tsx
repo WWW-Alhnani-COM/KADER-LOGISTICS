@@ -99,7 +99,7 @@ export function SiteHeader({ locale }: { locale: Locale }): React.JSX.Element {
           <nav aria-label={t(locale, "التنقل على الأجهزة الصغيرة")} className="grid grid-cols-2 gap-x-5 gap-y-1">
             {mainNavigation.map((item) => (
               <Link
-                aria-current={pathname === item.href ? "page" : undefined}
+                aria-current={isActive(item.href) ? "page" : undefined}
                 className={`border-b border-white/10 py-3 text-sm font-semibold transition-colors hover:text-kader-yellow ${isActive(item.href) ? "text-kader-yellow" : "text-white/85"}`}
                 href={item.href}
                 key={item.href}
