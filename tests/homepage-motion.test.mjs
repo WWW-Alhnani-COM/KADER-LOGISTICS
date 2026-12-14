@@ -98,3 +98,24 @@ test("hero language remains fixed to the selected locale while scrolling", () =>
   assert.match(hero, /const englishIsActive = locale === "en";/);
   assert.doesNotMatch(hero, /progress >= 0\.47|progress < 0\.47/);
 });
+
+
+test("accreditations section follows audience paths with square responsive cards and bilingual labels", () => {
+  const accreditations = readFileSync(new URL("../components/accreditations-section.tsx", import.meta.url), "utf8");
+  const homepage = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+  const messages = readFileSync(new URL("../lib/messages.ts", import.meta.url), "utf8");
+  const assets = ["zatca.png", "fasah.png", "saber-saso.png", "sfda.png", "mawani.png", "gaca.png", "tga.png", "sar.png", "nidlp.png"];
+  assert.ok(homepage.indexOf("<AudienceCardDeal") < homepage.indexOf("<AccreditationsSection"));
+  assert.match(accreditations, /aspect-square/);
+  assert.match(accreditations, /grid-cols-2[\s\S]*?sm:gap-5[\s\S]*?lg:grid-cols-3[\s\S]*?xl:grid-cols-5/);
+  assert.match(accreditations, /whileInView/);
+  assert.match(accreditations, /useReducedMotion/);
+  assert.doesNotMatch(accreditations, /<Link|<button/);
+  for (const asset of assets) {
+    assert.ok(accreditations.includes(`/sequence/${asset}`), `section references ${asset}`);
+    assert.doesNotThrow(() => readFileSync(new URL(`../public/sequence/${asset}`, import.meta.url)));
+  }
+  for (const phrase of ["Accreditations", "Authorities and platforms relevant to our operations", "Customs, conformity and ports", "Transport and logistics"]) {
+    assert.ok(messages.includes(phrase), `English translation exists: ${phrase}`);
+  }
+});
