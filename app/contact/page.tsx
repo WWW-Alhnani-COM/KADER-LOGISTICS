@@ -30,7 +30,7 @@ export default async function ContactPage(): Promise<React.JSX.Element> {
   ];
   return (
     <>
-      <PageIntro eyebrow={t(locale, "تواصل معنا")} title={t(locale, "ابدأ بمشاركة تفاصيل احتياجك.")} description={t(locale, "تواصل مباشرة مع فريق نواقل الإمداد عبر القنوات الرسمية التالية.")} />
+      <PageIntro contactPattern eyebrow={t(locale, "تواصل معنا")} title={t(locale, "ابدأ بمشاركة تفاصيل احتياجك.")} description={t(locale, "تواصل مباشرة مع فريق نواقل الإمداد عبر القنوات الرسمية التالية.")} />
       <section className="container-shell grid gap-8 py-14 sm:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
         <div>
           <div className="mb-7">
