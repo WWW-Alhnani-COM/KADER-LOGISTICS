@@ -30,6 +30,8 @@ test("header retains the NAWQIL brand mark without a quote CTA, and hero has no 
   assert.ok(logoLinkIndex >= 0 && desktopNavIndex > logoLinkIndex, "brand mark precedes desktop navigation");
   assert.ok(menuButtonIndex > desktopNavIndex, "mobile menu control follows desktop navigation in source order");
   assert.ok(header.includes("rounded-full border border-white/20 bg-[#10243A]/60"), "mobile header uses a frosted floating pill");
+  assert.match(header, /xl:bg-\[#10243A\]\/\[0\.78\] xl:backdrop-blur-2xl/, "desktop header switches to a readable frosted-glass surface after leaving the hero");
+  assert.match(header, /xl:bg-transparent xl:backdrop-blur-0/, "desktop header remains unchanged and transparent over the hero");
   assert.ok(header.includes("size-11 shrink-0 place-items-center rounded-full bg-white"), "mobile menu control is a solid white circle");
   assert.doesNotMatch(header, /LanguageSwitcher/);
   assert.doesNotMatch(hero, /K \/ LOGISTICS|01—60|hudPosition/);
