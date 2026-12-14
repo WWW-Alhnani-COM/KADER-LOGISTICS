@@ -17,7 +17,7 @@ export function WorldTrackingMap(): React.JSX.Element {
           color="#F5B82E"
           backgroundColor="transparent"
           borderColor="rgba(16, 36, 58, 0.72)"
-          strokeOpacity="0.72"
+          strokeOpacity={0.72}
           frame={false}
           styleFunction={() => ({
             fill: "rgba(245, 184, 46, 0.24)",
