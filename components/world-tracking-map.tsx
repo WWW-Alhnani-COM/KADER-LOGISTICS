@@ -10,12 +10,11 @@ function loadMappo(): Promise<void> {
 
   if (!mappoScriptPromise) {
     mappoScriptPromise = new Promise((resolve, reject) => {
-      const existing = document.querySelector<HTMLScriptElement>('script[data-mappo-loader="true"]');
-      if (existing) {
-        existing.addEventListener("load", () => resolve(), { once: true });
-        existing.addEventListener("error", () => reject(new Error("Mappo.js failed to load")), { once: true });
-        return;
-      }
+      // A previous client render may have left behind a failed or incomplete loader.
+      // Retry it rather than waiting on a load event that may already have fired.
+      document
+        .querySelector<HTMLScriptElement>('script[data-mappo-loader="true"]')
+        ?.remove();
 
       const script = document.createElement("script");
       script.type = "module";
@@ -24,6 +23,11 @@ function loadMappo(): Promise<void> {
       script.onload = () => resolve();
       script.onerror = () => reject(new Error("Mappo.js failed to load"));
       document.head.appendChild(script);
+    }).then(async () => {
+      await window.customElements.whenDefined("mappo-world");
+    }).catch((error: unknown) => {
+      mappoScriptPromise = null;
+      throw error;
     });
   }
 
@@ -37,36 +41,47 @@ export function WorldTrackingMap(): React.JSX.Element {
     const host = hostRef.current;
     if (!host) return;
 
-    const map = document.createElement("mappo-world");
-    const attributes: Record<string, string> = {
-      mode: "flat",
-      cols: "124",
-      figure: "dots",
-      "figure-color": "#F5B82E",
-      "dot-size": "0.58",
-      "ground-color": "none",
-      background: "none",
-      animation: "wave",
-      "animation-period": "11",
-      "animation-height": "0.32",
-      "animation-width": "0.18",
-      interactive: "false",
-      "reduced-motion": "true",
-    };
+    let cancelled = false;
+    let map: HTMLElement | null = null;
 
-    Object.entries(attributes).forEach(([name, value]) => map.setAttribute(name, value));
-    map.setAttribute("aria-label", "Animated dotted world map");
-    map.style.display = "block";
-    map.style.width = "100%";
-    map.style.height = "100%";
-    host.appendChild(map);
+    void loadMappo()
+      .then(() => {
+        if (cancelled) return;
 
-    void loadMappo().catch(() => {
-      host.dataset.mapUnavailable = "true";
-    });
+        map = document.createElement("mappo-world");
+        const attributes: Record<string, string> = {
+          mode: "flat",
+          cols: "140",
+          figure: "dots",
+          "figure-source": "vector",
+          "figure-color": "#F5B82E",
+          "figure-stroke": "rgba(16, 36, 58, 0.45)",
+          "dot-size": "0.58",
+          "ground-color": "none",
+          background: "none",
+          borders: "true",
+          animation: "wave",
+          "animation-period": "11",
+          "animation-height": "0.32",
+          "animation-width": "0.18",
+          interactive: "false",
+          "reduced-motion": "true",
+        };
+
+        Object.entries(attributes).forEach(([name, value]) => map?.setAttribute(name, value));
+        map.setAttribute("aria-label", "Animated dotted world map");
+        map.style.display = "block";
+        map.style.width = "100%";
+        map.style.height = "100%";
+        host.appendChild(map);
+      })
+      .catch(() => {
+        if (!cancelled) host.dataset.mapUnavailable = "true";
+      });
 
     return () => {
-      map.remove();
+      cancelled = true;
+      map?.remove();
     };
   }, []);
 
