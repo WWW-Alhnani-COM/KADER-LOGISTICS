@@ -11,9 +11,11 @@ interface PageIntroProps {
   servicesWorldMap?: boolean;
   helpCenterPattern?: boolean;
   aboutBlueprint?: boolean;
+  individualsPattern?: boolean;
+  contactPattern?: boolean;
 }
 
-export function PageIntro({ eyebrow, title, description, logisticsMotion = false, cargoGeometry = false, worldTrackingMap = false, servicesWorldMap = false, helpCenterPattern = false, aboutBlueprint = false }: PageIntroProps): React.JSX.Element {
+export function PageIntro({ eyebrow, title, description, logisticsMotion = false, cargoGeometry = false, worldTrackingMap = false, servicesWorldMap = false, helpCenterPattern = false, aboutBlueprint = false, individualsPattern = false, contactPattern = false }: PageIntroProps): React.JSX.Element {
   return (
     <section className={`relative isolate overflow-hidden bg-kader-navy pb-16 pt-28 text-white sm:pb-20 sm:pt-32 lg:pt-36 ${logisticsMotion ? "page-intro-logistics" : ""}`}>
       {worldTrackingMap ? <WorldTrackingMap /> : null}
@@ -121,6 +123,110 @@ export function PageIntro({ eyebrow, title, description, logisticsMotion = false
             </g>
           </svg>
           <div className="about-blueprint__veil absolute inset-0" />
+        </div>
+      ) : null}
+      {individualsPattern ? (
+        <div aria-hidden="true" className="individuals-parcel-pattern pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          <svg className="individuals-parcel-pattern__art absolute inset-0 h-full w-full" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" fill="none">
+            <defs>
+              <linearGradient id="individuals-parcel-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#F5B82E" stopOpacity=".02" />
+                <stop offset=".52" stopColor="#F5B82E" stopOpacity=".42" />
+                <stop offset="1" stopColor="#F5B82E" stopOpacity=".04" />
+              </linearGradient>
+              <linearGradient id="individuals-parcel-blue" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#9ABBD5" stopOpacity=".02" />
+                <stop offset=".5" stopColor="#9ABBD5" stopOpacity=".28" />
+                <stop offset="1" stopColor="#9ABBD5" stopOpacity=".02" />
+              </linearGradient>
+            </defs>
+            <g className="individuals-parcel-pattern__routes" strokeLinecap="round">
+              <path d="M-80 390 C 160 190 350 470 570 330 S 1010 100 1510 280" stroke="url(#individuals-parcel-gold)" strokeWidth="2" strokeDasharray="5 13" />
+              <path d="M-60 155 C 210 300 390 55 650 180 S 1100 410 1500 135" stroke="url(#individuals-parcel-blue)" strokeWidth="1.5" strokeDasharray="3 12" />
+              <path d="M180 560 Q 420 300 700 360 T 1280 230" stroke="#A9C4DB" strokeOpacity=".12" strokeWidth="1.2" />
+            </g>
+            <g className="individuals-parcel-pattern__parcel" stroke="#A9C4DB" strokeOpacity=".28" strokeWidth="1.6" strokeLinejoin="round">
+              <path d="m190 185 112-44 116 45-113 48-115-49Z" />
+              <path d="M190 185v133l115 52V234M305 370l113-51V186M302 141v93" />
+              <path d="m247 163 115 49M247 163v119M362 212v119" stroke="#F5B82E" strokeOpacity=".42" />
+              <path d="M273 151v72" stroke="#F5B82E" strokeOpacity=".32" strokeDasharray="4 7" />
+              <path d="M160 392h300" stroke="#A9C4DB" strokeOpacity=".12" strokeDasharray="3 10" />
+            </g>
+            <g stroke="#A9C4DB" strokeOpacity=".22" strokeWidth="1.4">
+              <g transform="translate(1080 110)">
+                <rect x="0" y="0" width="154" height="190" rx="5" />
+                <path d="M24 42h106M24 66h106M24 90h72" />
+                <rect x="24" y="120" width="15" height="15" rx="2" stroke="#F5B82E" strokeOpacity=".5" />
+                <path d="m28 127 4 4 7-9M51 128h79" stroke="#F5B82E" strokeOpacity=".48" />
+                <path d="M24 158h106" strokeDasharray="3 8" />
+              </g>
+              <g transform="translate(760 330)">
+                <circle r="42" />
+                <circle r="28" strokeDasharray="3 8" />
+                <path d="M-14 0h28M0-14v28" stroke="#F5B82E" strokeOpacity=".45" />
+              </g>
+            </g>
+            <g fill="#F5B82E">
+              <circle cx="190" cy="185" r="4" fillOpacity=".5" />
+              <circle cx="570" cy="330" r="4" fillOpacity=".42" />
+              <circle cx="760" cy="330" r="3" fillOpacity=".5" />
+              <circle cx="1080" cy="110" r="4" fillOpacity=".48" />
+              <circle cx="1280" cy="230" r="3" fillOpacity=".4" />
+            </g>
+          </svg>
+          <div className="individuals-parcel-pattern__veil absolute inset-0" />
+        </div>
+      ) : null}
+      {contactPattern ? (
+        <div aria-hidden="true" className="contact-network-pattern pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          <svg className="contact-network-pattern__art absolute inset-0 h-full w-full" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" fill="none">
+            <defs>
+              <linearGradient id="contact-network-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#F5B82E" stopOpacity=".02" />
+                <stop offset=".5" stopColor="#F5B82E" stopOpacity=".4" />
+                <stop offset="1" stopColor="#F5B82E" stopOpacity=".03" />
+              </linearGradient>
+              <linearGradient id="contact-network-blue" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#9ABBD5" stopOpacity=".02" />
+                <stop offset=".5" stopColor="#9ABBD5" stopOpacity=".26" />
+                <stop offset="1" stopColor="#9ABBD5" stopOpacity=".02" />
+              </linearGradient>
+            </defs>
+            <g className="contact-network-pattern__routes" strokeLinecap="round">
+              <path d="M-70 370 C 170 150 370 470 590 300 S 1030 90 1510 270" stroke="url(#contact-network-gold)" strokeWidth="2" strokeDasharray="5 13" />
+              <path d="M-50 160 C 230 320 400 40 670 180 S 1120 420 1510 145" stroke="url(#contact-network-blue)" strokeWidth="1.6" strokeDasharray="3 12" />
+              <path d="M170 550 Q 430 280 720 350 T 1280 220" stroke="#A9C4DB" strokeOpacity=".11" strokeWidth="1.2" />
+            </g>
+            <g stroke="#A9C4DB" strokeOpacity=".3" strokeWidth="1.6" strokeLinejoin="round">
+              <g transform="translate(180 170)">
+                <rect x="0" y="0" width="170" height="116" rx="12" />
+                <path d="m2 10 83 62 83-62" stroke="#F5B82E" strokeOpacity=".5" />
+                <path d="M2 106 62 58M168 106 108 58" strokeOpacity=".16" />
+              </g>
+              <g transform="translate(1080 110)">
+                <path d="M0 18a18 18 0 0 1 18-18h110a18 18 0 0 1 18 18v62a18 18 0 0 1-18 18H68l-34 28V98H18A18 18 0 0 1 0 80V18Z" />
+                <path d="M32 34h82M32 56h58" stroke="#F5B82E" strokeOpacity=".48" />
+              </g>
+              <g transform="translate(735 325)">
+                <circle cx="0" cy="0" r="43" />
+                <circle cx="0" cy="0" r="29" strokeDasharray="3 8" />
+                <path d="M-14 0h28M0-14v28" stroke="#F5B82E" strokeOpacity=".45" />
+              </g>
+              <g transform="translate(510 105)">
+                <circle cx="0" cy="0" r="24" />
+                <path d="M-9-8c0-4 3-7 7-7h4c4 0 7 3 7 7 0 10-10 20-10 20S-9 2-9-8Z" stroke="#F5B82E" strokeOpacity=".48" />
+              </g>
+            </g>
+            <g fill="#F5B82E">
+              <circle cx="180" cy="170" r="4" fillOpacity=".48" />
+              <circle cx="510" cy="105" r="3" fillOpacity=".5" />
+              <circle cx="590" cy="300" r="4" fillOpacity=".42" />
+              <circle cx="735" cy="325" r="3" fillOpacity=".48" />
+              <circle cx="1080" cy="110" r="4" fillOpacity=".48" />
+              <circle cx="1280" cy="220" r="3" fillOpacity=".4" />
+            </g>
+          </svg>
+          <div className="contact-network-pattern__veil absolute inset-0" />
         </div>
       ) : null}
       {logisticsMotion ? (
