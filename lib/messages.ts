@@ -130,6 +130,10 @@ en.set("المرونة في تقديم الحلول.", "Flexibility in deliverin
 en.set("الاهتمام باحتياجات العملاء.", "Care for customer needs.");
 en.set("بناء علاقات مهنية مستدامة.", "Building sustainable professional relationships.");
 
+en.set("نهجنا في العمل", "Our approach");
+en.set("كيف نعمل", "How we work");
+en.set("خطوات واضحة لدراسة طلبك", "Clear steps to assess your request");
+
 export function t(locale: Locale, value: string): string {
   return locale === "en" ? (en.get(value) ?? value) : value;
 }
