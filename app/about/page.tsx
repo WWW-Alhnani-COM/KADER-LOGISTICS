@@ -101,7 +101,7 @@ export default async function AboutPage(): Promise<React.JSX.Element> {
             ))}
 
             <article className="flex h-full flex-col items-center rounded-2xl border border-slate-200 bg-white px-6 py-7 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-kader-yellow/70 hover:shadow-[0_14px_32px_rgba(16,36,58,0.08)] sm:px-7 sm:py-8">
-              <span className="inline-flex h-11 min-w-11 items-center justify-center rounded-full bg-kader-navy px-3 text-sm font-bold tracking-wider text-kader-yellow">
+              <span className="text-xs font-extrabold tracking-[0.2em] text-kader-yellow">
                 03
               </span>
               <h3 className="mt-3 text-lg font-bold leading-relaxed text-kader-navy sm:text-xl">
