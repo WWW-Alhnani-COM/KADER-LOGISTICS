@@ -82,34 +82,38 @@ export default async function AboutPage(): Promise<React.JSX.Element> {
             <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-kader-yellow" />
           </div>
 
-          <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
-            {principles.map((item) => (
-              <article
-                className="flex h-full flex-col items-center rounded-2xl border border-slate-200 bg-white px-6 py-7 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-kader-yellow/70 hover:shadow-[0_14px_32px_rgba(16,36,58,0.08)] sm:px-7 sm:py-8"
-                key={item.number}
-              >
-                <span className="text-xs font-extrabold tracking-[0.2em] text-kader-yellow">
-                  {item.number}
-                </span>
-                <h3 className="mt-3 text-lg font-bold leading-relaxed text-kader-navy sm:text-xl">
-                  {t(locale, item.title)}
-                </h3>
-                <p className="mt-3 max-w-sm text-sm leading-7 text-slate-500 sm:text-base sm:leading-8">
-                  {t(locale, item.description)}
-                </p>
-              </article>
-            ))}
+          <div className="space-y-5 sm:space-y-6">
+            <article className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm transition duration-300 hover:border-kader-yellow/70 hover:shadow-[0_14px_32px_rgba(16,36,58,0.08)] sm:p-8">
+              <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 sm:gap-8">
+                {principles.map((item, index) => (
+                  <div
+                    className={index === 1 ? "border-t border-slate-200 pt-7 sm:border-r sm:border-t-0 sm:pr-8 sm:pt-0" : ""}
+                    key={item.number}
+                  >
+                    <span className="text-xs font-extrabold tracking-[0.2em] text-kader-yellow">
+                      {item.number}
+                    </span>
+                    <h3 className="mt-3 text-lg font-bold leading-relaxed text-kader-navy sm:text-xl">
+                      {t(locale, item.title)}
+                    </h3>
+                    <p className="mx-auto mt-3 max-w-sm text-sm leading-7 text-slate-500 sm:text-base sm:leading-8">
+                      {t(locale, item.description)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </article>
 
-            <article className="flex h-full flex-col items-center rounded-2xl border border-slate-200 bg-white px-6 py-7 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-kader-yellow/70 hover:shadow-[0_14px_32px_rgba(16,36,58,0.08)] sm:px-7 sm:py-8">
+            <article className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white px-6 py-7 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-kader-yellow/70 hover:shadow-[0_14px_32px_rgba(16,36,58,0.08)] sm:px-7 sm:py-8">
               <span className="text-xs font-extrabold tracking-[0.2em] text-kader-yellow">
                 03
               </span>
               <h3 className="mt-3 text-lg font-bold leading-relaxed text-kader-navy sm:text-xl">
                 {t(locale, "قيمنا")}
               </h3>
-              <ul className="mt-3 flex w-full max-w-sm flex-col items-center gap-2 text-sm leading-7 text-slate-500 sm:text-base sm:leading-8">
+              <ul className="mt-3 flex w-full max-w-3xl flex-col items-center gap-2 text-sm leading-7 text-slate-500 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-8 sm:gap-y-2 sm:text-base sm:leading-8">
                 {values.map((value) => (
-                  <li className="flex w-full items-center justify-center gap-2 text-center" key={value}>
+                  <li className="flex items-center justify-center gap-2 text-center" key={value}>
                     <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-kader-yellow" />
                     <span>{t(locale, value)}</span>
                   </li>
