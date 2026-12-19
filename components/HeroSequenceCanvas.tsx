@@ -327,7 +327,7 @@ export function HeroSequenceCanvas({
               </h1>
 
               <p className="mx-auto mt-7 max-w-xl px-2 text-sm leading-[2.05] text-slate-200 sm:mt-8 sm:text-lg sm:leading-[1.95]">
-                حلول شحن بحرية وجوية وبرية، نبدأ فيها بفهم احتياج شحنتك والوجهة المقصودة
+                حلول متكاملة لتنسيق الشحن والنقل البري والبحري والجوي، نساعدك في الوصول إلى خيارات النقل المناسبة لشحنتك ووجهتك.
               </p>
 
               <div className="mt-10 flex flex-wrap justify-center gap-3 sm:mt-11">
