@@ -85,31 +85,31 @@ export default async function AboutPage(): Promise<React.JSX.Element> {
           <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
             {principles.map((item) => (
               <article
-                className="group flex h-full flex-col items-center rounded-3xl border border-slate-200/90 border-t-4 border-t-kader-yellow bg-white px-6 py-8 text-center shadow-[0_12px_35px_rgba(16,36,58,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(16,36,58,0.11)] sm:px-8 sm:py-10"
+                className="flex h-full flex-col items-center rounded-2xl border border-slate-200 bg-white px-6 py-7 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-kader-yellow/70 hover:shadow-[0_14px_32px_rgba(16,36,58,0.08)] sm:px-7 sm:py-8"
                 key={item.number}
               >
                 <span className="inline-flex h-11 min-w-11 items-center justify-center rounded-full bg-kader-navy px-3 text-sm font-bold tracking-wider text-kader-yellow">
                   {item.number}
                 </span>
-                <h3 className="mt-5 text-xl font-bold leading-relaxed text-kader-navy sm:text-2xl">
+                <h3 className="mt-3 text-lg font-bold leading-relaxed text-kader-navy sm:text-xl">
                   {t(locale, item.title)}
                 </h3>
-                <p className="mt-4 max-w-sm text-sm leading-8 text-slate-600 sm:text-base sm:leading-9">
+                <p className="mt-3 max-w-sm text-sm leading-7 text-slate-500 sm:text-base sm:leading-8">
                   {t(locale, item.description)}
                 </p>
               </article>
             ))}
 
-            <article className="group flex h-full flex-col items-center rounded-3xl border border-slate-200/90 border-t-4 border-t-kader-blue bg-white px-6 py-8 text-center shadow-[0_12px_35px_rgba(16,36,58,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(16,36,58,0.11)] sm:col-span-2 sm:px-8 sm:py-10 xl:col-span-1">
+            <article className="flex h-full flex-col items-center rounded-2xl border border-slate-200 bg-white px-6 py-7 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-kader-yellow/70 hover:shadow-[0_14px_32px_rgba(16,36,58,0.08)] sm:px-7 sm:py-8">
               <span className="inline-flex h-11 min-w-11 items-center justify-center rounded-full bg-kader-navy px-3 text-sm font-bold tracking-wider text-kader-yellow">
                 03
               </span>
-              <h3 className="mt-5 text-xl font-bold leading-relaxed text-kader-navy sm:text-2xl">
+              <h3 className="mt-3 text-lg font-bold leading-relaxed text-kader-navy sm:text-xl">
                 {t(locale, "قيمنا")}
               </h3>
-              <ul className="mt-5 flex w-full max-w-sm flex-col items-center gap-3 text-sm leading-7 text-slate-600 sm:text-base">
+              <ul className="mt-3 flex w-full max-w-sm flex-col items-center gap-2 text-sm leading-7 text-slate-500 sm:text-base sm:leading-8">
                 {values.map((value) => (
-                  <li className="flex w-full items-center justify-center gap-2 rounded-xl bg-kader-paper/80 px-3 py-2.5 text-center" key={value}>
+                  <li className="flex w-full items-center justify-center gap-2 text-center" key={value}>
                     <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-kader-yellow" />
                     <span>{t(locale, value)}</span>
                   </li>
