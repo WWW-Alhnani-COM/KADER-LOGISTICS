@@ -117,6 +117,19 @@ en.set("خدمات الشحن والحلول اللوجستية للأفراد �
 en.set("تنسيق الإجراءات الجمركية وشهادات المطابقة ومتطلبات الموانئ عبر الجهات والمنصات ذات العلاقة.", "Coordination of customs procedures, conformity certificates and port requirements through relevant authorities and platforms.");
 en.set("الجهات التنظيمية والبنية التحتية المرتبطة بالنقل الجوي والبري والسككي والخدمات اللوجستية.", "Regulatory authorities and infrastructure related to air, road and rail transport and logistics services.");
 
+
+en.set("ما الذي نعمل من أجله", "What guides our work");
+en.set("رؤيتنا ورسالتنا وقيمنا", "Our vision, mission and values");
+en.set("رؤيتنا", "Our vision");
+en.set("أن نكون خياراً موثوقاً في تنسيق وتقديم الحلول اللوجستية محلياً ودولياً.", "To be a trusted choice for coordinating and delivering logistics solutions locally and internationally.");
+en.set("رسالتنا", "Our mission");
+en.set("تسهيل خدمات الشحن والنقل من خلال فهم احتياجات العملاء وتنسيق الحلول المناسبة لهم بكفاءة وشفافية.", "To make shipping and transportation easier by understanding customer needs and coordinating suitable solutions efficiently and transparently.");
+en.set("قيمنا", "Our values");
+en.set("الموثوقية والشفافية.", "Reliability and transparency.");
+en.set("المرونة في تقديم الحلول.", "Flexibility in delivering solutions.");
+en.set("الاهتمام باحتياجات العملاء.", "Care for customer needs.");
+en.set("بناء علاقات مهنية مستدامة.", "Building sustainable professional relationships.");
+
 export function t(locale: Locale, value: string): string {
   return locale === "en" ? (en.get(value) ?? value) : value;
 }
